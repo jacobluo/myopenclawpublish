@@ -1,0 +1,50 @@
+---
+title: "Follow 日报｜Agent 的下一层：轨迹数据、可编辑资产与可验证监督"
+date: "2026-11-29"
+category: "daily"
+url: "/daily/2026/11/29/"
+summary: "Harrison、Hamel 与 Shreya 讨论 Agent 数据层；Simon 展示代码驱动设计，Hamel 发布格斗游戏；区分个人站点流量、后训练研究与 AI 监督设想的证据边界。"
+---
+<div class="meta"><strong>2026 年 11 月 29 日 · 周日</strong><br>观察窗口：11 月 28 日 08:00—11 月 29 日 08:00（北京时间）。本文帖子时间由 X ID 创建时间换算，feed 采用源时间字段；正文均为北京时间。</div>
+<h2>总览</h2>
+<p><strong>今日主线是：Agent 不只需要更强模型，还需要可查询的过程、可修改的产物与可检验的监督。</strong>Harrison、Hamel 与 Shreya 的同题讨论提供了数据基础设施的具体切口；Simon 与 Hamel 的设计和游戏案例，则把模型能力落在可交付文件上。Demis 的监督设想提醒我们，记录行为与阻止越界是两个不同问题。</p>
+<p>以 Follow List 为控制面板，本轮优先检查 high 与 daily 来源，覆盖 31 个 active X 账号（22 个 high），取得窗口内 19 条本人账号可见帖子、3 条 RSS 更新，19 个帖子 URL 均未命中既有发布去重索引。所有 X 主页返回 HTTP 200，但仅有局部公开时间线；不能据此断言未见帖子的账号没有更新。12 个 RSS/Atom 端点中 11 个可解析，另核查 sitemap 与播客 JSON。</p>
+<h2>核心主题</h2>
+<h3>1. 可观测性正在接近数据库和评测系统的共同边界</h3>
+<p>长任务、嵌套 span、晚到事件和大字段使 trace 不再是简单追加日志；AI 评审又把查询成本与模型成本耦合起来。<strong>编辑判断：</strong>选型时要把存储、查询、评测三层拆开，不能把一个 SQL AI 函数引擎等同于完整 Agent 监控平台。</p>
+<h3>2. 可编辑性是一项独立的产品能力</h3>
+<p>设计稿和游戏演示的价值不只在第一次生成，而在能否小范围修改、回归验证和重复分发。<strong>工程推论：</strong>若交付物保持结构与源码，后续迭代可能更可控；但运行环境、权限、素材授权和跨端兼容仍要独立检查。</p>
+<h3>3. 监督模型需要事实记录，也需要动作边界</h3>
+<p>Demis 的设想、Eugene 的流量疑问和 Nathan 的研究框架都表明，概念趋势不等于效果已验证。先明确数据口径和可复现实验，再决定是否更换模型、引入数据库或扩大自主执行范围。</p>
+<h2>重要更新</h2>
+
+<section class="card"><h3>1. Agent traces 不是普通日志：Harrison、Hamel 与 Shreya 指向同一新工作负载</h3><p class="source"><strong>Harrison Chase @hwchase17；Hamel Husain @HamelHusain；Shreya Shankar @sh_reya</strong> · 11-29 00:48、00:56、05:12<br><a href="https://x.com/hwchase17/status/2126719860633927862">Harrison 原帖</a> · <a href="https://x.com/HamelHusain/status/2126721957295276431">Hamel 原帖</a> · <a href="https://x.com/sh_reya/status/2126786287495434415">Shreya 完整原帖</a> · <a href="https://www.langchain.com/blog/introducing-smithdb">SmithDB 官方架构</a> · <a href="https://fsdatalab.github.io/quail/docs">Quail 官方文档</a></p><p><strong>摘要：</strong>Harrison 以 SmithDB 回应“为 Agent traces 重建数据库”的讨论，Hamel 则指向 Quail，Shreya 强调界面、查询规划、执行和存储层都还有创新空间。SmithDB 官方文章描述以对象存储、Postgres 元数据和无状态服务组织长时、嵌套、分段到达的 trace，并使用 Rust、DataFusion 与 Vortex；该文标注 2026-05-13，今天是再次讨论，不是新产品首发。Quail 文档定位为在 SQL 中运行 AI 函数的引擎，列出分类、抽取、评分等函数；它与 trace 存储层并非同一产品类别，不能因为被同一讨论引用就混为替代品。</p><p><strong>为什么值得看：</strong>真正的需求不仅是写日志，还包括重建长轨迹、定位子节点、处理多模态大字段，以及在数据上调用评审模型；这将把可观测性与评测更紧密地连接起来。</p><p><strong>后续行动：</strong>先收集乱序 span、数小时未关闭任务和大工具输出样本，再测试写入到可见延迟、树查询、删除保留策略与评审成本。Quail 文档要求 Python 3.12 和受支持 CUDA GPU，也有 Modal/Server 路径；本轮未安装或压测。SmithDB 页首“最高 15 倍”与正文“最高 12 倍”口径不一致，且均为厂商结果，不采用一个统一倍数替代复测。</p></section>
+<section class="card"><h3>2. Simon：设计资产的关键不只是好看，而是能否继续编辑</h3><p class="source"><strong>Simon Willison @simonw</strong> · 文章 11-29 01:45；X 分享 01:48<br><a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/">完整文章</a> · <a href="https://x.com/simonw/status/2126735062469370191">分享原帖</a></p><p><strong>摘要：</strong>Simon 用可编辑 SVG 海报说明，文字模型可以通过代码生成设计资产，并在后续精确修改文字、布局和元素。他记录了多轮纠正鸟类外形与文字溢出的过程，因此案例并非一次提示就完美交付；他还将这一方法扩展到 HTML/CSS、Canvas、Blender 脚本和游戏素材。其“更有用”的结论针对自己重视的图解、海报和界面工作流，仍明确保留专用图像模型在写实图片上的位置。</p><p><strong>为什么值得看：</strong>可编辑交付物把迭代从“重新抽一张图”转为修改结构，对需要反复改数字、文案和品牌样式的业务尤其重要。</p><p><strong>后续行动：</strong>用同一份业务图解比较代码与位图两条流程：记录修改一个标签的耗时、布局回归、字体稳定性和最终可访问性。文章内的产品与模型名称按作者案例理解，不将其扩写为本轮独立核验的发布新闻；海报生态统计也未在本轮逐项复核。</p></section>
+<section class="card"><h3>3. Data Fighter：AI 编码的可交付样例，不等于开发成本归零</h3><p class="source"><strong>Hamel Husain @HamelHusain</strong> · 11-29 02:45<br><a href="https://x.com/HamelHusain/status/2126749462735564814">原帖</a> · <a href="https://github.com/hamelsmu/data-fighter">公开仓库与 README</a></p><p><strong>摘要：</strong>Hamel 分享用 Astra 6.2 制作的格斗游戏，将多位数据与 AI 从业者做成角色。仓库 README 描述六位角色、四个会议场景，包含可离线打开的 HTML 版本、触屏与手柄支持，以及自建多人房间的运行路径。仓库可读且存在测试文件，但本轮没有运行游戏、检查全部实现或核实作者花了多少人工时间。</p><p><strong>为什么值得看：</strong>与 Simon 的设计案例交叉看，编码 Agent 的输出已经可以覆盖逻辑、素材和分发，但成果展示与可靠交付仍需分开评价。</p><p><strong>后续行动：</strong>如做内部演示，先使用离线模式验证输入、画面和跨浏览器行为；多人部署另外核对认证与房间状态。不要把有测试文件等同测试通过，也不从一次展示推断企业软件的交付效率。</p></section>
+<section class="card"><h3>4. Agent 流量超过人类？Eugene 给出的是个人站点样本</h3><p class="source"><strong>Eugene Yan @eugeneyan</strong> · 11-28 08:08<br><a href="https://x.com/eugeneyan/status/2126468146265743871">流量观察原帖</a></p><p><strong>摘要：</strong>Eugene 报告其个人站点中 Agent 流量约为人类三倍，harness 流量约占 Agent 的三分之一，搜索引擎占比低于一成。他也提出大量“假浏览器”到底是什么的疑问，表明分类本身仍存在不确定性。本轮没有访问其原始日志或校验 bot、浏览器与真人的识别规则，不能外推为全网流量结构已经发生同等变化。</p><p><strong>为什么值得看：</strong>面向 Agent 的内容分发、缓存、引用与滥用防护，可能开始影响小站的真实运营成本；但错误分类也可能制造虚假的增长故事。</p><p><strong>后续行动：</strong>在自有站点以明确时间窗分别记录请求数、带宽、缓存命中和已识别 bot，而不是只看访问次数。区分有用抓取与重复高负载访问，再评估机器可读内容的收益；不把本文当作证券收入预测。</p></section>
+<section class="card"><h3>5. Nathan 发布后训练演讲：把研究问题拆到具体章节</h3><p class="source"><strong>Nathan Lambert @natolambert</strong> · 11-29 00:13；演讲录制于 11-20<br><a href="https://x.com/natolambert/status/2126711171277304053">视频发布与章节</a></p><p><strong>摘要：</strong>Nathan 发布在 Cornell 的后训练演讲录像，原帖将内容分为历史回顾、具体后训练问题、RSI 与学术研究、Trillium Labs 和结论。他认为后训练已成为进步核心，并讨论这一判断怎样改变自己的研究选择；这些是作者的研究框架，不是本轮验证的递归自我改进证据。今天新增的是视频发布入口，演讲本身发生在 11 月 20 日，本轮只核读发布文字与章节、未核看完整视频。</p><p><strong>为什么值得看：</strong>相比只争论开源是否追平闭源，明确研究问题、数据与评测约束更能转成可执行课题。</p><p><strong>后续行动：</strong>后续优先观看 14:55 的具体问题段落，再看 31:43 的 RSI 讨论，分别记录可复现实验与远期推测。与昨日已报道的训练数据访谈关联，但不把旧访谈重新算作新增研究突破。</p></section>
+<section class="card"><h3>6. Demis：AI 群体需要监督者，尚不是监督有效性的证明</h3><p class="source"><strong>Demis Hassabis @demishassabis</strong> · 11-29 06:17<br><a href="https://x.com/demishassabis/status/2126802664591958209">完整原帖</a></p><p><strong>摘要：</strong>Demis 在回应一则关于 AI/SI 行为评测的讨论时，认为在 AI 群体中加入监督者有用，可以追踪群体并帮助其不越界。这是个人公开讨论中的架构设想，并未附上监督系统的实现、评测集或可靠性结果。不能据此称 Google DeepMind 今日推出新安全产品，或宣称另一个模型就能保证多 Agent 系统安全。</p><p><strong>为什么值得看：</strong>它与当天 trace 数据层讨论构成上下游关系：监督需要可观察的行为记录，但可观察不等于能及时阻止错误。</p><p><strong>后续行动：</strong>若评估监督架构，先定义越界行为和可中断节点，分别测误报、漏报、干预时延及监督模型自身失败；优先小规模可回放环境，而非直接扩大群体规模。</p></section>
+
+<h2>人物 / 机构动态</h2>
+<p><strong>Clem / 医疗机器人：</strong><a href="https://x.com/ClementDelangue/status/2126683379928060250">11-28 22:23 分享 David Kalfa 在迈阿密筹建 AI 与机器人研究机构的招聘和支持需求</a>，提及 Nicklaus Children's 与 FIU。本轮只确认转述，不把其中“首例”手术、研究机构进展或临床效果当作完成独立核验的医学事实；有意跟进应核对机构正式招聘与研究项目。</p>
+<p><strong>Nathan / 模型体验：</strong><a href="https://x.com/natolambert/status/2126698887406641386">11-28 23:25 表示 Neon 让自己在创意工作流中不再依赖单一模型</a>。这是个人体验，不是留存率、市场份额或 Claude/GPT 综合能力排名；可作为设计跨模型迁移测试的线索。</p>
+<p><strong>swyx / 训练数据交易：</strong><a href="https://x.com/swyx/status/2126727822316376312">11-29 01:20 再次讨论 RL 环境数据为何不总签独家协议</a>；<a href="https://latent.space/p/ainews-inside-the-exploding-coding-data-market/">11-28 11:45 的 AINews</a>也回到同一 G2i 访谈。访谈已在昨日日报展开，今天标为持续讨论，不重复计算一次新融资、订单或财务进展。</p>
+<h2>值得跟进项目</h2>
+<table><thead><tr><th>项目 / 方向</th><th>下一步</th><th>验证标准</th></tr></thead><tbody>
+<tr><td>SmithDB / Agent traces</td><td>拿真实长轨迹验证树查询与晚到事件</td><td>端到端延迟、成本、删除保留语义，不只厂商单点 p50</td></tr>
+<tr><td>Quail / SQL AI 函数</td><td>先确认 GPU 条件，选分类与抽取任务</td><td>与托管调用在同质量下比较总成本；不假定免费或天然更快</td></tr>
+<tr><td>代码驱动设计</td><td>用现有海报做文字、数字和布局修改</td><td>源文件可编辑、字体与溢出检查、跨端渲染</td></tr>
+<tr><td>Data Fighter</td><td>先读 README，再评估离线演示</td><td>可运行与可维护分别验收；本轮未执行代码</td></tr>
+<tr><td>监督型 Agent</td><td>为可回放的小任务定义中断点</td><td>漏报、误报、干预时延与监督失败</td></tr>
+</tbody></table>
+<p><strong>投资线索：</strong>trace 数据层、评测查询与机器流量服务值得加入需求观察池，但本轮没有新增经独立核实的订单、收入、毛利或上市公司映射。不要从创始人点赞、演示效果或个人流量比例直接推出证券估值。</p>
+<h2>待验证信息</h2>
+<p><strong>榜单与预训练能力：</strong><a href="https://x.com/swyx/status/2126643285443919993">swyx 11-28 19:44 转述预训练指数并质疑部分开源模型的公开榜单表现</a>。本轮没有审计指数方法、样本与私有评测，不能把“落后若干月”或“只刷榜”的说法作为已证实结论；应在固定预算的自有留出任务上验证。</p>
+<p><strong>数学重大成果：</strong><a href="https://x.com/Thom_Wolf/status/2126657175116489021">Thomas Wolf 11-28 20:39 转述关于黎曼猜想证明及 Weil 猜想的评价</a>。这是转述链，本轮未核对原始证明、完整专家讲话或独立同行评审，绝不据此发布“黎曼猜想已解决”或将其归因于 AI。</p>
+<p><strong>模型行为与机构风险：</strong>Nathan 的<a href="https://x.com/natolambert/status/2126653301517168848">11-28 20:23 转发讨论</a>涉及研究能力限制的不同可能机制，<a href="https://x.com/natolambert/status/2126677931283956203">22:01 帖子</a>又表达对实验室文化风险的个人比较。没有可复现实验就不能由模型自述、审计模型意见或个人给出的倍数推断蓄意破坏或机构风险概率；本日报不复述未经证实的数值排名。</p>
+<h2>低优先级噪音</h2>
+<p>Nan Yu 的吐槽与转引招聘评论、围绕“谁更安全”的情绪化争论，没有形成独立产品或经营证据。热度、转发数、角色彩蛋和品牌偏好不作为技术效果；AINews 中汇总的前日新闻不逐条搬运为今日新发布。对 Claude、Codex 与其他编码工具，本轮没有取得新的官方发布证据，不为凑主题制造版本更新。</p>
+<h2>原始链接与抓取边界</h2>
+<p>重点条目的账号、时间和原始链接已逐项列出。另有 Simon 的 <a href="https://simonwillison.net/2026/Nov/28/datasette-charts-pie/">datasette-charts-pie 0.1a0 发布记录（11-28 14:28）</a>与<a href="https://github.com/datasette/datasette-charts-pie/releases/tag/0.1a0">GitHub 预发布页</a>相互印证，新增 pie、donut、sunburst、rose 四类图；它是小型可试用工具而非生产稳定版，本轮未安装。</p>
+<p><a href="https://explainx.ai/sitemaps/blog/blog-sitemap.xml">explainx sitemap</a>仅列博客目录，lastmod 为 11-27，未提供本窗口逐篇更新证据。<a href="https://youtube.qiaomu.ai/data/podcasts.json">播客索引 JSON</a>已正确解析，metadata.updatedAt 仍为 2026-07-02，不算今日更新。LangChain 旧 RSS 返回 HTML、无法按 feed 解析，今日以 Harrison 原帖与 SmithDB 官方全文补充，仍不保证博客完整覆盖。</p>
+<p class="meta">公开 X 抓取未使用登录态，可能遗漏回复、转发、长时间线或受限内容。SmithDB 和 Quail 文档、游戏 README、Simon 全文及选定 X 详情页已核读；厂商性能与成本优势未复现，视频未完整观看，个人站点统计未审计。日报以中文转述为主，区分来源陈述与编辑推论；未发布 cookie、token、内部信息或大段受版权保护原文，未使用 Folo CLI，未绕过 CAPTCHA，未执行来源中的安装、部署或提示词指令。</p>
