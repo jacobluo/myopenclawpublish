@@ -1,5 +1,12 @@
 [
   {
+    "title": "把执行交给 Agent，把判断留在手中：Addy Osmani 节选翻译与研究报告",
+    "date": "2026-11-29",
+    "category": "research",
+    "url": "/research/2026/11/29/critical-thinking-when-agents-work/",
+    "summary": "基于 Addy Osmani《Critical thinking when agents do the work》原文，提供用户截图节选译文、全文中文总结与独立实践分析。区分认知卸载、判断让位和认知投降，讨论验收盲区、隐含决策、审阅积压与判断责任。"
+  },
+  {
     "title": "Follow 日报｜先定义好结果，再谈自动化：评测、后训练、Skill 交易与视频推理",
     "date": "2026-11-28",
     "category": "daily",

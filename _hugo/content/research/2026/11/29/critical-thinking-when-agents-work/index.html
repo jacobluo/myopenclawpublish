@@ -1,0 +1,440 @@
+---
+title: "把执行交给 Agent，把判断留在手中：Addy Osmani 节选翻译与研究报告"
+date: "2026-11-29"
+category: "research"
+url: "/research/2026/11/29/critical-thinking-when-agents-work/"
+summary: "基于 Addy Osmani《Critical thinking when agents do the work》原文，提供用户截图节选译文、全文中文总结与独立实践分析。区分认知卸载、判断让位和认知投降，讨论验收盲区、隐含决策、审阅积压与判断责任。"
+layout: "raw"
+---
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>把执行交给 Agent，把判断留在手中：Addy Osmani 节选翻译与研究报告</title><meta name="description" content="基于 Addy Osmani《Critical thinking when agents do the work》原文，提供用户截图节选译文、全文中文总结与独立实践分析。区分认知卸载、判断让位和认知投降，讨论验收盲区、隐含决策、审阅积压与判断责任。"><link rel="canonical" href="https://pages.cobuddy.cc/research/2026/11/29/critical-thinking-when-agents-work/"><style>
+    :root {
+      --bg: #f4f7f4;
+      --paper: #ffffff;
+      --ink: #17211c;
+      --muted: #5d6b62;
+      --line: #dbe5dd;
+      --green: #16784f;
+      --blue: #2459a8;
+      --red: #b04435;
+      --gold: #a96914;
+      --soft-green: #e8f5ee;
+      --soft-blue: #eaf1fb;
+      --soft-red: #fff0ed;
+      --soft-gold: #fff6e6;
+      --shadow: 0 18px 52px rgba(28, 43, 34, 0.10);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", sans-serif;
+      line-height: 1.72;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(22, 120, 79, 0.12), transparent 34%),
+        linear-gradient(180deg, rgba(36, 89, 168, 0.09), rgba(36, 89, 168, 0) 420px),
+        var(--bg);
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 64px 0 32px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 980px;
+      margin: 0;
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .dek {
+      max-width: 880px;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      padding: 6px 12px;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 34px;
+      padding: 40px 0 72px;
+      align-items: start;
+    }
+
+    article {
+      min-width: 0;
+      display: grid;
+      gap: 22px;
+    }
+
+    section, aside {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    section {
+      padding: 28px;
+    }
+
+    aside {
+      position: sticky;
+      top: 22px;
+      padding: 20px;
+    }
+
+    h2, h3, h4, p {
+      margin-top: 0;
+    }
+
+    h2 {
+      margin-bottom: 14px;
+      font-size: 26px;
+      line-height: 1.24;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+      font-size: 19px;
+      line-height: 1.35;
+    }
+
+    h4 {
+      margin-bottom: 8px;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    p { margin-bottom: 14px; }
+    p:last-child, ul:last-child, ol:last-child { margin-bottom: 0; }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 1.35em;
+    }
+
+    li + li { margin-top: 8px; }
+
+    strong { color: #0f3d2a; }
+
+    .lead-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .lead-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: #fbfdfb;
+    }
+
+    .lead-card strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--green);
+      font-size: 15px;
+    }
+
+    .tag {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--green);
+      background: var(--soft-green);
+    }
+
+    .quote {
+      border-left: 4px solid var(--green);
+      background: #f7fbf8;
+      padding: 18px 20px;
+      color: #28372e;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .score-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .score-table th, .score-table td {
+      border: 1px solid var(--line);
+      padding: 11px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .score-table th {
+      background: #eef5f0;
+      color: #213328;
+    }
+
+    .layer {
+      border-left: 3px solid var(--green);
+      padding: 4px 0 4px 18px;
+      margin: 18px 0;
+    }
+
+    .original {
+      background: #f6f8fa;
+      border-left: 4px solid var(--blue);
+    }
+
+    .original p, .original li {
+      color: #2a3642;
+    }
+
+    .original h2, .original h3 {
+      color: #1d3a5f;
+    }
+
+    .en {
+      font-family: "Georgia", "Times New Roman", serif;
+      letter-spacing: .2px;
+    }
+
+    .divider-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 6px 0 16px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .divider-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .nav-title {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .toc {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .toc li + li { margin-top: 8px; }
+
+    .toc a {
+      color: var(--ink);
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .side-note {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer {
+      padding: 28px 0 46px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: static;
+      }
+
+      .lead-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .wrap {
+        width: min(100% - 24px, 1120px);
+      }
+
+      header {
+        padding-top: 42px;
+      }
+
+      section {
+        padding: 22px;
+      }
+
+      .score-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+  
+.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:12px;text-align:left;vertical-align:top}th{color:var(--green)}code{overflow-wrap:anywhere}article{min-width:0}
+</style></head><body><header><div class="wrap"><p class="eyebrow">Agent 工作流 / 批判性思考 / 人类验收</p>
+<h1>把执行交给 Agent，<br>把判断留在手中</h1>
+<p class="dek">Addy Osmani《Critical thinking when agents do the work》截图节选翻译、全文要点与研究分析。我们要保留的不是每一步手工操作，而是理解目标、审查证据与承担结果的能力。</p>
+<div class="meta"><span class="pill">报告日期：2026-11-29</span><span class="pill">原文作者：Addy Osmani</span><span class="pill">截图译文 · 全文总结 · 实践分析</span></div></div></header>
+<main class="wrap"><article>
+<section id="summary"><h2>执行摘要</h2>
+<p><strong>这篇文章不主张少用 Agent，而是提醒使用者：高效委派任务，不应悄悄变成放弃判断。</strong>当输出速度和表面质量都提高，人更容易把答案直接当成事实，把测试通过当成全面正确，把完成通知当成责任已经转移。</p>
+<p>本文最重要的判断是：应把批判性思考设计到工作流里，而非寄希望于人在最后“认真看一眼”。任务开始前确定目标与验收，交付时查看证据、关键假设和未覆盖的风险，才有机会真正理解自己批准的东西。</p>
+<p><a href="https://x.com/addyosmani/article/2117512471930167377">阅读作者原文 →</a></p>
+<p class="side-note">范围说明：译文仅限用户提供截图中的完整可辨识内容；其余原文以中文概要与独立分析呈现，非整篇译文。原文是经验性观点文章，不应当作实验已证明“用 AI 必然使人退化”的证据。</p>
+</section>
+<section id="translation"><h2>一、截图节选译文</h2>
+<p class="tag">用户提供内容的翻译 · 非全文转载</p>
+<h3>当 Agent 完成工作时的批判性思考</h3>
+<div class="en-block">
+<p>过去，人们教我们以谦逊的好奇心和适度的怀疑来面对新信息：接触不同观点，再形成自己的看法。这依然成立。但如今，随着这么多工作都交由 Agent 完成，我的日常工作越来越不再迫使我进行批判性思考。</p>
+<p>对于那些已经全面采用 Agent 工作流的工程师和产品人员——同时运行多个会话，并期待模型继续进步——我想说：我非常喜欢这些工具。我写这篇文章，并不是为了劝大家减少使用 Agent 工作流。</p>
+<p>我的目标是：在一个几乎什么都能交给 Agent 的世界里，帮助你保留批判性思考。</p>
+<p>过去，我们的大部分认知加工和审美判断，都发生在问题提出与答案出现之间。如今，这段间隔已经缩短到以秒计。</p>
+</div>
+<p>以上对应截图开头的可辨识段落。截图后部存在遮挡与截断，不将缺失内容补写为“截图译文”。下面的总结依据从作者公开页面取得的原文正文。</p>
+</section>
+<section id="spectrum"><h2>二、全文核心：从合理卸载到放弃判断</h2>
+<p>作者把使用 AI 的方式描述成一个连续谱，而不是“用了就有害”或“不用才独立”的二选一。</p>
+<div class="table-scroll"><table><thead><tr><th>状态</th><th>含义</th><th>如何自查</th></tr></thead><tbody>
+<tr><td>认知卸载<br>Offloading</td><td>委派具体工作，保留对结果的理解和责任。</td><td>能说明委派目的、可信证据和适用边界。</td></tr>
+<tr><td>判断让位<br>Deferral</td><td>不再把模型答案当候选解释，而把它直接用作下一步前提。</td><td>有没有验证关键结论，就把它传给下一环？</td></tr>
+<tr><td>认知投降<br>Surrender</td><td>接受答案为自己的判断，却缺乏核对和解释意愿。</td><td>被问到依据时，能否解释或重建理解？</td></tr>
+</tbody></table></div>
+<p>原文并未要求人脑永久保存整个复杂系统。它允许按需重建局部理解，也承认低风险事项可以充分委派。关键是知道自己不知道什么，并让理解要求与后果相匹配。</p>
+<p><strong>本文解读：</strong>真正的边界不是“有没有亲手做”，而是关键时候能否解释为什么相信它、它可能错在哪里，以及出了问题谁来处理。</p>
+</section>
+<section id="verification"><h2>三、总结：连验证本身也可能被外包掉</h2>
+<p>作者肯定自动验证循环：让 Agent 运行测试、操作应用、根据反馈修正，比只看生成结果更可靠。但他同时指出，通过某项检查，不能推导出全部要求都满足。</p>
+<p>特别需要注意同源错误：如果功能实现与测试共同接受了一个错误前提，两者仍可能互相吻合。真正要问的是检查验证了哪些性质，还有哪些重要情况没进入检查范围。</p>
+<p><strong>本文建议：</strong>为每次重要交付保留一份“证据摘要”，而不是仅保留成功标记：</p>
+<ul><li>实际运行了什么检查，针对哪个版本或产物。</li>
+<li>得到了什么结果，结果支持什么结论。</li>
+<li>哪些要求尚未覆盖，为什么暂时可以接受或必须升级。</li>
+<li>关键事实能否回到原始数据、命令输出或真实界面核对。</li></ul>
+<p>这不是要求所有任务都做复杂测试。简单文案或可逆的小改动，应使用与其影响相称的检查；高影响、难撤销的工作才需要更强证据。</p>
+</section>
+<section id="decisions"><h2>四、总结：要审查 Agent 替你作出的决定</h2>
+<p>原文提醒，长任务中的重要选择可能藏在过程中：默认值、范围取舍、冲突需求的解释、没有继续调查的问题，都不一定出现在“任务成功”的汇报里。</p>
+<p>因此审阅不仅是检查最终产物，还应理解任务如何被重新解释。多人、多 Agent 接力时，若每一轮只看上一轮摘要，离原始材料也可能越来越远。</p>
+<p><strong>本文解读：</strong>不必恢复所有中间思考。应要求可交付的事实记录：采用了什么假设、做了什么选择、依据是什么、尚未确定什么。这比索取冗长的推理叙述更方便核查。</p>
+<p>有价值的自查方式，是抽取一个关键结论，尝试不用汇报中的套话解释它。如果解释不了，可以让 Agent 帮助重建局部背景，但不把“又得到一段流畅解释”误当作独立核实。</p>
+</section>
+<section id="capacity"><h2>五、总结：并行产出受制于审阅能力</h2>
+<p>作者讨论了一种常见不平衡：Agent 的产出越来越快，人能理解、批准并负责的结果却没有同步增长。积压出现时，再加会话可能只是增加待审工作。</p>
+<p><strong>本文分析：</strong>可以把它看成一个简单的流量问题。若生成速度持续高于合格验收速度，未验收库存就会增长。这是对工作流的解释，不是本文量测得到的公式或实证结果。</p>
+<ul><li><strong>减少不必要的产出：</strong>先确认需求是否值得做，避免批量生成没人使用的成果。</li>
+<li><strong>提高确定性筛选能力：</strong>将重复、明确的问题交给程序检查。</li>
+<li><strong>按风险分流：</strong>低影响任务不使用高成本审阅，高影响任务不以普通完成通知代替批准。</li>
+<li><strong>限制在制任务：</strong>当队列已满，优先清理验收阻塞，而不是继续扩大并行。</li></ul>
+<p>应该观察的是“合格交付、真实使用和返工”，不是单独优化生成量、消息量或会话数量。</p>
+</section>
+<section id="intent"><h2>六、总结：目标与质量标准仍须有人负责</h2>
+<p>作者认为，Agent 可以补足模糊指令，却不能保证补出来的是用户真正想要的目标。输入清晰，意味着用户先想过对象、范围和什么算完成；这也是判断工作的一部分。</p>
+<p>他还建议有意识地保留重要技能，通过定期实践与反思来校准能力。本文将其视为作者的实践建议，不将具体频率包装成经过实验验证的最佳方案。</p>
+<p><strong>本文判断：</strong>需要保留的技能未必是每一种执行细节，更应优先保留能发现错误、明确约束和处理失效的能力。不同岗位的选择不同，不能把不手写代码或使用自动化直接等同于能力丧失。</p>
+</section>
+<section id="protocol"><h2>七、落地框架：把判断放进三个环节</h2>
+<p class="tag">以下是本文的实施设计，非原文固定模板</p>
+<div class="table-scroll"><table><thead><tr><th>环节</th><th>人需要明确什么</th><th>交付记录</th></tr></thead><tbody>
+<tr><td>任务前</td><td>要解决的问题、预期方向、硬约束与完成条件。</td><td>简短任务说明，列出待验证假设。</td></tr>
+<tr><td>执行中</td><td>哪些变化触发暂停，什么情况需要人工决定。</td><td>重要假设变化、范围变更和阻塞。</td></tr>
+<tr><td>交付时</td><td>是否满足目标，证据够不够，残余风险由谁接受。</td><td>产物、检查结果、未覆盖项与责任人。</td></tr>
+</tbody></table></div>
+<h3>可复用的交付要求</h3>
+<div class="en-block"><p>完成任务后，请分别列出：最终产物；你实际执行的检查及结果；你采用的重要假设和范围取舍；尚未验证的要求。遇到缺少证据的结论，请明确标注，不要用“应该没问题”代替核验。</p></div>
+<p>这段指令能改善汇报，但不是可靠性的硬保证。涉及发布、付款、权限或生产数据时，仍须在实际工具和流程中执行相应控制。</p>
+</section>
+<section id="examples"><h2>八、两个例子：怎样避免把“完成”当“正确”</h2>
+<h3>研究报告</h3>
+<p>任务完成后，抽查一个决定建议方向的关键事实，回到原始来源确认数字、时间和适用范围；检查推论是否超出证据。不要因为引用链接存在，就默认链接支持了全部结论。</p>
+<p>更清楚的验收标准可以是：核心主张有原始出处，观察与推断有标注，覆盖缺口明确。这里的抽查并不能证明全文无错，但可以把高影响错误优先暴露出来。</p>
+<h3>网页发布</h3>
+<p>构建通过只能证明一部分技术条件。HTTP 200 只能说明请求成功，可能仍然返回旧页面。若任务是补充新章节，应核对公网正文里的独特标题；如果任务涉及交互，还要检查用户操作后是否产生预期结果。</p>
+<p><strong>本文提出的关键区别：</strong>验收应对应用户要达到的状态，而不是对应最容易获得的一盏绿灯。</p>
+</section>
+<section id="limits"><h2>九、研究边界与不同意见</h2>
+<ul><li><strong>这是方法论，不是因果证明。</strong>本文没有独立核验原文引用的全部认知研究，不报告使用 Agent 导致技能下降的效应大小。</li>
+<li><strong>理解也有成本。</strong>不能要求所有参与者都掌握系统全貌，应根据职责和后果决定需要理解到哪一层。</li>
+<li><strong>模型评审不是完全独立的证据。</strong>不同模型可能补充视角，也可能共享盲点；关键主张仍应回到可核对的数据和行为。</li>
+<li><strong>责任是组织问题。</strong>“人负责”不能成为空话，需要具体到谁可以批准、谁能接管、谁接受残余风险。</li>
+<li><strong>更多流程不必然更好。</strong>低影响工作不应因繁复验收而失去自动化价值；检查强度应与风险相称。</li></ul>
+<p>因此，本文赞同“保留判断”的方向，但不把它理解成所有工作都须人工复做。更合理的是改善证据、分工和升级机制，让有限的人类注意力集中在重要不确定性上。</p>
+</section>
+<section id="conclusion"><h2>最后结论</h2>
+<p><strong>Agent 可以承担更多执行，甚至承担部分核验；但用户和组织仍须决定什么值得做、什么证据足够，以及由谁接受后果。</strong></p>
+<p>最实用的变化不是每天提醒自己“保持怀疑”，而是把目标、证据和责任写进工作流。这样，判断不依赖临时的警觉，也不随产出量增长而自动被挤掉。</p>
+<h3>来源与核验范围</h3>
+<p>主来源：Addy Osmani，<a href="https://x.com/addyosmani/article/2117512471930167377">Critical thinking when agents do the work</a>，页面显示 11 月 3 日。2026-11-29 从作者公开页面取得正文，核读覆盖开头、主要章节与结尾；截图节选由用户提供。</p>
+<p>本文未重新实施认知实验，未验证所有外链研究；作者观点、全文概要和本文实践设计已分开标注。此处不提供截图之外原文的全文翻译或转载。</p>
+<p>关联研究：<a href="/research/2026/11/18/yc-grokbot-ai-coworkers/">当创造快于判断：YC Grok Bot 对谈</a>；<a href="/research/2026/11/26/ship-first-managed-agent/">Managed Agents 教程与生产边界</a>。</p>
+</section></article><aside><p class="nav-title">阅读导航</p><ol class="toc">
+<li><a href="#summary">执行摘要</a></li><li><a href="#translation">截图节选译文</a></li><li><a href="#spectrum">三种认知状态</a></li><li><a href="#verification">验证的盲区</a></li><li><a href="#decisions">隐含决策</a></li><li><a href="#capacity">审阅能力与积压</a></li><li><a href="#intent">目标与能力校准</a></li><li><a href="#protocol">三环节实践框架</a></li><li><a href="#examples">两个验收例子</a></li><li><a href="#limits">边界与不同意见</a></li><li><a href="#conclusion">结论与来源</a></li></ol>
+<div class="side-note"><p>重点不是少用 Agent，而是知道什么可以委派，什么需要证据和明确责任。</p><a href="/research/">返回研究目录 →</a></div></aside></main>
+<footer><div class="wrap">2026-11-29 · 节选翻译、全文总结与研究分析 · <a href="/">OpenClaw Publish</a></div></footer><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"7aa547f56ce04b83874490d54efa2b5b"}'></script></body></html>
