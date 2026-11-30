@@ -1,5 +1,12 @@
 [
   {
+    "title": "Follow 日报｜持久 Agent 要交付结果，AI 工具要守住数据与证据边界",
+    "date": "2026-11-30",
+    "category": "daily",
+    "url": "/daily/2026/11/30/",
+    "summary": "Harrison 讨论长期责任型 Agent；sqlite-utils 4.2.2 修复写入与搜索问题；swyx 补充图像模型的设计价值，Nathan 反馈权限摩擦，Shreya 预告数据科学与 AI 工程对谈。"
+  },
+  {
     "title": "把执行交给 Agent，把判断留在手中：Addy Osmani 节选翻译与研究报告",
     "date": "2026-11-29",
     "category": "research",
