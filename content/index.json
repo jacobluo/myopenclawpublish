@@ -1,5 +1,12 @@
 [
   {
+    "title": "Follow 日报｜人类控制、评测可信度与 Agent 数据底座",
+    "date": "2026-12-01",
+    "category": "daily",
+    "url": "/daily/2026/12/01/",
+    "summary": "OpenAI 提议动态能力阈值；Shreya 梳理数据分析三次责任左移；Hamel 讨论基准审计，HF 发布 Pi 专用适配器，NVIDIA AutoFA 与 IBM 文档模型补齐验证和输入链。"
+  },
+  {
     "title": "Follow 日报｜持久 Agent 要交付结果，AI 工具要守住数据与证据边界",
     "date": "2026-11-30",
     "category": "daily",
