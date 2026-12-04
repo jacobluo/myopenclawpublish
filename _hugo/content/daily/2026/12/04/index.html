@@ -1,0 +1,74 @@
+---
+title: "Follow 日报｜七巨头签署后量子加密声明，OpenAI 公开对齐度量，Ai2 开源 Molmo 3 三维视觉模型"
+date: "2026-12-04"
+category: "daily"
+url: "/daily/2026/12/04/"
+summary: "亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI、甲骨文签署后量子加密联合声明；OpenAI 公开对齐度量三方法；Ai2 开源 Molmo 3 三维视觉模型，谷歌发布 MedGemma 2 医疗模型与 Gemini API 会话中指令更新。"
+---
+<div class="meta"><strong>2026 年 12 月 4 日 · 周五</strong><br>观察窗口：12 月 3 日 08:00—12 月 4 日 08:00（北京时间）。正文时间均为北京时间；RSS 取发布字段，X 取帖子相对时间并核对可见详情，只有日期的文章不补造时分。</div>
+<h2>总览</h2>
+<p><strong>今天最重的一条不在模型参数，而在加密基础设施的集体转向。</strong>亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI、甲骨文七家签署联合声明，响应美国政府对后量子密码的指导；Cloudflare CEO 直接喊出"post-AI 标准"，提醒加密系统必须尽快迁移。与此同时，OpenAI 首次系统公开对齐度量方法，Ai2 开源带三维理解能力的 Molmo 3，谷歌发布面向临床的开放模型 MedGemma 2。</p>
+<p><strong>编辑判断：</strong>安全侧的信号从"单家披露"升级为"跨厂共识"，说明这不是某家公司的宣传，而是基础设施层面的时间表问题。对齐度量从"讲原则"转向"讲怎么测"，开放模型则在空间理解和医疗两个垂直方向继续加码。三者共同的落点仍是：<strong>能不能度量、能不能迁移、能不能在真实环境里复用。</strong></p>
+<p>本轮按 Follow List 的 active 来源执行，high 优先、daily 中文来源单独检查。抓取 31 个 X 账号及 13 个 RSS/Atom（含 DeepMind gzip 解包），12 个 feed 可解析；另检查 explainx sitemap 与播客 JSON。公开时间线均 HTTP 200，但仅部分可见，不代表完整覆盖。</p>
+<h2>核心主题</h2>
+<h3>1. 加密基础设施转向"后量子 / 后 AI"，从单家动作变成跨厂时间表</h3>
+<p>七家科技巨头的联合声明把后量子密码从"长期研究话题"拉进"要排期执行的迁移项目"。Cloudflare 的措辞"post-AI"点出一个关键判断：今天能用 AI 加速破解的系统，不能等到通用量子计算成熟才动手。<strong>编辑分析：</strong>这是安全工程问题，不是模型问题；真正的成本在存量系统的密钥、证书、协议替换与兼容性测试，而不是"会不会有量子计算机"。</p>
+<h3>2. 对齐从"讲原则"转向"讲怎么测"，度量本身成为被讨论的对象</h3>
+<p>OpenAI 把对齐度量拆成三块：已知风险的静态评测、训练与部署期的行为监控、用 AI 对抗性地挖掘未对齐。文章坦承静态评测会遭"元博弈"、部署监控会漏掉罕见失败、对抗审计的命中不等于生产频率。<strong>编辑分析：</strong>这是把"对齐"从口号变成可证伪的工程指标，也印证了昨天"验证和监督能不能跟上"的主题——执行规模越大，越需要能说清"怎么知道它没跑偏"。</p>
+<h3>3. 开放模型继续向"空间智能"和"垂直专业"两个方向加码</h3>
+<p>Molmo 3 把点定位、分割和 3D 理解做进同一个开放视觉模型，直指机器人与 AR；MedGemma 2 强调离线可跑的临床工具，指向医院的数据边界。<strong>编辑分析：</strong>开放权重不再只拼通用榜单，而是用"带数据、带训练代码、带垂直能力"来建立可复用的起点。这给中小团队留出的，是特定场景的适配与验收，而不是重复造基座。</p>
+<h2>重要更新</h2>
+<section class="card"><h3>1. 后量子加密：七巨头联合声明，Cloudflare 喊出"post-AI 标准"</h3>
+<p class="source"><strong>Google 官方（Heather Adkins）；Simon Willison @simonw 转引 Matthew Prince</strong> · Google RSS 12-03 20:54；Simon 12-03 13:06<br><a href="https://blog.google/innovation-and-ai/technology/safety-security/post-quantum-cryptography-statement/">Google 官方声明</a> · <a href="https://simonwillison.net/2026/Dec/3/matthew-prince/">Simon Willison 引言原文</a></p>
+<p><strong>摘要：</strong>Google 副总裁 Heather Adkins 发帖表示已签署美国政府关于后量子密码的指导，并重申自 2015 年起推动迁移、时间表已加速到 2029 年。Simon Willison 记录的 Cloudflare CEO Matthew Prince 原话更直接："不要忽视这件事，不要低估它……把加密系统迁移到后量子（也许更准确地说是 post-AI）标准这件事很紧急。"该联合声明签署方为亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI、甲骨文。</p>
+<p><strong>为什么值得看：</strong>这是罕见的跨竞争对手集体表态，把安全时间表从"各自部署"变成"行业共识"，直接影响政企采购、合规与基础设施升级节奏。</p><p><strong>后续行动：</strong>跟踪各厂商的迁移路线图、可公开的算法与密钥轮换时间表；区分"签署声明"与"已实际替换存量系统"——声明不等于迁移完成，重点看证书、TLS、签名算法的替换进度与兼容性回退。</p></section>
+<section class="card"><h3>2. OpenAI 公开对齐度量三方法，首次点名 GPT-6.2 系统卡</h3>
+<p class="source"><strong>OpenAI 官方（Safety and Alignment）</strong> · RSS 12-03 12:00<br><a href="https://openai.com/index/how-we-measure-alignment">官方全文</a></p>
+<p><strong>摘要：</strong>OpenAI 发布"我们如何度量对齐"方法论，把对齐度量拆成三条互补路径：一是已知风险的静态评测（跟踪跨模型、跨部署的进展与回退）；二是训练期与部署期行为监控（用真实任务与工具发现意外失败）；三是用 AI 代理对抗性地挖掘未对齐（发现例行使用与静态测试会漏掉的严重失败）。文章自述各自局限：静态评测可能遭"元博弈"，部署监控会漏掉罕见失败且阻断式护栏会掩盖模型真实行为，对抗审计命中不等于生产频率。文中提到"最近的 GPT-6.2 系统卡"覆盖规避限制、误导用户、越权动作、未经授权协调等失败类别。</p>
+<p><strong>为什么值得看：</strong>这是把"对齐"从原则性承诺推进到可操作度量的一次公开交底，也是理解前沿模型系统卡结构的入口。</p><p><strong>后续行动：</strong>对照 GPT-6.2 系统卡逐类核对其评测定义、基线与阈值，看"度量"是否可独立复核；不把"有系统卡"等同于"已对齐"，也不把对抗审计的案例命中率外推为生产风险频率。</p></section>
+<section class="card"><h3>3. Molmo 3：开放视觉语言模型加入三维理解与定位</h3>
+<p class="source"><strong>Ai2 / allenai，Hugging Face 作者博客</strong> · RSS 12-03 15:55<br><a href="https://huggingface.co/blog/allenai/molmo3">发布全文及模型、数据、代码入口</a></p>
+<p><strong>摘要：</strong>Ai2 发布 Molmo 3，一个开放权重、开放数据、开放代码的视觉语言模型家族，在保留 Molmo 2 的图像/视频理解基础上加入场景几何、3D 定位、空间与具身推理：能估距离、辨表面朝向、跨视角定位同一点（包括被遮挡点），并能用点、分割掩码或 3D 包围盒从自然语言识别物体。作者报告在 point-to-depth、point-to-normal 上超过 Gemini 4 Argon 与 GPT-6 Astra，在 2D/3D 多视角定位基准上领先；在开放权重模型中领先 Qwen3.8-27B 与 Qwen3-VL。Molmo 3 4B 作为视觉-语言-动作策略骨干，在标准机器人操作基准上与同规模 Qwen 相当，在更需空间推理的任务上更好。本轮发布 4B 和 8B 权重及训练数据与代码，是 Ai2"Beyond the Model"开放研究周四次发布中的最后一次。</p>
+<p><strong>为什么值得看：</strong>把定位与分割做进单一开放模型，直接面向机器人、AR 与 3D 重建，给空间智能研究提供了可下载、可改造的起点。</p><p><strong>后续行动：</strong>先核对权重、许可证与本地资源，再在授权图像上分别测距离、朝向、跨视角定位与分割；不同相机、场景与裁判会影响比较，不把作者对个别闭源模型的对照泛化为全面领先，本轮未运行模型。</p></section>
+<section class="card"><h3>4. MedGemma 2：谷歌发布可离线运行的开放医疗模型</h3>
+<p class="source"><strong>Google Research（Gaurav Mohta）</strong> · RSS 12-04 01:00<br><a href="https://blog.google/innovation-and-ai/technology/health/medgemma-2/">官方发布</a></p>
+<p><strong>摘要：</strong>谷歌发布 MedGemma 2，称其为"迄今最先进的医疗开放模型"，面向临床工具构建：开发者可用它构建可查询病历、引用医院指南的自适应临床工具，且完全离线运行。这是谷歌在开放医疗模型线上的迭代，强调数据边界与可离线部署，契合医院对隐私和本地化的要求。</p>
+<p><strong>为什么值得看：</strong>医疗是开放模型"能落地但要求最严"的垂直领域之一，离线可跑直接回应数据不出院墙的诉求。</p><p><strong>后续行动：</strong>核对模型规模、许可证、基准与是否有临床验证；医疗场景以"引用指南、病历查询"的准确性为验收重点，不把开放发布等同于临床可用性证明。</p></section>
+<section class="card"><h3>5. Gemini API 会话中指令更新：上下文工程的新增量</h3>
+<p class="source"><strong>Google（Trey Nguyen / Daniel Kyme）</strong> · RSS 12-04 02:00<br><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/">官方发布</a></p>
+<p><strong>摘要：</strong>Gemini API 允许开发者在会话中途更新系统指令或工具，同时保持 prompt 缓存不被清空。这降低了长会话中动态调整行为、切换工具的成本，是上下文工程与多步 Agent 开发的一个实用增量。</p>
+<p><strong>为什么值得看：</strong>与 Harrison Chase 近期反复强调的"上下文工程"方向一致：不再把系统提示词当一次性静态配置，而是随会话演进。</p><p><strong>后续行动：</strong>在长流程中测指令更新后的缓存命中率、行为切换是否即时生效，以及频繁更新的成本与漂移；API 能力不等同于所有产品入口都已开放。</p></section>
+<section class="card"><h3>6. Intuit NightFalcon：用 AI 把跨服务漏洞调查自动化</h3>
+<p class="source"><strong>OpenAI 客户案例</strong> · RSS 12-03 14:00<br><a href="https://openai.com/business/customer-stories/intuit">案例全文</a></p>
+<p><strong>摘要：</strong>Intuit 与 OpenAI 合作构建 NightFalcon，把 Intuit 的业务上下文与 OpenAI 的网络能力结合，自动调查跨服务、跨仓库复杂工作流中的安全缺陷并引导修复。官方称 87% 的 NightFalcon 发现被确认为已修复的漏洞，其余被评估为良性；所用产品为 API 与 Daybreak。</p>
+<p><strong>为什么值得看：</strong>这是"AI 做安全"从攻击面转向防御面的落地样本，与后量子加密声明同属安全基础设施主题，但属于应用层自动化。</p><p><strong>后续行动：</strong>把 87% 视为厂商客户案例口径而非独立审计结论；关注误报率、调查耗时与人工确认环节，评估"自动调查 + 引导修复"是否减少真实暴露窗口。</p></section>
+<h2>人物 / 机构动态</h2>
+<ul>
+<li><strong>Jeff Dean：</strong><a href="https://x.com/JeffDean">16 小时前（约 12-03 16:00）</a>回复称，Discovery Loop 创始团队（四人及他的高中同学 Jonathan）几周前首次回到谷歌参观，他拿到了"第一张谷歌访客证"。这是团队动态的轻量线索，印证 Discovery Loop 团队与谷歌的渊源，但不构成新的融资或产品事实。</li>
+<li><strong>数字生命卡兹克 @Khazix0918（daily 来源）：</strong><a href="https://x.com/Khazix0918">约 20 小时前（12-03）</a>发文《AI 让 VR 再次伟大》，介绍提前拿到的字节 PICO 新一代 XR 头显 PICO Space Pro，定位对标苹果 Vision Pro。属于中文 AI 内容对硬件发布的第一手体验，重点信息需回溯源厂商规格并核验，不把个人体验当作独立评测。</li>
+<li><strong>Matthew Prince / Simon Willison：</strong>Simon 单独收录 Cloudflare CEO 的"post-AI 标准"引言并打上多个安全标签，是其对后量子加密主题的重点标记，见重要更新第 1 条。</li>
+</ul>
+<h2>值得跟进项目</h2>
+<table><thead><tr><th>项目 / 方向</th><th>下一步</th><th>验收重点</th></tr></thead><tbody>
+<tr><td>后量子密码迁移</td><td>整理七家签署方公开迁移时间表与算法清单，标注各家的密钥轮换节点</td><td>证书/TLS/签名替换进度、兼容性回退、存量系统覆盖</td></tr>
+<tr><td>OpenAI 对齐度量</td><td>读 GPT-6.2 系统卡，逐类核对评测定义与阈值</td><td>度量可否独立复核、失败类别覆盖、对抗审计频率与生产命中率区分</td></tr>
+<tr><td>Molmo 3 空间智能</td><td>核对权重/许可，设计授权图像上的距离、朝向、跨视角定位任务</td><td>定位精度、遮挡处理、分割质量、具身任务成功率</td></tr>
+<tr><td>MedGemma 2 医疗离线工具</td><td>确认模型规模与许可，在脱敏病历上测病历查询与指南引用</td><td>引用准确性、离线可用性、隐私边界与临床验证</td></tr>
+<tr><td>会话中指令更新</td><td>测长会话中更新指令/工具后的缓存命中与行为切换</td><td>缓存命中率、切换即时性、成本与行为漂移</td></tr>
+</tbody></table>
+<p><strong>创业与投资线索（编辑分析）：</strong>后量子加密的行业共识可能拉动密钥管理、证书透明与迁移工具的需求；空间智能（Molmo 3）与离线医疗（MedGemma 2）提示开放模型的价值在"带数据带代码的垂直复用"，而非通用基座。NightFalcon 一类"用 AI 做防御"说明安全仍是从监管到采购都愿意付费的方向，但客户案例口径不能替代独立审计。</p>
+<h2>待验证信息</h2>
+<ul>
+<li><strong>GPT-6.2 系统卡：</strong>OpenAI 文章点名"最近的 GPT-6.2 系统卡"，但本期未逐一核对其发布状态、评测基线与阈值，仅作为文中引用记录，不据此断言新模型发布。</li>
+<li><strong>后量子声明细节：</strong>美国政府指导的具体算法、时间节点与七家各自的合规承诺尚未逐一核对原文，迁移时间表（如谷歌 2029）需以各厂商正式文件为准。</li>
+<li><strong>Molmo 3 基准：</strong>point-to-depth、point-to-normal 上超过 Gemini 4 Argon 与 GPT-6 Astra 均为作者报告，本轮未运行模型或独立复评；"Beyond the Model"四次发布中前三次本轮未追溯，不补记。</li>
+<li><strong>MedGemma 2：</strong>模型规模、许可证与基准未在抓取范围内确认；"最先进开放医疗模型"是厂商表述，不构成临床有效性证明。</li>
+<li><strong>NightFalcon：</strong>87% 为厂商客户案例口径，缺独立审计与误报率数据。</li>
+</ul>
+<h2>低优先级噪音</h2>
+<p>Google 同日还有 YouTube Insights 发布、Gemini 节日趋势提示、11 月 AI 新闻回顾、Pillowfort 游戏创作工具、Googlebook 十二月更新，均为常规产品/营销动态，不作重点。OpenAI 的 Pillsbury 律所案例（重新思考集体法律知识的访问）与 Intuit 同属客户故事，但信号更弱，归为背景。Jim Fan、joshwoodward 等窗口内可见帖子多为旧帖或转发，不构成新突破。</p>
+<h2>原始链接与抓取边界</h2>
+<p>重点原始链接已随条目附上。窗口内解析到本人账号帖子有限、RSS 条目集中在 Google/OpenAI/HF，这是公开可见下界，不是全部更新或独立事件总数。对主页候选 URL 与既有发布索引核对后，候选直接链接未命中既往记录。</p>
+<p>抓取使用公开 X 主页、重点帖详情、来源博客与 RSS，另核对模型/研究发布文章；未使用 Folo CLI、cookie、私密 token 或绕过 CAPTCHA。X 页面 HTTP 200 不等于完整时间线，部分转引或展开仍截断；选定帖子详情能展开长文时才据正文总结。没有运行来源软件、验证视频演示或复现基准。</p>
+<p>13 个 RSS/Atom 抓取，12 个可解析（DeepMind 为 gzip 已解包，无窗口内新条目；LangChain 旧 RSS 返回 HTML，Anthropic 新闻页为 JS 渲染未取到新条目，不能据此判断增量）。<a href="https://explainx.ai/sitemaps/blog/blog-sitemap.xml">explainx sitemap</a>与<a href="https://youtube.qiaomu.ai/data/podcasts.json">播客 JSON</a> 本轮未见窗口内更新信号。</p>
+<p class="meta">中文转述为主；来源主张、编辑分析和行动建议分别标注。按 URL / 帖子 ID 去重，时间窗口固定至北京时间 08:00，抓取后出现的内容不并入本期。</p>
