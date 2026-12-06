@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/research-brief.css">
+    <title>Follow 日报｜密码学声明的边界、Agent 工单协作与可验证的主动研究</title>
+    <meta name="description" content="OpenAI 与 Anthropic 联合声明支持加速后量子迁移，但不支持社交平台的全面破解推断；Harrison 以工单连接评测、人工介入和长期状态；Quail 提供低成本评测路线；独立复算 Dot 案例的 633 码字构造。">
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"7aa547f56ce04b83874490d54efa2b5b"}'></script>
+
+
+  </head>
+  <body class="portal-page portal-section-daily">
+    <header class="portal-top">
+      <div class="portal-wrap portal-top-inner">
+        <a class="portal-identity" href="/">
+          <span class="portal-logo">CP</span>
+          <span>
+            <strong>CoBuddy Pages</strong>
+            <span>Daily · Research · Deliverables</span>
+          </span>
+        </a>
+        <nav class="portal-nav" aria-label="站点导航">
+          <a href="/">Overview</a>
+          <a href="/research/">Research</a>
+          <a href="/daily/" class="current">Daily</a>
+          <a href="/deliverables/">Deliverables</a>
+        </nav>
+      </div>
+    </header>
+    <main class="portal-wrap">
+<section class="portal-page-head daily-single-head">
+  <div>
+    <p class="portal-kicker">Daily</p>
+    <h1>Follow 日报｜密码学声明的边界、Agent 工单协作与可验证的主动研究</h1>
+      <p class="portal-lead">OpenAI 与 Anthropic 联合声明支持加速后量子迁移，但不支持社交平台的全面破解推断；Harrison 以工单连接评测、人工介入和长期状态；Quail 提供低成本评测路线；独立复算 Dot 案例的 633 码字构造。</p>
+  </div>
+  <aside class="portal-head-panel" aria-label="日报信息">
+    <div class="portal-head-row"><span>日期</span><strong>2026-12-06</strong></div>
+    <div class="portal-head-row"><span>栏目</span><strong>Daily</strong></div>
+    <div class="portal-head-row"><span>模板</span><strong>Hugo</strong></div>
+  </aside>
+</section>
+<div class="portal-layout daily-single-layout">
+  <aside class="portal-rail" aria-label="日报导航">
+    <div class="portal-rail-title">Daily</div>
+    <a href="/daily/"><span>返回日报</span><small>Archive</small></a>
+    <a href="/"><span>返回首页</span><small>Portal</small></a>
+    <a href="/research/"><span>研究板块</span><small>Research</small></a>
+  </aside>
+  <article class="report daily-report portal-article-card">
+    <div class="daily-content">
+      <div class="meta"><strong>2026 年 12 月 6 日 · 周日</strong><br>观察窗口：12 月 5 日 08:00—12 月 6 日 08:00（北京时间）。以下帖子与 RSS 时间均换算为北京时间；官方文章仅有日期时不补造时分。本文以中文转述和编辑分析为主。</div>
+<h2>总览</h2>
+<p><strong>今天最有价值的不是“能力又突破了”的口号，而是把主张拆成可核验的证据、可执行的流程和清楚的边界。</strong>OpenAI 与 Anthropic 的密码学联合声明已取得双方官方全文，明确支持加速后量子密码迁移，同时表示发现不影响 NIST 后量子标准、不构成对公众的即时威胁。它并没有公布攻击方法，更没有证明社交平台上“所有不超过 256 位的 ECC 都可低成本破解”的推论。</p>
+<p>Agent 工程侧，Harrison Chase 把工单解释为连接任务规格、异步人工介入和长期状态的接口；Shreya Shankar 推荐用 Quail 与开放模型降低批量评测成本。研究侧，Greg Brockman 分享的 Dot 案例给出了可重建的常重量码补丁：<strong>本期实际复算得到 633 个码字、权重均为 15、最小汉明距离为 12</strong>，但没有验证其自主性或搜索耗时。</p>
+<p>本期以 Follow List 的 active 为准：优先检查 22 个 high 账号，覆盖 31 个 X 公开主页及 2 个 Web 资源，可见窗口内本人帖子去重后 25 条。公开时间线只代表部分覆盖；“未见新帖”不等于账号没有更新。没有经本期证据确认的 Claude／Codex 新产品发布，不为补齐主题而制造发布新闻。</p>
+<h2>核心主题</h2>
+<h3>1. 安全披露不能被压缩成“密码学已经完了”</h3>
+<p>联合声明给出迁移方向与机构承诺，但没有给出受影响算法的完整列表、关键长度、攻击成本或可复现方法。<strong>编辑分析：</strong>对企业而言，合理响应是盘点密码依赖、长期保密数据及供应商迁移路线，先在测试环境验证兼容性；不是根据转帖临时替换生产证书或宣布所有现有系统都已失守。</p>
+<h3>2. 常驻 Agent 的稀缺资源是可验收的状态，而非更多对话</h3>
+<p>工单给“要做什么、等谁、何时完成”提供持续载体，Quail 则给“如何低成本判断大量结果”提供工具路线。<strong>编辑分析：</strong>两者组合的研究方向是按任务状态组织轨迹与评测，而非无限拉长提示词：任务必须有验收标准，阻塞必须有负责人，完成必须附证据。这是工程建议，不是本期已经部署或压测过的系统。</p>
+<h3>3. 主动科研要把“结果正确”与“过程自主”分开证明</h3>
+<p>Dot 的常重量码案例可通过有限计算验证输出；其是否完全无提示、是否仅用宣称的 CPU 时间，仍依赖作者叙述。Anthropic 的 loss 文章也强调测量口径：不同数据集上的数字不可直接横比，预训练损失无法覆盖 RL 带来的全部能力。<strong>编辑分析：</strong>投资和产品研究应优先寻找可复算产物、统一验收集和完整成本，而不是把故事、内部图表和用户规模数字混成一种“进步”。</p>
+<h2>重要更新</h2>
+<section class="card"><h3>1. 密码学联合声明：加速迁移，但没有公开“全面破解”的证据</h3>
+<p class="source"><strong>跟踪线索：Simon Willison @simonw、François Chollet @fchollet；核验：OpenAI、Anthropic 官方</strong> · 官方日期 12-05；Simon RSS 12-06 02:13；Chollet 帖 12-06 02:43<br><a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">OpenAI 全文</a> · <a href="https://www.anthropic.com/news/joint-statement-cryptography">Anthropic 全文</a> · <a href="https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/">Simon 引文入口</a> · <a href="https://x.com/fchollet/status/2129285542634570186">需要辨析的来源帖</a></p>
+<p><strong>摘要：</strong>两家公司称在测试未发布模型时分别发现部分互联网密码机制的数学弱点，已向美国政府报告，并强调这些发现不影响 NIST 后量子标准、不是对公众的即时威胁。双方计划把自身系统的后量子迁移提前到 2027 年上半年，关键系统更早完成，同时限制发现的访问、不公开方法与确切发现时间，并加强模型防护。声明还明确这些发现与 Anthropic 最近的格密码论文无关；Chollet 对 ECC 和位数的断言并非声明的已证实内容。</p>
+<p><strong>为什么值得看：</strong>这是明确的组织迁移承诺，影响长期数据保护和供应链准备；但公开信息不足以推算任意密钥的破解预算。来源帖中的社区注释同样提醒官方声明没有传达其结论，本期判断以官方正文为依据，而非把注释当作独立密码分析。</p>
+<p><strong>后续行动：</strong>建立算法／证书／密钥交换／数据保密期限清单，向基础设施供应商确认正式路线和版本；在测试环境验证后量子或混合方案的兼容性。政府 CISA 原文请求返回 403，本期未直接核验其全部要求；不据转述发布具体合规时限或攻击细节。</p></section>
+<section class="card"><h3>2. 工单是 Agent 的通信协议：任务、人工介入和长期状态</h3>
+<p class="source"><strong>Harrison Chase @hwchase17</strong> · 主文帖 12-06 01:03；审计补充 12-06 04:22<br><a href="https://x.com/hwchase17/status/2129260263098679585">完整展开的公开文章</a> · <a href="https://x.com/hwchase17/status/2129310496608452921">审计补充</a></p>
+<p><strong>摘要：</strong>Harrison 将工单分成三类：人建单、Agent 执行，用清楚的规格和完成条件支持评测；Agent 建单、人处理，承接后台运行中的阻塞与批准；Agent 建单、Agent 执行，用外部状态拆解长期目标并协调工作。文章以客户支持、LangChain 内部 GTM Agent 和 Factory Workstreams 说明这些模式，指出相似、独立且容易验收的任务适合先自动化。后续帖子补充工单有助于审计，但本期只核验其文章与发言，没有核验各案例的实际 ROI 或产品部署。</p>
+<p><strong>为什么值得看：</strong>它把“多 Agent 怎么协作”的抽象问题落到已有企业工作流，而不是先要求采购全新的协调平台。</p>
+<p><strong>后续行动：</strong>选一个低风险流程，用现有工单记录目标、输入、验收标准、负责人、阻塞原因和结果证据；先测结单质量、重开率与人工分钟数。文章提到的邮件等敏感动作仍应遵循实际授权，不将“常驻”误解为无限权限。</p></section>
+<section class="card"><h3>3. Quail：把大规模 LLM 评测中的简单判断放回小模型与 SQL</h3>
+<p class="source"><strong>Shreya Shankar @sh_reya；CMU Full Stack Data Lab／Quail</strong> · 帖子 12-05 10:32；文档本期读取，无新增发布日期保证<br><a href="https://x.com/sh_reya/status/2129041270865564074">推荐帖</a> · <a href="https://github.com/fsdatalab/quail">官方仓库</a> · <a href="https://fsdatalab.github.io/quail/docs/when-to-use">适用条件与成本案例</a> · <a href="https://fsdatalab.github.io/quail/docs/user-guide/models">模型与 GPU 条件</a></p>
+<p><strong>摘要：</strong>Shreya 称 Quail 可对 10 万条影评分别执行两个 LLM 判断，成本 0.37 美元，较 GPT-5 nano 便宜约 4.7 倍，并在部分查询中最高快于 vLLM 14 倍。官方文档将该成本限定为 Modal 租用单张 H100 的两个 AI.IF 过滤器，对照 API 估算约 1.75 美元；它不是任意评测任务的固定价格。仓库说明 Quail 是 Apache DataFusion 扩展，以 SQL 调用分类、过滤、抽取等 AI 函数，要求 Python 3.12 和受支持的 CUDA GPU；Quail 仓库已在既有发布索引中，本期新增的是这条评测成本讨论，不视为首次发布；本期未运行模型，也未复现速度或同质量成本。</p>
+<p><strong>为什么值得看：</strong>评测规模扩大时，成本常集中在重复判别；开放小模型、共享读取和查询规划提供了比“全部交给大模型打分”更具体的替代路线。</p>
+<p><strong>后续行动：</strong>先建立人工标注小样本，分别比较规则、小模型和大模型的误判／漏判，对不确定样本再升级；账单要纳入 GPU 空闲、加载、数据传输和维护。没有质量一致性对照前，不把价格比直接当成可兑现节省，也不将分类判断能力外推到复杂开放题评分。</p></section>
+<section class="card"><h3>4. Dot 主动研究案例：633 码字结果可复算，自主性另需证据</h3>
+<p class="source"><strong>Greg Brockman @gdb；原作者 William Echols／echo.ls</strong> · 分享帖 12-05 13:05；原文描述结果于 12-04 16:00 收到，未给时区，不擅自换算<br><a href="https://x.com/gdb/status/2129079697212629083">来源分享</a> · <a href="https://echo.ls/dots-cwc/">案例、补丁与叙述</a> · <a href="https://aeb.win.tue.nl/codes/cwc/d12/a32.12.15.630H">630 码字种子</a> · <a href="https://aeb.win.tue.nl/codes/Andw.html#d12">常重量码边界表</a></p>
+<p><strong>摘要：</strong>作者称其常驻 Dot 在监测研究进展时主动改进既有 630 码字构造：删除 6 个码字、加入 9 个，得到 A(32,12,15)≥633，并称自己已独立验证。<strong>本期另外下载原始种子、应用公开补丁并穷举 200,028 对码字：</strong>得到 633 个互异的 32 位码字，每个恰有 15 个 1，最小汉明距离为 12，确认这份构造满足所述下界。这个验证不证明 633 最优、不证明搜索完全无先前提示，也不验证作者转述的十几秒计算预算；本期窗口内新增的是传播与复核，非把 12-04 的发现重写成今日发生。</p>
+<p><strong>为什么值得看：</strong>相比只有截图的“AI 科研突破”，这里有可重建的离散对象和廉价验证器；它展示了监测—候选搜索—确定性校验的研究闭环。</p>
+<p><strong>后续行动：</strong>为适合离散搜索的小问题先写独立验证器，再限制搜索时间和计算预算；保存触发条件、历史指令与失败尝试，分别审计成果和自主行为。编码论中的常重量码构造不等于破解互联网加密，不能与上一条密码学声明混为同一发现。</p></section>
+<section class="card"><h3>5. Claude／GPT 的 loss 曲线：同一个词，不等于同一个标尺</h3>
+<p class="source"><strong>Sam Altman @sama、Nathan Lambert @natolambert；原文 Jared Kaplan／Anthropic</strong> · 原文 12-04（窗口外背景）；本期 Sam 回应 12-06 02:48，Nathan 观点 12-06 03:27<br><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">官方研究文章</a> · <a href="https://x.com/sama/status/2129286759980941733">Sam 的回应</a> · <a href="https://x.com/natolambert/status/2129296524697805294">Nathan 的交叉评测建议</a></p>
+<p><strong>摘要：</strong>Sam 对 Anthropic 公开预训练 loss 趋势表示感谢，Nathan 则希望看到 GPT 在 Anthropic 代码库、Claude 在 OpenAI 代码库上的交叉测量。已读取的 Anthropic 正文明确说两家在各自代码库上计算 loss，数值高低不可直接比较；其 AECI 图还混用了 Claude 内部最佳设置与 OpenAI 公开设置，并非同条件对照。文章认为 loss 有预测价值，但会漏掉 RL 进展、可被训练选择影响，单独限预训练还可能激励更多 RL；这些是作者的研究与治理论点，不是本期新模型发布或独立能力排名。</p>
+<p><strong>为什么值得看：</strong>“公开曲线”提供透明度，但只有统一任务、设置和数据才支持横向选型；模型研究与政策阈值都存在指标选择问题。</p>
+<p><strong>后续行动：</strong>自己的选型以固定任务集、预算、工具权限与人工验收为主，同时记录成本和错误类型；不从不同纵轴的 loss 图推导谁领先多少，也不把作者观点包装成双方已达成的治理规则。</p></section>
+<h2>人物／机构动态</h2>
+<ul>
+<li><strong>Logan Kilpatrick：</strong><a href="https://x.com/OfficialLoganK/status/2129011456029122582">12-05 08:34</a>称 Gemini API 的 Neon 累计处理 100 万亿 token；公开帖未给统计起点、付费／免费比例或收入，对应数字只作其披露，不当成销售额。<a href="https://x.com/OfficialLoganK/status/2129323362438799700">12-06 05:13</a>认为软件正由基础设施走向娱乐，是个人趋势观点，值得用留存和付费转化检验。</li>
+<li><strong>Simon Willison：</strong><a href="https://x.com/simonw/status/2129039046647415044">12-05 10:23</a>继续推广 Datasette Lite／Pyodide 演示，<a href="https://x.com/simonw/status/2129297278758486401">12-06 03:30</a>称 Advent 入口已上线、当时有四段视频。它是既有工具的传播与教程进展，不重复计作新产品；未观看本期全部视频。</li>
+<li><strong>Harrison Chase：</strong><a href="https://x.com/hwchase17/status/2129354992222151135">12-06 07:19</a>认为 Linear 在 Agent 时代有利，结合工单文章可作为工作流软件研究线索，但不是投资回报或新增合同证据。</li>
+<li><strong>数字生命卡兹克 @Khazix0918：</strong>按 daily 来源单独检查公开主页，本期可见本人帖子没有落入窗口；不以昨日的 M4 长文补充成今日新发布，也不据部分时间线认定其全天没有发帖。</li>
+</ul>
+<h2>值得跟进项目</h2>
+<table><thead><tr><th>方向</th><th>下一步</th><th>验收标准</th></tr></thead><tbody>
+<tr><td>后量子迁移准备</td><td>盘点数据寿命、算法依赖与供应商计划；先测兼容性</td><td>清楚的依赖清单、测试结果与可回退方案，不按传闻改生产</td></tr>
+<tr><td>Agent 工单状态层</td><td>挑一个可验收流程，记录任务、阻塞、人类介入与结单证据</td><td>重开率、漏处理、人工时间和审计完整度</td></tr>
+<tr><td>Quail 分层评测</td><td>用带人工标签的小样本比较规则／小模型／大模型</td><td>同质量总成本，含误判、GPU 空闲与运维费用</td></tr>
+<tr><td>主动研究闭环</td><td>选有确定性验证器的离散问题，保存触发与搜索日志</td><td>产物可复算、预算可归因；不把下界当最优值</td></tr>
+<tr><td>能力测量口径</td><td>建立固定任务、权限、预算和运行设置的评测</td><td>可重复的端到端任务成功率，不跨 loss 纵轴比高低</td></tr>
+</tbody></table>
+<p><strong>创业／投资线索（编辑分析）：</strong>工单系统可能成为 Agent 的状态与审计入口，评测成本优化可能扩大量产使用，密码迁移则可能带来兼容性和资产盘点需求。但本期没有核对证券公告、订单、收入和利润，不能据产品观点、token 量或安全焦虑直接生成交易结论。</p>
+<h2>待验证信息</h2>
+<ul>
+<li>密码学发现的算法范围、现实成本与独立验证尚未公开；ECC 位数断言、P=BQP 传闻和币价因果均没有本期充分证据，不当作事实。</li>
+<li>CISA 页面直接访问 403；猜测的 Anthropic 新闻路径曾为 404，已通过来源短链接定位正确官方全文，正文采用的链接是可读的正确地址。</li>
+<li>Quail 的 0.37 美元由官方文档支持，但仍是特定工作负载案例；“最高 14 倍”只核验到来源帖，未复现，完整部署成本和评分质量仍需对照。</li>
+<li>Dot 的码字构造已复算；自主触发、算力时长、所有历史提示和全局最优性未验证，不能由结果正确反推这些主张都正确。</li>
+<li>Anthropic 图表口径来自原作者说明，未取得内部数据；Neon 累计 token 数未取得账单或第三方审计。</li>
+</ul>
+<h2>低优先级噪音</h2>
+<p>Amanda Askell 的近况问候、Nan Yu 的游戏玩家偏好、Sam 未配可读上下文的简短图片评论，不扩展为产品路线。Chollet 的币价回顾和调侃没有独立行情核验，不据此做择时；Kevin Weil 转引中涉及数学复杂性与加密的传闻也不当成研究成果。Shreya 的周末重读提醒和同一工单文章的后续短帖按同一主题归并，不靠重复传播凑新事件。</p>
+<h2>原始链接与抓取边界</h2>
+<p>重点原始链接与时间已附在各条目。31 个公开 X 主页均返回 HTTP 200，部分时间线解析出 25 条窗口内本人帖子，按 URL／ID 去重并对照既有发布索引；重点读取全文或详情。HTTP 200 不保证时间线完整，引用的旧内容与本期新评论分别标明，未发布内部账号信息。</p>
+<p>另检查 Simon、OpenAI、DeepMind、Google、Hugging Face、Interconnects、Hamel、Eugene Yan、Chip Huyen、Lilian Weng、Latent Space、LangChain 共 12 个 RSS／Atom 地址，其中 11 个可解析；本轮只有 Simon 的两条引文落在窗口内。LangChain 旧 RSS 返回不可解析 HTML，重点改从 Harrison 的完整公开文章取得正文，不据 feed 失败断言机构没有更新。</p>
+<p><a href="https://explainx.ai/sitemaps/blog/blog-sitemap.xml">explainx sitemap</a>仍只给博客目录与 12-04 的 lastmod，不能据此识别新文章；<a href="https://youtube.qiaomu.ai/data/podcasts.json">播客索引 JSON</a>的 updatedAt 仍为 2026-07-02，不当作今日新增。政府页面受限时没有尝试绕过；未使用 Folo CLI、私密凭证、CAPTCHA 绕过或反爬规避。没有执行 Quail 模型、审计企业客户账单或复现密码攻击；独立计算仅限上述公开常重量码构造。</p>
+<p class="meta">观察截止北京时间 08:00；之后出现的信息留待下一期。来源陈述、独立复算和编辑建议分别标注，短引用从简，原文阅读请访问各来源链接。</p>
+
+    </div>
+  </article>
+</div>
+      <footer class="portal-footer">CoBuddy Pages · Published with Hugo · pages.cobuddy.cc</footer>
+    </main>
+    <script src="/assets/research-brief.js" defer></script>
+  </body>
+</html>
