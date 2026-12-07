@@ -1,0 +1,83 @@
+---
+title: "Follow 日报｜Agent 的下一道门槛：轨迹、评测与系统瓶颈"
+date: "2026-12-07"
+category: "daily"
+url: "/daily/2026/12/07/"
+summary: "Shreya 讨论跨会话数据成本与轨迹分析，Eugene 质疑公共评测质量；swyx 提出 AI 系统工程框架，Datasette Apps 展示受控数据应用；核验 Gemini iOS 重写与 base-recovered 的真实含义。"
+---
+
+<div class="meta"><strong>2026 年 12 月 7 日 · 周一</strong><br>观察窗口：12 月 6 日 08:00—12 月 7 日 08:00（北京时间）。以下时间均为北京时间；旧原文与本期新评论分开标注。内容以中文转述为主。</div>
+<h2>总览</h2>
+<p><strong>今天的主线是：让 Agent 更快地产生结果，不等于让整个系统更可靠、更省钱。</strong>Shreya Shankar 把问题指向跨会话的数据迁移成本与轨迹分析，Eugene Yan 则提醒公共评测可能有无法完成的题目、评分器错误，以及不奖励验证行为的设计。swyx 的系统工程文章提供另一种诊断语言：先识别能力、成本、上下文或吞吐瓶颈，再决定是否需要更强模型、更多并行或流程重构。</p>
+<p>落地工具侧，Simon Willison 演示 Datasette Apps：在数据平台内生成 HTML／JavaScript 应用，并受既有数据权限约束。Josh Woodward 披露 Gemini iOS 聊天控制器由约 6.4 万行重写至 6000 行，但没有公开性能数值或对照实验；Sam Altman 推广让个人助理寻找节省订阅费的办法，也没有给出可审计的节省分布。<strong>编辑判断：</strong>真正值得跟进的是任务验收、成本归因和权限边界，而非把代码行数、营销承诺当作收益证明。</p>
+<p>本期按 Follow List 检查 31 个 active X 账号，其中 22 个 high 优先，并检查 2 个 Web 资源及 12 个 RSS／Atom。公开主页均返回 HTTP 200，窗口内可见本人帖子按 URL 去重后 20 条，与已有发布索引对照未重复；公开时间线并不完整。本期没有取得足以确认 Claude／Codex 新版本发布的证据，不为补齐栏目制造新闻。</p>
+<h2>核心主题</h2>
+<h3>1. 轨迹不是聊天记录备份，而是运行状态与成本证据</h3>
+<p>Shreya 的两条讨论可以合并理解：单次会话的奖励，不一定鼓励模型考虑跨会话的数据搬运、迁移和长期维护；而不统一任务、轨迹、产物和外部状态的定义，又难以比较这些成本。<strong>编辑分析：</strong>研究对象应从“某一轮回答得好不好”扩展为“某个任务从开始到验收花了多少资源、在哪里失败、谁接手”。先定义任务 ID 与产物版本，比直接汇总所有消息更有价值。</p>
+<h3>2. 评测、瓶颈与业务收益必须接起来看</h3>
+<p>Eugene 的评测批评和 swyx 的瓶颈框架都反对把单个分数当成完整系统。<strong>编辑分析：</strong>模型能写更多代码之后，评审、部署、数据准备和业务决策可能成为新瓶颈；如果评分器还惩罚验证和重构，排行榜甚至会奖励与生产需求相反的行为。应该同时观察端到端成功率、重开率、人工复核时间和总成本，而不是只看 token 单价或生成速度。</p>
+<h3>3. 数据应用的价值在于“可查询、可调试、权限不扩大”</h3>
+<p>Datasette Apps 将模型生成界面与实际数据库接起来，但官方文档明确区分受限 HTML 应用和权限更强的 Python 插件应用。<strong>编辑分析：</strong>可复用的方向是受控查询接口、版本记录和调试反馈，不是“生成出来就能放心上线”。这也与 Chollet 把 Agent 当作快速实验工具的观点形成呼应：实验门槛下降，仍需正确数据和可解释的验收条件。</p>
+<h2>重要更新</h2>
+<section class="card"><h3>1. Shreya：跨会话数据成本与轨迹分析是工程问题，不只是模型记忆问题</h3>
+<p class="source"><strong>Shreya Shankar @sh_reya</strong> · 轨迹分析帖 12-06 14:51；跨会话讨论 12-07 04:23<br><a href="https://x.com/sh_reya/status/2129468865092698451">轨迹分析全文</a> · <a href="https://x.com/sh_reya/status/2129673212158218359">数据迁移与多会话讨论</a></p>
+<p><strong>摘要：</strong>Shreya 认为现有模型缺乏对数据搬运成本和多会话数据管理的认识，并提出单会话奖励能否处理这一问题、是否需要跨会话训练环境的疑问。她将轨迹分析的难点归纳为分析单位尚无共识、训练与产品等用户的查询需求差异，以及产物和外部世界状态难以直接塞进关系模型。她说这种能力对高效可靠的 AI 业务很重要；这是研究判断，不能据此断言市场上完全不存在任何相关工具。</p>
+<p><strong>为什么值得看：</strong>常驻助理、数据分析和代码 Agent 的代价往往发生在重试、上下文恢复、重复读取与人工接手中，只按单次请求计费会漏掉这些部分。</p>
+<p><strong>后续行动：</strong>用一个真实任务试建记录：任务 ID、会话 ID、输入快照、产物版本、数据读写量、重试、人工介入和最终验收。比较冷启动与有状态续跑的总成本，同时保留主动清空上下文的能力；不要先假设所有历史都应永久注入。</p></section>
+<section class="card"><h3>2. Eugene：公共排行榜的错误，可能直接扭曲模型选型</h3>
+<p class="source"><strong>Eugene Yan @eugeneyan</strong> · 12-07 05:37<br><a href="https://x.com/eugeneyan/status/2129691693238874302">来源全文</a> · <a href="https://epoch.ai/data/benchmark-reviews-documentation">相关回复提及的 Epoch 评测审查方法</a></p>
+<p><strong>摘要：</strong>Eugene 称自己查看约 20 项评测，发现无法完成的任务、评分器错误，以及惩罚或不奖励谨慎重构和验证的设计。相比只看最高分或成本曲线，他更希望衡量能否不经复核地委派任务，以及多轮对话等更贴近使用的场景。他提出保留原状、分叉修复、向维护者提交修复三种路径，但没有在帖中公布完整问题清单；本期不能据此点名某个榜单已经无效。</p>
+<p><strong>为什么值得看：</strong>错误评分会把“多做必要验证”的模型判得更差，影响采购和训练目标。已读取的 Epoch 方法文档提供 Verified、Flawed、Not enough information 等判定类别，并说明不自评其自建基准；这是一套可参考的审查方法，不是对 Eugene 所述全部问题的独立确认。</p>
+<p><strong>后续行动：</strong>从自己依赖的榜单抽样检查题目可解性、评分逻辑、依赖环境和多轮条件；保存失败样本与版本，能修复的尽量向上游提交。内部选型增加人工抽检、重复运行与真实任务验收，避免把一个总分当作可直接全权委派的证明。</p></section>
+<section class="card"><h3>3. swyx：把 AI 工程从口号拉回系统瓶颈</h3>
+<p class="source"><strong>swyx @swyx／Latent Space</strong> · 分享帖 12-07 07:27；文章本期读取，首次发表时刻未单独核定<br><a href="https://x.com/swyx/status/2129719320594812968">分享帖</a> · <a href="https://www.latent.space/p/aisys/">The Case for AI Systems Engineering 全文</a></p>
+<p><strong>摘要：</strong>文章把 AI 应用限制拆成四类：模型能力不足、时间或金钱成本过高、缺少所需上下文，以及算力／限流等吞吐约束。作者结合约束理论与系统思维，主张先找限制端到端产出的环节，再调整信息流、反馈、组织规则与系统结构。他将可靠性放入效率问题中讨论，这是作者的建模取舍，并不意味着任何可靠性问题都能靠增加调用解决。</p>
+<p><strong>为什么值得看：</strong>这个框架能把“换更强模型”“加更多 Agent”改写成可检验假设；若瓶颈在评审和交付，增加生成量可能只是增加排队。文章引用的宏观 GDP、公司生产率及其他研究案例，本期没有逐项独立核验，不将它们当作本文的结论证据。</p>
+<p><strong>后续行动：</strong>选一个流程，记录输入、处理中任务数、完成吞吐、等待时间和返工；只改动当前最主要瓶颈，再比较每个最终验收任务的成本与周期。限流、上下文缺失和任务本身不可解应分开归因，不以统一“模型不够聪明”解释所有失败。</p></section>
+<section class="card"><h3>4. Datasette Apps：让生成的小应用在数据权限内运行</h3>
+<p class="source"><strong>Simon Willison @simonw／Datasette</strong> · Agent 演示分享 12-06 08:08；Apps 文章 RSS 12-07 05:40；Apps 分享 12-07 05:58<br><a href="https://simonwillison.net/2026/Dec/6/datasette-apps/">本期演示文章</a> · <a href="https://github.com/datasette/datasette-apps">Apps 官方仓库及 README</a> · <a href="https://x.com/simonw/status/2129367277577662902">Agent 演示分享</a> · <a href="https://github.com/datasette/datasette-agent">Agent 官方仓库</a> · <a href="https://x.com/simonw/status/2129697003789779187">Apps 分享</a></p>
+<p><strong>摘要：</strong>Simon 用鹈鹕观测数据演示在 Datasette 内创建 HTML／JavaScript 仪表板，并将体验类比为面向数据的 Artifacts。当前官方 README 说明，存储型 HTML 应用运行于 sandboxed iframe，通过桥接查询获准数据库或预设查询，仍受当前用户的 Datasette 查询权限限制；网络访问默认受限，可按权限配置 HTTPS 来源。Python 插件注册的应用不属于同一 HTML 沙箱，因此不能把所有应用统称为安全隔离；本期是演示与教程更新，不宣称插件今天首次发布。</p>
+<p><strong>为什么值得看：</strong>文档同时提供版本记录、错误面板、日志和应用间链接机制，说明“生成一次界面”可以走向可维护的数据产品。README 是本期读取的当前版本，不保证所有能力都在视频中逐项演示，本期也未安装插件或运行视频里的应用。</p>
+<p><strong>后续行动：</strong>先用公开 SQLite 样本做只读原型，检查查询权限、来源白名单、错误可见性和恢复历史版本；应用生成后核对 SQL、聚合口径与图表，而非只验收外观。若接入敏感数据，应先验证真实用户权限和网络边界，不把界面沙箱等同于整个平台已通过安全审计。</p></section>
+<section class="card"><h3>5. Gemini iOS 重写：代码量减少是线索，性能改善仍需指标</h3>
+<p class="source"><strong>Josh Woodward @joshwoodward</strong> · 12-06 09:23<br><a href="https://x.com/joshwoodward/status/2129386299610267982">完整来源帖</a></p>
+<p><strong>摘要：</strong>Josh 表示 Gemini iOS 消息加载、动画与布局得到改善，一位工程师将膨胀至约 6.4 万行的聊天视图控制器重写为约 6000 行。他把这次工作与 Gemini 4 模型辅助联系起来，并说应用内还有其他类似重写。帖中没有公开代码、耗时、回归率或具体性能测量；这不是本期新模型发布公告，代码行数降低也不是生产率提升的充分证据。</p>
+<p><strong>为什么值得看：</strong>AI 编程的收益可能更多来自降低历史复杂度和改善交互，而不只是新功能产量。这个案例提供值得跟踪的工程方向，但“指标全面上升”目前只能按负责人陈述记录。</p>
+<p><strong>后续行动：</strong>在可回退的单一模块试点，以加载延迟分位数、掉帧、崩溃率、无障碍与回归缺陷验收，同时记录工程师投入。不要只设“代码减少 90%”目标，也不从 iOS 结果外推 Android 或所有版本已经改善。</p></section>
+<section class="card"><h3>6. Nathan 的 base-recovered 线索：恢复损失表现，不等于拿回原始权重</h3>
+<p class="source"><strong>Nathan Lambert @natolambert；核验 Thinking Machines Lab 原文</strong> · 本期评论 12-06 21:46；原文为既有 Inkling 2 Small 页面，含 11-12 更新，非今日发布<br><a href="https://x.com/natolambert/status/2129573240477814930">Nathan 的评论</a> · <a href="https://thinkingmachines.ai/news/inkling-2-small/">官方原文与 base-recovered 说明</a></p>
+<p><strong>摘要：</strong>Nathan 认为公开“恢复的基础模型”可能有研究价值，线索转引 Thinking Machines 的模型比较。官方正文解释：对只取得后训练 checkpoint 的模型，先用预训练格式的代码和文档微调，再计算 log loss，并称在有真实基础模型的对照上，该流程大体恢复基础模型的损失表现。它没有证明逐参数还原原始 checkpoint，也没有在这条新评论中宣布发布恢复权重；本期新增的是讨论，方法来自既有文章。</p>
+<p><strong>为什么值得看：</strong>当基础权重不可得时，这提供一种研究代理，但也引入微调数据、预算和分布偏差。若把代理模型的 loss 当作原始预训练能力，可能误导跨厂商比较。</p>
+<p><strong>后续行动：</strong>若复现实验，先选公开 base 与 instruct 配对模型验证误差，分别保存原始 base、后训练版、恢复版及训练预算；对多个保留集比较，而不是仅看单个内部代码集。本期只核验方法文字，没有训练模型，也没有确认恢复权重的公开下载位置。</p></section>
+<h2>人物／机构动态</h2>
+<ul>
+<li><strong>Sam Altman 与 Greg Brockman：</strong>Sam 在 <a href="https://x.com/sama/status/2129644484980085159">12-07 02:29</a>建议让 dot 寻找取消闲置订阅、退款和议价机会，认为可能节省超过 ChatGPT 订阅费；Greg 在 <a href="https://x.com/gdb/status/2129655829179904381">03:14</a>重复推广。按同一主题归并：这是使用建议与预期，不是经审计的节省证明或新上线通知。可跟进净节省额、误取消率与人工确认时间；实际取消或议价应逐项获得授权。</li>
+<li><strong>François Chollet：</strong><a href="https://x.com/fchollet/status/2129685026321400168">12-07 05:10</a>把 Agent 的生产率价值归于更快地将决策变成实验。这是方法论观点，不能字面外推成所有重要决策都可低成本试错；样本量不足、不可逆和长期结果仍有限制。可优先用于低风险、可回退的产品实验。</li>
+<li><strong>Clem Delangue：</strong><a href="https://x.com/ClementDelangue/status/2129592923373306082">12-06 23:04</a>预告参加 Face the Nation。未取得并阅读完整节目文字稿，不把预告扩写成采访结论或政策表态。</li>
+<li><strong>数字生命卡兹克 @Khazix0918：</strong>按 daily 来源单独检查公开主页，本期可见本人帖子未落入窗口。时间线仅部分可见，因此不认定账号没有更新，也不拿旧文章填作今日新消息。</li>
+</ul>
+<h2>值得跟进项目</h2>
+<table><thead><tr><th>方向</th><th>最小下一步</th><th>验收标准</th></tr></thead><tbody>
+<tr><td>任务级轨迹分析</td><td>为一个多会话任务关联数据、工具调用、产物和人工接手</td><td>能重建成本与失败位置，区分重复调用和有效工作</td></tr>
+<tr><td>基准质量审查</td><td>抽检现用榜单的题目和评分器，向上游提交可重现问题</td><td>人工裁决一致性、修复前后差异与版本可追溯</td></tr>
+<tr><td>系统瓶颈诊断</td><td>测等待、返工和交付吞吐后只改一项主要约束</td><td>最终验收周期下降，而非在制任务持续堆积</td></tr>
+<tr><td>受控数据应用</td><td>用公开 SQLite 数据测试 Datasette Apps 只读原型</td><td>查询正确、权限不扩大、错误可见、版本可恢复</td></tr>
+<tr><td>恢复基础模型代理实验</td><td>用公开 base／instruct 配对做小规模复现</td><td>多个保留集上的恢复误差与预算透明，不宣称还原原权重</td></tr>
+</tbody></table>
+<p><strong>创业／投资线索（编辑分析）：</strong>更有研究价值的切口是跨会话成本归因、评测修复和带权限的数据应用分发，而非泛称“再造一个 Agent”。应先验证用户是否愿为减少人工复核、缩短验收和可审计交付付费；本期没有核对证券公告、合同、收入或估值，不能从个人观点与产品演示推导交易结论。</p>
+<h2>待验证信息</h2>
+<ul>
+<li>Eugene 的约 20 项评测问题未附完整清单与复现包；不将其个人调查扩展为所有公共基准均有问题。</li>
+<li>Shreya 对模型跨会话能力与轨迹分析市场的判断尚需系统测试和产品比较；单个帖子不证明技术上的不可能。</li>
+<li>Gemini iOS 的具体性能数值、模型贡献比例、发布版本与完整回归结果未公开；负责人陈述和独立复现分开记录。</li>
+<li>Datasette Apps 已核验当前 README；未运行插件、未观看全部演示，也未审计完整权限实现。</li>
+<li>Thinking Machines 的 base-recovered 验证只读到官方方法描述；恢复误差、完整数据、公开恢复权重与可复现训练预算未独立确认。</li>
+<li>个人助理“节省超过订阅费”没有典型用户净收益或失败率证据；不能把寻找机会等同于已经拿到退款。</li>
+</ul>
+<h2>低优先级噪音</h2>
+<p>Hamel 的陌生私信营销感想、swyx 的旅行网络体验、Greg 的简短关键词帖不扩写为技术新闻。Greg 的“Astra for embeddings”缺少本期核验的产品正文，不补造成正式发布；Nathan 关于机构泄漏的预测、开源利益冲突判断和密码学引文争议均属评论或未完成核验的线索，不当作已发生的内部事件、政策变化或破解证据。评论区的产品抱怨不是故障统计，也不冒充官方承诺。</p>
+<h2>原始链接与抓取边界</h2>
+<p>重点来源、发布时间、原始链接、摘要与行动已逐项列出。本期主清单为 Obsidian Follow List，按 active 与 high 优先执行，并覆盖 daily 的中文来源。31 个 X 公开主页 HTTP 200，部分时间线解析出 20 条窗口内本人新帖；重点另读详情展开全文，并核验 Datasette 当前 README、Thinking Machines 方法原文与 Epoch 审查说明。HTTP 200 不保证完整时间线，未见更新不等于没有发帖。</p>
+<p>检查 Simon、OpenAI、DeepMind、Google、Hugging Face、Interconnects、Hamel、Eugene、Chip、Lilian、Latent Space、LangChain 共 12 个 RSS／Atom，均成功解析；只在 Simon feed 识别出一条窗口内文章。swyx 新文通过 X 链接发现并阅读全文，说明 feed 与公开时间线需要互补，不以空 feed 宣称没有新文。</p>
+<p><a href="https://explainx.ai/sitemaps/blog/blog-sitemap.xml">explainx sitemap</a>只给博客目录级 lastmod 12-05，不能定位独立新文；<a href="https://youtube.qiaomu.ai/data/podcasts.json">播客索引 JSON</a>的 updatedAt 为 2026-07-02，不计作本期新增。Web 表格采用独立 sitemap／JSON 路径核验，不按 X handle 处理。所有新选用的帖子已对照发布索引去重，旧项目或旧原文仅作为本期新演示／新评论的背景。</p>
+<p class="meta">未使用 Folo CLI、私密凭证或账号内部信息；没有绕过 CAPTCHA 或反爬限制。没有执行模型训练、安装演示应用或复现厂商性能指标。本文区分来源陈述、文档支持与编辑建议，不大段转载原文。观察截止北京时间 08:00，之后更新留待下一期。</p>
