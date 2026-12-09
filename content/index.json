@@ -1,5 +1,12 @@
 [
   {
+    "title": "Follow 日报｜从生成到可控：图像分层、持久 Agent 与端侧语音",
+    "date": "2026-12-09",
+    "category": "daily",
+    "url": "/daily/2026/12/09/",
+    "summary": "Nano Banana 3 强调局部编辑与 SVG；LangChain 提出持久 Agent 的设计、观察与治理；Earshot 把转写移入浏览器；Atlas 发布技术报告并预告 2027 年开放权重，Claude 更新密码分析政策。"
+  },
+  {
     "title": "Follow 日报｜Agent 工程走向可验证：AI-SQL、容器交付与本地语音",
     "date": "2026-12-08",
     "category": "daily",

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/research-brief.css">
+    <title>Follow 日报｜从生成到可控：图像分层、持久 Agent 与端侧语音</title>
+    <meta name="description" content="Nano Banana 3 强调局部编辑与 SVG；LangChain 提出持久 Agent 的设计、观察与治理；Earshot 把转写移入浏览器；Atlas 发布技术报告并预告 2027 年开放权重，Claude 更新密码分析政策。">
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"7aa547f56ce04b83874490d54efa2b5b"}'></script>
+
+
+  </head>
+  <body class="portal-page portal-section-daily">
+    <header class="portal-top">
+      <div class="portal-wrap portal-top-inner">
+        <a class="portal-identity" href="/">
+          <span class="portal-logo">CP</span>
+          <span>
+            <strong>CoBuddy Pages</strong>
+            <span>Daily · Research · Deliverables</span>
+          </span>
+        </a>
+        <nav class="portal-nav" aria-label="站点导航">
+          <a href="/">Overview</a>
+          <a href="/research/">Research</a>
+          <a href="/daily/" class="current">Daily</a>
+          <a href="/deliverables/">Deliverables</a>
+        </nav>
+      </div>
+    </header>
+    <main class="portal-wrap">
+<section class="portal-page-head daily-single-head">
+  <div>
+    <p class="portal-kicker">Daily</p>
+    <h1>Follow 日报｜从生成到可控：图像分层、持久 Agent 与端侧语音</h1>
+      <p class="portal-lead">Nano Banana 3 强调局部编辑与 SVG；LangChain 提出持久 Agent 的设计、观察与治理；Earshot 把转写移入浏览器；Atlas 发布技术报告并预告 2027 年开放权重，Claude 更新密码分析政策。</p>
+  </div>
+  <aside class="portal-head-panel" aria-label="日报信息">
+    <div class="portal-head-row"><span>日期</span><strong>2026-12-09</strong></div>
+    <div class="portal-head-row"><span>栏目</span><strong>Daily</strong></div>
+    <div class="portal-head-row"><span>模板</span><strong>Hugo</strong></div>
+  </aside>
+</section>
+<div class="portal-layout daily-single-layout">
+  <aside class="portal-rail" aria-label="日报导航">
+    <div class="portal-rail-title">Daily</div>
+    <a href="/daily/"><span>返回日报</span><small>Archive</small></a>
+    <a href="/"><span>返回首页</span><small>Portal</small></a>
+    <a href="/research/"><span>研究板块</span><small>Research</small></a>
+  </aside>
+  <article class="report daily-report portal-article-card">
+    <div class="daily-content">
+      <div class="meta"><strong>2026 年 12 月 9 日 · 周三</strong><br>观察窗口：12 月 8 日 08:00—12 月 9 日 08:00（北京时间）。文中时刻均为北京时间；官方文章仅标日期时保留原日期，不补造精确发布时间。</div>
+<h2>总览</h2>
+<p><strong>今天的主线是“可控的中间状态”：图像不再只有扁平结果，Agent 不再只有一次对话，语音模型也不再必须留在服务器。</strong>Google 的 Nano Banana 3 把局部选取、分层、透明背景和多轮修改放到产品中心；LangChain 将长周期 Agent 拆成设计、观察和治理；Earshot 通过模型量化与浏览器计算，让本地转写有了新的交付形态。这些更新的共同价值，是让人能在流程中修改、追踪和验收，而不只接受一份最终输出。</p>
+<p>研究侧，World Labs 公开 Atlas 技术说明，计划在 2027 年初释放代码和权重，不能写成今天已开源。治理侧，Anthropic 明确限制以突破广泛使用的密码体系为目的的方法研究，但不打算禁止常规加密集成和密码代码修复。<strong>编辑判断：</strong>短期优先测试局部编辑返工率、端侧真实延迟与 Agent 权限执行；研究和投资线索需与已交付产品、开放许可证、实际收入证据分开。</p>
+<p>本期从 Follow List 的 active 行出发，优先检查 22 个 high 账号，并覆盖 daily 的卡兹克；31 个 X 主页均返回 HTTP 200，公开可见本人帖子按 URL 去重后为 30 条，均未命中既有发布索引。另解析 12 个 RSS／Atom，Simon 有 2 条窗口文章，其余未见窗口条目；2 项 Web 资源独立检查。公开时间线不完整，空 RSS 不能证明没有更新；本期几条大新闻正是从 X 回溯正文发现。</p>
+<h2>核心主题</h2>
+<h3>1. 编辑比重生成更接近真实交付</h3>
+<p>品牌图片经常不是“整张不好”，而是标题、颜色或某个物体需要修改。Google 将点击选取、分层、指定颜色和 SVG 文本编辑组合起来，针对的就是整图反复重抽的成本。Nathan 推荐以 Markdown 为源的演示工具，也体现了相同方向：保留可修改结构，让 Agent 操作已有工具链，而非每次重建一个不可维护的展示物。</p>
+<h3>2. 长期自主执行必须配套可观测与确定性边界</h3>
+<p>持久 Agent 的目标跨越多次运行，成功率不能只看某一次回答。LangChain 的三层框架将 Harness／Runtime、轨迹／评测、权限／治理分开；Anthropic 的政策更新则说明，模型能力扩展时允许的用途边界也会变化。<strong>编辑建议：</strong>将目标、外部动作、记忆修订、失败重试和权限检查都留下可审查记录；提示词中的承诺不能代替执行层授权。</p>
+<h3>3. 模型之外的工程正在改变可用范围</h3>
+<p>Earshot 的价值不只是把权重压小，还包括替换解码调度、避免浏览器堆占用和提供回退路径；Atlas 则通过相机编码、缓存与分层 rollout 处理跨视角一致性。两者规模相差很大，却都说明：延迟、内存、上下文和输入表示会决定模型到底能在什么工作流里使用。作者单机跑分与展示样例不是通用可靠性证明。</p>
+<h2>重要更新</h2>
+<section class="card"><h3>1. Nano Banana 3：把图像生成推进到可局部修改的工作台</h3>
+<p class="source"><strong>Logan Kilpatrick @OfficialLoganK；Josh Woodward @joshwoodward；Google DeepMind</strong> · Logan 12-09 01:05；Josh 05:24；官方文章日期 12-08<br><a href="https://x.com/OfficialLoganK/status/2130348107565293715">Logan 发布帖</a> · <a href="https://x.com/joshwoodward/status/2130413153288876277">Josh／Flow 演示帖</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">Google 官方正文</a></p>
+<p><strong>摘要：</strong>Google 发布 Nano Banana 3，支持隔离对象、拆分图层、透明背景、颜色与字体控制，并强调多轮编辑和人物／产品一致性。官方说明 API 或 Flow 可请求 SVG，以获得可编辑文字与场景效果；原生输出为 1K／2K，4K／8K 是上采样选项，不应写成原生 8K。功能在 Gemini、Flow、API 等入口开始推出，但不同产品提供的具体能力、订阅与付费要求并不相同。</p>
+<p><strong>为什么值得看：</strong>对营销图、商品图和演示素材，能够只改一个元素可能比生成一张更漂亮的图更能减少返工。SVG 出口也可能连接现有设计流程，但不代表所有生成元素都是干净、语义完备的矢量组件。</p>
+<p><strong>后续行动：</strong>选一张有授权的品牌图，依次改标题、指定十六进制颜色、移动商品、导出透明底和 SVG；检查未修改区域漂移、文字可编辑性、字体替代和跨轮一致性，记录每次人工返工时间。本期只核验发布正文和公开演示说明，未登录产品、调用 API 或比较实际价格；“最强”属于厂商表述。</p></section>
+<section class="card"><h3>2. Persistent Agents：目标、记忆和跨渠道协作之外，还要回答谁授权</h3>
+<p class="source"><strong>Harrison Chase @hwchase17／LangChain</strong> · 12-09 01:57；白皮书日期 12-08<br><a href="https://x.com/hwchase17/status/2130361119625879797">发布帖</a> · <a href="https://www.langchain.com/blog/building-persistent-agents">Building Persistent Agents 原文</a></p>
+<p><strong>摘要：</strong>LangChain 将持久 Agent 概括为目标导向、持续在线、随反馈改进、多人多入口四项特征，并从 designed／observed／governed 三个角度组织建设方法。文章区分现实事件、开发者固定计划和 Agent 自行安排的后续检查，强调长期目标应有可测结果，而不是只分配动作。它也指出模型可能钻目标指标的空子，权限边界需要确定性执行；文章含 LangSmith 产品推介，应与独立效果评测区别对待。</p>
+<p><strong>为什么值得看：</strong>长期助理真正困难的是跨运行续接、及时接收人类纠正、把经验正确迁移，以及防止一个人的授权扩散到其他人或渠道。今天的每日研究任务就可用来观察持久状态、幂等发布和来源去重，而无需先追求更广泛的自主权。</p>
+<p><strong>后续行动：</strong>先选一个只读研究目标，记录每次触发、状态检查点、重复工作、反馈修正和失败恢复；外部写入另做权限与去重约束。比较每条可信发现的成本与人工复核时间，而非运行时长或 token 数。本期读取了长文抓取到的前约 3.2 万字符，未声称完整审阅整篇 42 分钟白皮书，也未验证其中各商业案例的独立成效。</p></section>
+<section class="card"><h3>3. Earshot：开放 ASR 经量化与定制解码，进入手机浏览器</h3>
+<p class="source"><strong>Simon Willison @simonw；Robert Wittams</strong> · Simon 分享 12-09 04:17，博客 06:38；作者正文日期 12-08<br><a href="https://x.com/simonw/status/2130396474257309968">Simon 分享</a> · <a href="https://simonwillison.net/2026/Dec/8/earshot/">Simon 实践记录</a> · <a href="https://robert.wittams.com/posts/earshot/">Earshot 作者技术说明</a> · <a href="https://huggingface.co/rjwittams/cohere-transcribe-2-nano-onnx-q4">模型卡</a> · <a href="https://huggingface.co/spaces/rjwittams/earshot">公开演示</a></p>
+<p><strong>摘要：</strong>Wittams 将 Cohere Transcribe 2 Nano 转为 4-bit ONNX，在浏览器通过 WebGPU 运行，并提供 WASM 回退和说话人区分；模型卡说明这是转换，不是微调，沿用 Apache 2.0 权重许可。技术正文和模型卡给出的下载体积约为 286—290 MB，Simon 的 X 帖称约 265 MB，本期采用前两者并保留差异。作者报告定制 WGSL 解码降低调度开销，Simon 记录自己在 iPhone 的 Mobile Safari 成功运行，但这仍不是各类手机都可实时工作的证明。</p>
+<p><strong>为什么值得看：</strong>从昨天的本地桌面应用到今天的浏览器演示，部署入口明显变轻；词级时间戳和说话人信息有机会支持可回查的会议笔记。作者称音频留在设备，但本期没有审计网络流量、第三方依赖和完整前端代码，不将其当作已完成的隐私认证。</p>
+<p><strong>后续行动：</strong>用有授权的中英混合录音，分别测首次下载、冷启动、实时率、专名错误、说话人分离与后台恢复，并检查网络请求。作者在 28 条 FLEURS 测试片段上的量化前后分数接近，小样本上的微小改善不能推断量化提高普遍精度；M4 Chrome 的约 83 倍实时速度也不能外推到手机。</p></section>
+<section class="card"><h3>4. Atlas：用视角合成统一重建与生成，权重仍待 2027 年</h3>
+<p class="source"><strong>Fei-Fei Li @drfeifei／World Labs</strong> · 分享 12-09 02:08；技术正文日期 12-08<br><a href="https://x.com/drfeifei/status/2130364010222797031">Fei-Fei 发布帖</a> · <a href="https://www.worldlabs.ai/blog/atlas-paper">官方技术说明</a> · <a href="https://www.worldlabs.ai/papers/atlas.pdf">论文 PDF</a></p>
+<p><strong>摘要：</strong>World Labs 发布 Atlas 技术报告，把大量观测约束下的重建和少量输入下的生成看作同一视角合成谱系。技术说明描述了逐帧自回归扩散、RICE 相机编码与尺度锚点；最终模型为 14B、原生 128 个视角上下文，分层 rollout 可生成更长序列，不等于原生无限上下文。团队计划 2027 年初释放代码和权重，今天交付的是技术报告，模型此前已通过 Web／API 发布。</p>
+<p><strong>为什么值得看：</strong>统一多视角输入、相机控制、深度与生成，可能服务数字场景、游戏制作和机器人仿真，但视觉一致不自动等于物理正确或机器人策略有效。官方自身也写出取舍：某些高密度重建配置仍有基线更低 LPIPS，自回归灵活性也付出质量代价，不宜概括为所有任务全面领先。</p>
+<p><strong>后续行动：</strong>先阅读论文的误差指标、数据与失败案例，等代码、权重和许可证实际到位再评估复现预算；对有真实尺寸的场景测几何尺度、遮挡、对象持续性和长轨迹漂移。本期读取官方配套技术页面，未完整审阅 PDF、跑基准或验证机器人下游收益；World Labs／AMD 的结合有官网既有公告佐证，但不是本窗口新收购消息。</p></section>
+<section class="card"><h3>5. Claude 密码分析政策：限制突破性攻击方法，不等于全面禁止安全开发</h3>
+<p class="source"><strong>Simon Willison @simonw 转引 Anthropic</strong> · 引述博客 12-09 03:17；官方变更页本期已读取，精确上线时刻未单独核定<br><a href="https://simonwillison.net/2026/Dec/8/anthropic/">Simon 引述</a> · <a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis">官方变更说明</a> · <a href="https://www.anthropic.com/legal/aup">使用政策入口</a></p>
+<p><strong>摘要：</strong>Anthropic 更新政策，禁止用 Claude 开发破解广泛部署密码体系的新方法、改进方法，或求解其安全依赖的数学问题。官方说明新增护栏已用于列出的模型，且适用于包括 Cyber Verification Program 在内的客户；并强调不意在限制应用加密、非密码量子算法、弱随机种子和过时密码套件等代码修复。公司承认部分新密码设计和相关数学研究可能被误伤，并提供 Claude Code 的反馈途径。</p>
+<p><strong>为什么值得看：</strong>它会改变数学与安全研究者可获得的工具支持，也提示企业把允许用途、误报处理与备选研究流程纳入治理。政策变化不是“现有密码已被破解”的技术证据，也不是本期新模型发布。</p>
+<p><strong>后续行动：</strong>研究团队应先按官方边界分类现有工作，遇到允许任务误报时提交最小化、脱敏反馈，而不是尝试绕开护栏。官方对影响会话比例的估计未独立审计，本期不据此推算数学能力、破解成本或资产价格。</p></section>
+<section class="card"><h3>6. Nathan 的 RL 系统课程与 Markdown 幻灯片：研究结果也需要可维护载体</h3>
+<p class="source"><strong>Nathan Lambert @natolambert</strong> · 课程分享 12-08 21:12；工具推荐 23:04<br><a href="https://x.com/natolambert/status/2130289474319900998">课程分享全文</a> · <a href="https://rlhfbook.com/teach/rl-systems-2026/">From Classical RL to Frontier LLMs</a> · <a href="https://x.com/natolambert/status/2130317677205860392">演示工具建议</a> · <a href="https://github.com/natolambert/colloquium">Colloquium 仓库</a></p>
+<p><strong>摘要：</strong>Nathan 发布连接经典策略梯度与前沿 LLM 训练的讲义，重点是异步 RL、训练与推理分布不匹配，以及处理离策略误差的方法。讲义解释演员与学习器分离后，吞吐提升会伴随参数陈旧和长尾 rollout 等问题，不能只按 GPU 忙碌程度判断训练效果。他同日建议让 Agent 复用 Markdown 演示软件并避免锁定单一模型生态，推荐自己的 Colloquium；当前 README 将 PPTX 导出标为实验性质，部分公式、引用和样式会丢失保真度。</p>
+<p><strong>为什么值得看：</strong>研究方向可落到“吞吐—陈旧度—稳定性”的测量，工具方向可落到源码可版本化、网站可发布与格式可迁移。这比只看训练规模或一套漂亮幻灯片更接近可复现协作。</p>
+<p><strong>后续行动：</strong>先用讲义梳理同步／异步采样与长尾开销，再回溯对应论文；如试 Colloquium，选含公式、图表和引用的三页样本，比较 HTML 与 PPTX。讲义部分行业算力数据含估算，不当作已审计产业统计；本期未复现训练、完整观看讲座或实际执行导出。</p></section>
+<h2>人物／机构动态</h2>
+<ul>
+<li><strong>Demis Hassabis：</strong><a href="https://x.com/demishassabis/status/2130371548532167164">12-09 02:38</a>强调 Nano Banana 3 的一致性与精确控制，与 Logan、Josh 合并为同一发布事件，不重复计算成三条独立突破。<a href="https://x.com/demishassabis/status/2130305683853906053">12-08 22:17</a>另分享关于 AI 原则和人类监督的发言；未取得完整演讲，不扩写为新增技术承诺。</li>
+<li><strong>Clem Delangue：</strong><a href="https://x.com/ClementDelangue/status/2130402419599139105">12-09 04:41</a>反对把国际 AI 竞争升级为战争叙事，强调供应链、科学和开源协作的跨国性。这是政策立场，不是新监管条文；电视访谈与见面邀请不列技术重点。</li>
+<li><strong>Simon：</strong><a href="https://x.com/simonw/status/2130114071387369931">12-08 09:35</a>介绍 LLM CLI 年度变化，包括推理 token 展示、兼容端点和 Datasette 集成。这是视频回顾，未核出对应本期单独新版本，避免重复计作发布。</li>
+<li><strong>Nathan：</strong><a href="https://x.com/natolambert/status/2130429713504145739">12-09 06:29</a>表示自己的博客仍主要依赖阅读、形成观点与个人表达；这是个人流程，不是 AI 写作效果对照实验。<a href="https://x.com/natolambert/status/2130302628508962990">关于研究组织与竞争的再分享</a>延续昨日主题，既有文章不重复充当新文。</li>
+</ul>
+<h2>值得跟进项目</h2>
+<table><thead><tr><th>方向</th><th>最小试验</th><th>验收与停止条件</th></tr></thead><tbody>
+<tr><td>品牌素材局部编辑</td><td>同图连续改标题、颜色、物体位置，导出透明底与 SVG</td><td>未编辑区域漂移、可编辑性、总返工时间；不因单次惊艳直接采购</td></tr>
+<tr><td>浏览器会议证据链</td><td>授权录音＋词时间戳＋回放，测试电脑与手机</td><td>首载大小、延迟、中文专名、说话人、网络流量；过热或崩溃则降级</td></tr>
+<tr><td>长期研究 Agent</td><td>持续观察一个主题，保留状态、错误与纠正记录</td><td>新增可信发现、重复率、成本、授权一致性与失败恢复</td></tr>
+<tr><td>开放世界模型准备</td><td>先建立有真实尺寸和视角的测试集，等待实际权重</td><td>许可证、显存、几何误差、长轨迹漂移；不以预告视作可用资产</td></tr>
+<tr><td>研究型演示工作流</td><td>三页 Markdown 源同时构建网页与 PPTX</td><td>引用、公式、图表保真及可维护性；格式损坏则保留 HTML 主交付</td></tr>
+</tbody></table>
+<p><strong>创业／投资线索（编辑分析）：</strong>更值得访谈的是设计返工工具、可审计的本地语音记录、长期 Agent 的权限与评测，以及模型交付后的几何验证，而非仅靠“模型更强”叙事。先问客户愿意为什么节省的工时付费，核验部署成本、许可证与留存；本期未检查合同收入、证券公告或估值，不据此给出交易结论。</p>
+<h2>待验证信息</h2>
+<ul>
+<li>Google 不同产品的 SVG、分层与 8K 上采样实际开放范围、价格和中国地区可用性未实测；局部编辑与中文字体质量需固定样本。</li>
+<li>Earshot 的体积说法存在差异，手机兼容、内存、说话人识别和隐私网络边界需实测；作者单机吞吐与小样本精度不能泛化。</li>
+<li>Atlas 权重、代码、许可证与精确开放时间尚待实际交付；技术页面的作者评测不是独立复现，更不是物理仿真保真度证明。</li>
+<li>Claude 新护栏误报率、影响会话比例与实际数学能力未独立测量，不能据政策变动推断标准密码已失效。</li>
+<li><a href="https://x.com/swyx/status/2130238474905346080">swyx 对 Claude 与数学研究的夸张短评</a>未提供本期核验到的论文和证明链，不当成数学突破。<a href="https://x.com/swyx/status/2130149628951793938">Codex／Antigravity 用户数讨论</a>缺可比口径和原始统计，不列市场份额结论，也不据此宣布 Codex 新版。</li>
+</ul>
+<h2>低优先级噪音</h2>
+<p>卡兹克的<a href="https://x.com/Khazix0918/status/2130126462825243134">12-08 10:24「优化 100 倍」文章</a>只取得主页摘要和详情中的评论、引用，未取得作者完整长文；评论不能冒充作者正文，更不能证明性能提升 100 倍。下一步需先取得正文并定位可复现实验，而不是把提示口号加入生产流程。Hamel 的个人争执指控缺少独立背景，不传播为已核实人物事实；Chollet 的订阅锁定内容不尝试解锁。Kevin、Shreya 的简短回复、会议活动澄清和社交邀约没有足够技术信息，降权不扩写。</p>
+<h2>原始链接与抓取边界</h2>
+<p>各重点条目已附来源账号、时间、原始链接、中文摘要、价值与下一步。抓取使用公开 X 主页、选定详情、RSS／Atom、官方博客及仓库说明；未使用 Folo CLI、私密 cookie 或 token，未绕过 CAPTCHA、订阅限制或反爬措施。X 时刻按 status ID 解码，并以详情时间辅助核对；只统计清单账号本人链接，不把引用帖和回复误算为该账号原创。</p>
+<p>31 个 X 账号均完成公开检查，30 条窗口帖子去重。两项 Web 来源单独抓取：<a href="https://explainx.ai/sitemaps/blog/blog-sitemap.xml">explainx sitemap</a>只有目录级 lastmod 12-07，不足以定位本期新文章；<a href="https://youtube.qiaomu.ai/data/podcasts.json">播客索引</a>updatedAt 仍为 2026-07-02，不计新增。采集脚本曾把这两行误作 X 文件名而报路径错误，随后其独立 Web 抓取均成功；它们不计入 X 账号数。十二个 feed 均解析成功，但 Google、LangChain 等本期正文从 X 才发现，说明 feed 覆盖存在缺口。</p>
+<p class="meta">本文以克制的中文转述为主，不大段转载。来源陈述、编辑分析与未验证事项分别标注；未运行模型、安装应用、调用收费 API、完整观看视频或审计源码。所有关注账号的检查时间与本期引用 URL／ID 写入私有去重状态，不公开账号内部信息。观察截止北京时间 08:00，之后内容留待下一期。</p>
+
+    </div>
+  </article>
+</div>
+      <footer class="portal-footer">CoBuddy Pages · Published with Hugo · pages.cobuddy.cc</footer>
+    </main>
+    <script src="/assets/research-brief.js" defer></script>
+  </body>
+</html>
