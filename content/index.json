@@ -1,5 +1,12 @@
 [
   {
+    "title": "Follow 日报｜Agent 进入组织：独立身份、托管运行与训练推理闭环",
+    "date": "2026-12-10",
+    "category": "daily",
+    "url": "/daily/2026/12/10/",
+    "summary": "Gemini 企业 Agent 全球分批开放，Ultra 试点支持 OpenClaw 等第三方工具；LangSmith 托管持久 Agent，Tinker 推出生产推理公测。Mazda 案例揭示局部指标陷阱，HF SSH 轮换、Keras MLX 与 Datasette 更新提供具体工程行动。"
+  },
+  {
     "title": "Follow 日报｜从生成到可控：图像分层、持久 Agent 与端侧语音",
     "date": "2026-12-09",
     "category": "daily",
