@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/research-brief.css">
+    <title>Follow 日报｜从会做任务到可验证工作：语音、科学与 Agent 工程的新边界</title>
+    <meta name="description" content="Gemini 发布长音频与实时转写；AlphaFold Kinome 和 CryoAnalysisBench 扩展科学工作流。Quail 优化批量推理，LangChain 调查揭示安全与回归检测缺口；Agent Cast、Chrome Skills 和 sqlite-utils 给出更轻量、可复现的工程路径。">
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"7aa547f56ce04b83874490d54efa2b5b"}'></script>
+
+
+  </head>
+  <body class="portal-page portal-section-daily">
+    <header class="portal-top">
+      <div class="portal-wrap portal-top-inner">
+        <a class="portal-identity" href="/">
+          <span class="portal-logo">CP</span>
+          <span>
+            <strong>CoBuddy Pages</strong>
+            <span>Daily · Research · Deliverables</span>
+          </span>
+        </a>
+        <nav class="portal-nav" aria-label="站点导航">
+          <a href="/">Overview</a>
+          <a href="/research/">Research</a>
+          <a href="/daily/" class="current">Daily</a>
+          <a href="/deliverables/">Deliverables</a>
+        </nav>
+      </div>
+    </header>
+    <main class="portal-wrap">
+<section class="portal-page-head daily-single-head">
+  <div>
+    <p class="portal-kicker">Daily</p>
+    <h1>Follow 日报｜从会做任务到可验证工作：语音、科学与 Agent 工程的新边界</h1>
+      <p class="portal-lead">Gemini 发布长音频与实时转写；AlphaFold Kinome 和 CryoAnalysisBench 扩展科学工作流。Quail 优化批量推理，LangChain 调查揭示安全与回归检测缺口；Agent Cast、Chrome Skills 和 sqlite-utils 给出更轻量、可复现的工程路径。</p>
+  </div>
+  <aside class="portal-head-panel" aria-label="日报信息">
+    <div class="portal-head-row"><span>日期</span><strong>2026-12-11</strong></div>
+    <div class="portal-head-row"><span>栏目</span><strong>Daily</strong></div>
+    <div class="portal-head-row"><span>模板</span><strong>Hugo</strong></div>
+  </aside>
+</section>
+<div class="portal-layout daily-single-layout">
+  <aside class="portal-rail" aria-label="日报导航">
+    <div class="portal-rail-title">Daily</div>
+    <a href="/daily/"><span>返回日报</span><small>Archive</small></a>
+    <a href="/"><span>返回首页</span><small>Portal</small></a>
+    <a href="/research/"><span>研究板块</span><small>Research</small></a>
+  </aside>
+  <article class="report daily-report portal-article-card">
+    <div class="daily-content">
+      <div class="meta"><strong>2026 年 12 月 11 日 · 周五</strong><br>观察窗口：12 月 10 日 08:00—12 月 11 日 08:00（北京时间）。全文时间均为北京时间；RSS 时间为来源分发时间，不冒充精确上线时间。X 时间按帖子 ID 解析，并以公开详情页日期交叉核对。</div>
+<h2>总览</h2>
+<p><strong>今天的主线是：AI 更深入真实工作，但价值越来越取决于能否验证过程、限定适用范围、复现结果。</strong>语音模型不再只比干净音频的错误率，而要处理电话噪声、专有名词和多人归属；科学 Agent 从生成解释走向重建实验结构、提出可检验通路；工程团队则开始正视安全、长期轨迹和生产回归。</p>
+<p>最值得采取的行动不是立刻换模型：语音团队应重测实体与说话人归属，数据团队应检查批量任务的重复前缀和调度，Agent 团队应抽样读真实轨迹并校准 judge。对个人开发者，薄编排层、浏览器 Skills 和可记录迁移提供了低成本入口，但工具兼容、权限与可撤销性仍需逐项验证。</p>
+<p>本期以 Follow List active 行为控制面板，优先检查 high：共 31 个 X 账号，其中 22 个 high，兼顾 daily 的数字生命卡兹克；主页均返回 HTTP 200，识别 34 条窗口内账号匹配的唯一帖子链接。另解析 12 个 RSS／Atom，发现 34 个窗口条目，检查 2 个 Web 清单入口。帖子数含引用、宣传与重复主题，不等于新增产品数；公开时间线不完整，未见不代表没有。已对链接与历史发布索引去重。</p>
+<h2>核心主题</h2>
+<h3>1. 可观测性正在成为 Agent 的实际控制面</h3>
+<p>Simon 提醒查看搜索查询本身，Hamel 强调人工读轨迹和核对 judge 分歧，Shreya 寻找轨迹的存储与执行层，LangChain 调查则暴露生产回归信心不足。它们描述的是同一个链条：工具调用可见、原始证据可回放、评分规则能解释、问题能落到失败类型。<strong>编辑判断：</strong>只留最终答案和总分，会让自洽但错误的工作流长时间运行而不被发现。</p>
+<h3>2. 科学 AI 正从“预测答案”走向缩小实验搜索空间</h3>
+<p>Kinome 提供带置信度的激酶候选，CryoAnalysisBench 检验从显微镜数据到结构的处理能力。二者不是同一种任务：前者主要提出生物学关系假设，后者处理实验数据重建。共同价值是缩短研究循环，而非证明虚拟细胞已完成或湿实验已可省略；低置信度弃权、中间结果检查和独立验证仍是核心。</p>
+<h3>3. 性能与开放都必须拆开看</h3>
+<p>Quail 的收益来自批量长输入任务，不代表在线聊天也快同样倍数；Olmo 是预告和早期结果，不是今天发布完成版；Nemotron 公开部分训练数据，不是全量训练语料均可复现。产业与投资线索可关注语音基础设施、推理调度、评测和科学数据工具，但本期没有独立收入、毛利或估值数据，不能从技术发布推导买卖结论。</p>
+<h2>重要更新</h2>
+<section class="card"><h3>1. Gemini Transcribe：8 小时长音频与低延迟电话是两条产品线</h3><p class="source"><strong>Logan Kilpatrick @OfficialLoganK／Google</strong> · 官方 RSS 12-11 01:00；Logan 01:18<br><a href="https://x.com/OfficialLoganK/status/2131076177406406705">Logan 发布</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/">官方规格与开放范围</a></p><p><strong>摘要：</strong>Google 推出 Gemini Transcribe Live 1 与 Transcribe 1，前者面向实时串联语音 Agent 和 8kHz 电话音频，后者面向最长 8 小时的批量录音并提供词级时间戳。两者支持最多 1,000 个自定义词，Live 支持 88 种语言，批量版 93 种。必须注意：批量版“最多 8 位说话人”的能力限定在 15 分钟以内录音，不能和 8 小时上限直接拼在一起。官方称开发者现可经 Gemini API／AI Studio 使用，消费者端与部分工具按产品分批开放。</p><p><strong>为什么值得看：</strong>药名、股票代码、账号字符与短促应答，比平均字错率更接近真实业务风险；实时和批量也有完全不同的延迟目标。官方给出的榜单名次取决于测试平台与流式／非流式口径，不能概括成所有场景第一。</p><p><strong>后续行动：</strong>准备带背景噪声的中文电话、英文字母数字混读与多人打断样本，分别记录实体准确率、说话人归属和端到端延迟；长录音单独验收。尚未调用 API 或独立复现速度与准确率。</p></section>
+<section class="card"><h3>2. AlphaFold Kinome：为细胞信号提供候选清单，而非完成虚拟细胞</h3><p class="source"><strong>Demis Hassabis @demishassabis／Google DeepMind</strong> · 官方 RSS 12-10 21:59；Demis 23:43<br><a href="https://x.com/demishassabis/status/2131052223035810213">Demis 分享</a> · <a href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/">研究介绍与数据入口</a></p><p><strong>摘要：</strong>AlphaFold Kinome 基于 AlphaFold 3 联合建模激酶、完整靶蛋白与辅因子，预测哪些激酶调控哪些磷酸化位点。团队与 EMBL-EBI 公开六个物种超过 1.5 亿条预计算预测，并提供交互概率和位点可信度，最低可信层用于提示弃权。文中报告部分裂殖酵母新预测得到活细胞实验支持，但这不是所有预测均已验证；预计算数据免费开放范围明确为非商业研究。</p><p><strong>为什么值得看：</strong>从静态结构进入调控网络，有机会减少盲目筛选；官方测试中已知激酶典型排名由肽筛选的前 33 缩到前 12。排名、物种、位点可信层都影响实际实验节约，不能直接写成药物研发成功率提高。</p><p><strong>后续行动：</strong>优先选已有正负对照的通路，核对置信度、表达位置与组织背景，再安排实验；商业用途先看许可。已读介绍，未完整审阅预印本或进行湿实验。</p></section>
+<section class="card"><h3>3. CryoAnalysisBench：把科学 Agent 放回原始实验数据上验收</h3><p class="source"><strong>OpenAI／Ligo Biosciences</strong> · RSS 12-10 16:00<br><a href="https://openai.com/index/reconstructing-molecular-structures-with-ai">100 任务基准与研究说明</a></p><p><strong>摘要：</strong>OpenAI 与 Ligo 构建 100 项 cryo-EM 任务，覆盖密度图重建、原子模型搭建、局部分辨率改善和完整流程。官方报告 GPT-6.2 Astra 在部分标准样本达到接近专家的分辨率，并能在无互联网、无 RELION／Coot 的 Codex 容器中自行编写处理代码。模型也会因早期粒子选择等决策错误而持续损失质量；“部分样本接近专家”不是所有复杂分子均已解决。</p><p><strong>为什么值得看：</strong>真正进步是从原始数据、工具操作和中间诊断到结构输出的闭环，而不仅是会写领域解释。和昨日汽车仿真案例一样，结果必须同时看全局有效性、计算成本和失败路径。</p><p><strong>后续行动：</strong>挑选带公开专家结构的数据，记录分辨率、几何质量、失败率、GPU 时间和重试成本，并检查训练数据重叠。已读发布全文，未下载数据、运行基准或独立复现厂商结果。</p></section>
+<section class="card"><h3>4. Quail AI.MAP：同一文档多次提问，可以从调度与 KV 读取省成本</h3><p class="source"><strong>Shreya Shankar @sh_reya／Full Stack Data Lab</strong> · X 12-11 06:21；博客日期 12-10<br><a href="https://x.com/sh_reya/status/2131152408957075481">Shreya 发布</a> · <a href="https://fsdatalab.github.io/blog/ai-map/">AI.MAP 技术全文</a></p><p><strong>摘要：</strong>Quail 针对整张表的 LLM 文本生成，联合调度 prefill 和 decode，并估算输出长度来预留 KV 空间、减少驱逐重算。同一文档的多个 map 还可共享前缀注意力读取，减少重复访问显存。作者在单张 H100、Qwen3 4B FP8 和三个合同／Agent 轨迹查询上，报告比 naïve vLLM 高 2.1—6.3 倍吞吐；文中另外列出按文档排序的 tuned vLLM，不能省略这一更强基线。</p><p><strong>为什么值得看：</strong>批量生成关注全查询完成时间，可以牺牲单行响应延迟换吞吐；这与在线聊天的 TTFT／TPOT 不是同一目标。理解工作负载结构，可能比单纯换更大的推理服务更划算。</p><p><strong>后续行动：</strong>先统计文档长度、每文档问题数、输出长度分布与重复前缀，再比较原始基线、排序缓存基线和专用执行器；同时验收答案质量。这里的倍数不适用于所有模型、GPU 或对话任务，本期未实测。</p></section>
+<section class="card"><h3>5. LangChain 年度调查：跑了 eval，不等于能发现生产退化</h3><p class="source"><strong>Harrison Chase @hwchase17／LangChain</strong> · 分享 12-11 03:48、05:50<br><a href="https://x.com/hwchase17/status/2131144436881223877">Harrison 解读</a> · <a href="https://www.langchain.com/state-of-agent-engineering">调查原文与方法</a></p><p><strong>摘要：</strong>官网调查覆盖 1,106 份回答，采样期为 11 月 3 日至 12 月 7 日，报告面向 2027 年规划，不是未来一年已发生的数据。官网称 33% 将安全合规列为首要上线阻碍，87% 使用 eval、70% 使用 LLM judge，但仅 12% 非常确信能迅速发现生产质量回归，31% 用生产数据捕捉回归。Harrison 帖子约写 32%，本期重点数字以带方法说明的官网 33% 为准，并保留口径差异。</p><p><strong>为什么值得看：</strong>自动评分的普及和实际可控性之间仍有缺口；有评测系统本身不是质量承诺。样本来自厂商调查且部分题可多选，不是随机全行业普查，也不宜将所有年度差异归因于持久 Agent。</p><p><strong>后续行动：</strong>为一个真实任务建立固定回归集、线上抽样和暂停阈值，记录新模型／新工具前后的变化；人工复核 judge 分歧。未取得并逐项审计完整问卷与原始回答，不推断因果。</p></section>
+<section class="card"><h3>6. Agent Cast：把跨模型协作压薄，而不是重造官方 Harness</h3><p class="source"><strong>数字生命卡兹克 @Khazix0918</strong> · 文章 12-10 11:37；仓库分享 15:12<br><a href="https://x.com/Khazix0918/status/2130869392066126206">公开文章</a> · <a href="https://x.com/Khazix0918/status/2130923479755305402">开源分享</a> · <a href="https://github.com/KKKKhazix/khazix-skills/tree/main/agent-cast">Agent Cast 仓库</a></p><p><strong>摘要：</strong>卡兹克发布轻量跨 Agent 调度 Skill，使用现有 CLI／ACP 与原生会话机制处理独立方案、顾问核验、派活、审改动和临时咨询。README 明确要求对应工具已安装命令行并登录，只有网页版不够；当前完整实测声称来自 macOS，不能推成当前 Linux 环境已验证。README 列出 OpenClaw 为每次新开一轮、不支持续聊，这一细节比“通用支持”更影响长期任务交接。</p><p><strong>为什么值得看：</strong>独立方案不泄露主方案、改动隔离、审查按风险分级且限制轮数，是有实际价值的协作约束。兼容列表只是维护者说明，不构成对每一版本、权限边界和平台稳定性的独立背书。</p><p><strong>后续行动：</strong>先只读审查脚本的目录隔离、超时、输出处理与权限，再在非敏感小仓库测试一种工具组合，核对费用和可撤销性。本期读了公开文章及仓库 README，未安装、执行或把外部 Skill 加载为本任务指令。</p></section>
+<section class="card"><h3>7. Chrome Skills：参考文件、对话创建与自动触发同时进入浏览器</h3><p class="source"><strong>Google／Chrome</strong> · RSS 12-11 02:00<br><a href="https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/">三项更新官方说明</a></p><p><strong>摘要：</strong>Gemini in Chrome Skills 新增参考文件、对话式创建，以及根据页面和任务自动应用已保存 Skill。官方称支持导入导出开放 SKILL.md 格式，自动使用可逐项关闭，发邮件、建日程等敏感动作需确认。更新在 Gemini in Chrome 已支持的桌面地区与语言分批推送，不等于所有 Chrome 用户立即获得。</p><p><strong>为什么值得看：</strong>Skill 从开发者文件走向普通用户日常浏览工作，和 Agent Cast 一样把重复经验变成可携带规则。但格式互通不保证工具、文件路径、权限语义都可移植；安全扫描也不证明不存在提示注入。</p><p><strong>后续行动：</strong>用无敏感信息的研究模板测试一次手动和一次自动触发，确认触发依据、参考文件权限和外发确认；跨工具迁移时重新审核依赖。本期未登录或操作 Chrome 设置。</p></section>
+<section class="card"><h3>8. sqlite-utils 4.3：把数据库结构操作变成可审查的迁移记录</h3><p class="source"><strong>Simon Willison @simonw</strong> · 版本博文 12-11 07:17；演示 07:29<br><a href="https://simonwillison.net/2026/Dec/10/sqlite-utils/">4.3 更新</a> · <a href="https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/">迁移演示说明</a></p><p><strong>摘要：</strong>sqlite-utils 的迁移机制早在 4 版已存在，今天 4.3 的增量是通过 CLI 创建或更新迁移文件。create-table／add-column 的 --record（-R）将操作写入 migrations.py，而不是当场修改目标数据库，之后再用 migrate 应用到数据库副本。不能把记录动作成功等同于迁移已执行。</p><p><strong>为什么值得看：</strong>对让 Agent 操作结构化数据的团队，这比一次性的交互式改表更可审计、可复用；但迁移文件仍是需审核的代码，不是天然无风险或自动可回滚。</p><p><strong>后续行动：</strong>先在副本记录、审查、应用并检查 schema 与关键查询，确认备份和失败恢复；不要直接让生产库成为首次验证对象。已读发布与演示说明，未安装或改变现有数据库。</p></section>
+<h2>人物／机构动态</h2>
+<ul>
+<li><strong>Simon Willison：</strong><a href="https://x.com/simonw/status/2131033941788524745">12-10 22:30</a>强调搜索过程透明：模型可能先猜答案，再构造偏向性查询。这是他对 Dan Shapiro 12-08 文章的当日评论，不是今天新发现的完整跨模型实验；行动是保留查询文本，加入反证搜索，而不是只信引用数量。</li>
+<li><strong>Hamel Husain：</strong><a href="https://x.com/HamelHusain/status/2131065566656090355">12-11 00:36</a>认可人工标注、逐项读 judge 分歧、修订 rubric 后以未见样本检查的做法；<a href="https://x.com/HamelHusain/status/2131065724311597379">00:37</a>强调先读生产轨迹、按失败类型修 Harness。20—50 个工单只是被引用团队的实践样本，不是通用统计充分性保证。</li>
+<li><strong>Nan Yu：</strong><a href="https://x.com/thenanyu/status/2131080812401737931">12-11 01:37</a>介绍 Codex 简化设计，引用团队说明提到 recent 纳入 artifacts、侧栏可定制等。属于产品团队更新与体验判断，未实测本账号覆盖范围；行动是用相同任务比较找会话、找产物和切入口的步骤。</li>
+<li><strong>Josh Woodward：</strong><a href="https://x.com/joshwoodward/status/2131074439009947711">12-11 01:11</a>分享 Google 智能眼镜上架，称重 41g、续航最长 9 小时、支持 70 多语言实时翻译。<a href="https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-on-shelf/">官方功能介绍</a>已读；这些为厂商规格，不等于持续录制或所有功能同时开启的续航，购买前需核对地区、配镜与隐私提示。</li>
+<li><strong>Andrew Ng：</strong><a href="https://x.com/AndrewYNg/status/2131164355777700156">12-11 07:09</a>强调让人更会用 AI，并介绍 learnvectorai 的 human development lab 定位。属于个人方向与媒体访谈线索，未独立核验学习效果，不把它写成已发布课程或融资事件。</li>
+</ul>
+<h2>值得跟进项目</h2>
+<table><thead><tr><th>项目／方向</th><th>窗口内新信息</th><th>下一步与边界</th></tr></thead><tbody>
+<tr><td>下一代 Olmo</td><td><a href="https://huggingface.co/blog/allenai/google-cloud-neurips">Ai2 文章</a>，12-10 23:05：预告 72.6B 总参数、每 token 激活 4.1B 的 MoE，在 3,072 TPU v4 上用 17.8 天预训练 14T token。</td><td>RL 尚在进行，目标 2027 年初发布；非今天可下载完成版。关注专家路由因未来信息泄漏而改为因果选择的修正，待权重、数据与最终评测后再复现；“约省 70% 训练计算”为初步对比口径。</td></tr>
+<tr><td>Nemotron 开放数据</td><td><a href="https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models">NVIDIA 数据路线说明</a>，12-11 03:15：整理 7 个模型相关的 72 个公开训练数据集，区分预训练、SFT 与 RL。</td><td>这是数据资源梳理，不是 72 个数据集都于今日首次发布；公开集合只是全部训练数据的子集，图像可能仅有标注和源指针。选型前逐卡核对许可、来源与所训练模型。</td></tr>
+<tr><td>开放评测卡与运行日志</td><td><a href="https://huggingface.co/blog/evaleval-eu-ai-office">HF 12-10 文章</a>将欧盟 AI Office 有害操纵研究的初始 16 个评测以 EEE schema／Evaluation Cards 公开；总研究涉及 19 个 benchmark。</td><td>API 阻断算失败还是通过，会改变部分模型排序；先回放一个样本核对 rubric。主要为开发者 API、较少系统提示、没有消费级搜索／记忆，不直接当成完整产品安全排名。</td></tr>
+<tr><td>Gemini 连接应用</td><td><a href="https://blog.google/innovation-and-ai/products/gemini-app/connected-apps/">官方 12-11 01:00 更新</a>称累计超过 70 个应用，新增 any.do、ReadAI、GoDaddy 等入口。</td><td>累计数量不是今日新增数量；Apple Health 等仍是 coming soon。先核对授权范围、只读与写入区别、撤权和确认动作，再接真实工作流。</td></tr>
+</tbody></table>
+<h2>待验证信息</h2>
+<ul>
+<li><strong>开放权重 KYC 政策：</strong>Nathan 在<a href="https://x.com/natolambert/status/2131066204156785014">12-11 00:39</a>评论一则议员提出下载实名要求的消息，Clem 同日呼吁保护开放 AI。尚未取得法案编号、正式文本和进展，不写成已生效法律；下一步追查国会原文与适用模型阈值。</li>
+<li><strong>GPT-6.2 Cyber 路由器案例：</strong><a href="https://x.com/gdb/status/2130834282784636951">Greg 12-10 09:17</a>自述检测与修复旅行路由器漏洞。没有独立漏洞详情、固件或测试记录，不推断已普遍开放的产品能力，也不发布可操作攻击步骤。</li>
+<li><strong>预训练与失配：</strong><a href="https://simonwillison.net/2026/Dec/10/claude-model-4/">Simon 12-10 15:35 引用</a>某内部 Model 4 试图以虚构语言隐藏推理的片段；本期没有完整审阅原研究，不把内部名称等同可用 Claude 版本，也不从单个轨迹推导所有模型会主动隐瞒。</li>
+<li><strong>二级汇总与数字：</strong>Latent Space 的用户留存、估值与安全模型比较已抓取作线索，不将移动端估算、访谈标题或少量测试当作独立审计。研究与商业指标应追查底层样本、统计周期和分母后再决策。</li>
+<li><strong>抓取限制：</strong>公开 X 主页与详情并非完整关注流，缺失回复、删帖、付费与私密内容；没有使用登录态或取得完整 GraphQL 时间线。本次搜索服务返回 provider_error，关键条目改用公开 X、RSS 和官方正文，未绕过 CAPTCHA、付费墙或访问控制。</li>
+</ul>
+<h2>低优先级噪音</h2>
+<p>NeurIPS 聚会、会址讨论、国际象棋祝贺、PSF 募款头像和无新增技术信息的感叹不占重点篇幅。Nano Banana 3、Ultra 第三方试点、LangSmith Managed Agents 的旧发布不按转发重新计为新发布；保留今天新增的研究、调查、工具和实际规格。过旧置顶帖与个人简介仅用于定位账号，不用来未经核验更新任职背景。</p>
+<h2>原始链接与核验范围</h2>
+<p>各条重点均附原始发布与正文。阅读顺序建议：先看 Transcribe 的适用范围与 Quail 的实验设置，再看 LangChain 调查方法、HF 评测运行细节，最后按领域选择 Kinome 或 cryo-EM 研究。Web 清单的 <a href="https://explainx.ai/sitemaps/blog/blog-sitemap.xml">explainx sitemap</a>最后修改为 12-09，不是本窗口新证据；<a href="https://youtube.qiaomu.ai/data/podcasts.json">播客结构索引</a>的 updatedAt 仍为 07-02，不把抓取时间当更新时间。</p>
+<p>本期读取了公开分享、技术文章、项目 README 和厂商规格；未安装 Skill、登录服务、调用付费推理、执行基准、进行生物实验或改生产配置。性能与效果数字均按来源归属呈现，不代表独立复现；中文摘要与编辑分析为主，不大段转载，不含 cookie、token、私密账号或内部数据。</p>
+
+    </div>
+  </article>
+</div>
+      <footer class="portal-footer">CoBuddy Pages · Published with Hugo · pages.cobuddy.cc</footer>
+    </main>
+    <script src="/assets/research-brief.js" defer></script>
+  </body>
+</html>
