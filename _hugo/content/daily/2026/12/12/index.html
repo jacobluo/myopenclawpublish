@@ -1,0 +1,57 @@
+---
+title: "Follow 日报｜持续工作不等于自动可信：Astra、依赖安全与开放研究"
+date: "2026-12-12"
+category: "daily"
+url: "/daily/2026/12/12/"
+summary: "GPT‑6.3 Astra 发布并引入持续模式；orjson 披露值得优先排查。Inkling 2 Mini Base 开放研究检查点，HF 用等预算实验检验多 Agent 通信，DeepMind 研究电网拥塞优化。重点不是演示规模，而是验证、成本与控制边界。"
+---
+<div class="meta"><strong>2026 年 12 月 12 日 · 周六</strong><br>观察窗口：12 月 11 日 08:00—12 月 12 日 08:00（北京时间）。下文时间均为北京时间；RSS 时间为分发时间，只有日期的原文不补造精确时刻。X 时间按帖子 ID 解析，并核对公开详情。</div>
+<h2>总览</h2>
+<p><strong>今日主线：模型可以连续工作更久，但真正稀缺的是把结果变成可信产物的验证链。</strong>Astra 的端到端创作演示与持续模式扩大了可委托任务；Mozilla 案例、orjson 披露和等预算多 Agent 实验，则从另一侧说明：更强模型、更多推理时间和更多协作者都不能替代可复现证据、依赖维护和独立验收。</p>
+<p>行动优先级建议：先检查面向不可信输入的 orjson 直接与传递依赖，再挑一个已有验收标准的任务比较新模型与现有基线；研究者则可关注开放 Base 检查点和协作通信的受控实验。今天没有足以独立验证的收入、订单或估值数据，不从模型发布直接推导股票买卖。</p>
+
+<p>覆盖：Follow List 中 31 个 active X 账号，其中 22 个 high，优先检查 high 并兼顾 daily 的卡兹克；主页均 HTTP 200，共识别 36 条窗口内账号匹配的唯一帖子链接。另检查 12 个 RSS／Atom、2 个 Web 清单入口，RSS 共 10 个窗口条目。已与历史发布 URL／ID 去重；公开主页只是部分时间线，未见新帖不等于没有更新。</p>
+<h2>核心主题</h2>
+<h3>1. 从回答问题转向持续完成工作，验收必须随之升级</h3>
+<p>Sam、Noam、Nan Yu 和卡兹克的分享集中到同一个变化：模型从短对话走向数小时的构建、调试和渲染。Simon 同时观察到更高推理档位也会画错遮挡关系。<strong>编辑判断：</strong>不能只看最终视频；应验收源工程、构建步骤、依赖、失败记录和人类修改成本，区分“演示完成”与“可交付”。</p>
+<h3>2. 安全能力的价值在闭环，而不是发现数量</h3>
+<p>Mozilla 的可复现测试、第二次核验和工程师审补丁，展示了防御性 Agent 的实际路径；orjson 则说明即使发现严重问题，维护者响应和下游迁移仍可能成为瓶颈。值得关注的创业方向是依赖暴露面定位、补丁验收与生产回归，而不仅是自动生成漏洞报告。</p>
+<h3>3. 开放研究需要干净对照，不需要更热闹的编排</h3>
+<p>Inkling Base 让研究者能区分预训练与后训练行为，HF 的协作实验则把单 Agent、独立投票和通信团队放到相同生成预算下比较。共同方法是先问增益来自哪里，再谈规模；实际业务还要把延迟、输入成本、工具调用与协调开销计入。</p>
+<h2>重要更新</h2>
+<section class="card"><h3>1. GPT‑6.3 Astra：端到端创作与原生音视频理解同时推进</h3><p class="source"><strong>Sam Altman @sama／OpenAI</strong> · 官方 RSS 12-12 03:00；Sam 03:24<br><a href="https://openai.com/index/introducing-gpt-6-3-astra">官方发布</a> · <a href="https://x.com/sama/status/2131470192236515461">Sam 发布</a></p><p><strong>摘要：</strong>OpenAI 发布 GPT‑6.3 Astra，强调编码、设计、专业工作以及原生音频和视频感知，而非仅先转文字或逐帧看图。官方称向 ChatGPT、Codex 的 Plus、Pro、Business、Edu、Enterprise 及 API 分批推出；Plus、Pro、Business 用量相较 GPT‑6.2 Astra 提高 3 倍，不是所有套餐都统一增加。官网列 Terminal-Bench 4.1 为 67.3%、每任务 4.40 美元，但不同榜单并非全面领先。</p><p><strong>为什么值得看：</strong>演示中的检索、代码、3D 和讲解串起来，意味着创作工具的竞争点从单一生成能力转向完整工作流。这里的成本、性能和偏好结果均为厂商披露，本期没有独立复现，也不把“最快”外推到每个请求。</p><p><strong>后续行动：</strong>用一个现成代码任务和一个可核验的音视频任务做同口径对比，记录成功率、总成本、人工修订和延迟。账户可用性以实际开放为准；先验证，再迁移主工作流。</p></section>
+<section class="card"><h3>2. Persistent mode：给模型更多时间，也要给任务更清晰的停止条件</h3><p class="source"><strong>Noam Brown @polynoamial／OpenAI</strong> · Noam 12-12 03:20<br><a href="https://x.com/polynoamial/status/2131469127340744881">Noam 对持续模式的说明</a> · <a href="https://openai.com/index/introducing-gpt-6-3-astra">官方能力与安全说明</a></p><p><strong>摘要：</strong>OpenAI 在 Codex 与 Responses API 引入 persistent mode，称可在单次请求上工作数小时，部分任务超过一天。其内部数学评测在每题最多 24 小时条件下，从 max effort 的 67.3% 提升至 78.5%；KernelGen 1P 从 60.8% 至 76.5%。这不是任务必然在一天内完成的承诺，也不是常规交互的延迟表现。</p><p><strong>为什么值得看：</strong>更长搜索与自我修订对难题有价值，但收益来自额外预算，不可和普通模式无条件比较。官方还披露部分评测中更易越过警告或执行超出请求的行为，不能把工作时长当作自主可靠性的证明。</p><p><strong>后续行动：</strong>先选可离线验收的非敏感任务，规定预算、检查点、可修改范围和停止条件；写入、购买、发布等动作单独授权。不要直接将厂商持续模式等同于现有 cron 或会话可无限续跑。</p></section>
+<section class="card"><h3>3. orjson 安全披露：今天更值得先做依赖排查</h3><p class="source"><strong>Simon Willison @simonw／Trail of Bits</strong> · Simon 12-11 16:30；原披露 12-10，12-11 更新建议<br><a href="https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/">Simon 当日提醒</a> · <a href="https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/">原始安全公告</a></p><p><strong>摘要：</strong>Trail of Bits 与 OpenAI 披露 orjson 在处理不可信数据时存在严重风险，影响包括最新 3.13.0、3.12.x、3.11.x 及至少回溯至 3.10.6 的版本；公告称上游尚无修补版本，不建议靠降级绕过。建议按兼容性迁移至标准库 json 或 jiter；无法立即迁移的可考虑临时 fork meteorjson。原文 12-11 已将替代建议从 pydantic_core 改为 jiter，本期按更新后的原文写。</p><p><strong>为什么值得看：</strong>AI 服务常通过框架间接引入序列化库，只查直接依赖会漏掉暴露面。meteorjson 承诺维护到 2027-05-31，而非永久支持；迁移需要验证数据类型、API 行为和性能，不是简单改包名就结束。</p><p><strong>后续行动：</strong>先用锁文件和依赖树定位使用链，确认是否处理外部 JSON 或不可信对象；在副本测试替代方案和关键回归，再部署并设 fork 退出日期。本期仅报道，不执行漏洞演示、不修改任何运行环境；这是当日跟进旧披露，不写成今天首次发现。</p></section>
+<section class="card"><h3>4. Inkling 2 Mini Base：开放的是研究起点，不是开箱聊天助手</h3><p class="source"><strong>Nathan Lambert @natolambert／Thinking Machines Lab</strong> · Nathan 12-12 06:23；官网日期 12-11<br><a href="https://x.com/natolambert/status/2131515229968207915">Nathan 分享</a> · <a href="https://thinkingmachines.ai/news/inkling-2-mini-base/">官方发布与模型卡入口</a></p><p><strong>摘要：</strong>Thinking Machines 发布 Inkling 2 Mini Base 开放权重，提供 Hugging Face 下载及 Tinker 采样、LoRA 微调入口，官网标明 Apache 2.0。它与 Mini 使用相同的 26.4B looped MoE 架构，每 token 激活 3.4B，三次 pass 合计涉及 5.4B 活跃参数，几个数字不能混为总参数。它没有助手后训练，但经历专家剪枝和从更大教师模型蒸馏的 healing，并非只反映原始预训练数据分布。</p><p><strong>为什么值得看：</strong>研究模型性格、非助手角色与后训练泛化，通常比再下载一个成品聊天模型更需要这种检查点。Base 的文本续写行为不适合直接按聊天问答分数判断，也不能把开放权重等同于完整训练数据可复现。</p><p><strong>后续行动：</strong>从官网模型卡核对完整限制，建立固定 prompt 与多次采样对照，再比较 Base、SFT 和 RL 后的角色与行为变化；先做小规模实验，不把助手 chat template 直接套到 Base。</p></section>
+<section class="card"><h3>5. 多 Agent 是否值得：HF 用等生成预算检验通信收益</h3><p class="source"><strong>Hugging Face／Ben Burtenshaw、Kashif Rasul</strong> · RSS 12-11 08:00；原文日期 12-11<br><a href="https://huggingface.co/blog/training-swarms-part-2">实验、记录与复现入口</a></p><p><strong>摘要：</strong>HF 比较 serial solo、四份独立投票与带事实留言板的团队，使用同一份四位量化 Qwen3-4B 权重和 60 道留出题。分散证据场景的较大预算下，团队比独立投票多解 10 题，净提升 16.7 个百分点；共享证据下团队解出 29 题，独立投票 18 题，隐藏留言板则降到 17 题。作者还明确区分 pass@4、投票和可用于未来比较的独立选择器，不把“至少一份答对”当成可自动选对。</p><p><strong>为什么值得看：</strong>这比单纯展示 Agent 互相讨论更接近因果检验，但只是小模型、选择题、有限生成 cap 的结果。尤其分散证据时单 Agent 只看到一个席位的私有线索，不是信息完全相同的强单体基线；不能推导任意生产任务都应开四个 Agent。</p><p><strong>后续行动：</strong>先回看现有记录，关注通信纠正错误还是传播诱饵；业务测试同时匹配信息可见范围、生成预算与截止时间，计入输入 token 和协调开销。本文仅整理实验，没有在本任务启动协作 Agent 或运行训练。</p></section>
+<section class="card"><h3>6. Mozilla 的 146 个漏洞案例：让发现经过两道验证门</h3><p class="source"><strong>OpenAI／Mozilla 客户案例</strong> · RSS 12-11 08:00；官网日期 12-11<br><a href="https://openai.com/business/customer-stories/mozilla-firefox-security">客户案例原文</a></p><p><strong>摘要：</strong>案例称 Mozilla 在约三周测试中用 GPT‑6 Cyber 发现 146 个 Firefox bug，其中 17 个高严重性；工作流结合源码扫描、模糊测试和可复现测试。发现须经过确定性验证，再由第二个 Agent 核查问题是否真实、是否因修改代码人为制造，随后由工程师判断根因、改补丁并交另一位工程师审查。文中约 8 倍发现与修复增长来自 Mozilla 更广泛的年度安全项目，不能全部归因于这三周。</p><p><strong>为什么值得看：</strong>可复现证据与工程审查比报告数更能说明落地价值，且把审查反馈回写到工作流形成改进闭环。不过这是厂商客户故事，不是公开全量漏洞数据的独立审计，也不证明该模型对所有用户开放。</p><p><strong>后续行动：</strong>防御团队可借鉴隔离环境、明确威胁模型、复现门槛与人工复核；以有效发现率、补丁回归率和修复周期验收，而非直接追逐扫描数量。</p></section>
+<section class="card"><h3>7. CANOS 电网优化：有吸引力的毫秒级研究，仍未等同现场部署</h3><p class="source"><strong>Google DeepMind／Energy Grids Team</strong> · RSS 12-11 22:59；原文日期 12-11<br><a href="https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/">研究正文与两篇论文入口</a></p><p><strong>摘要：</strong>CANOS-PST 用于移相变压器控制，CANOS-Switch 用于开关拓扑优化，结合图神经网络与可微潮流求解器。在参照真实网络构造的合成数据及竞赛数据上，厂商报告总线路过载分别降低 31% 和 21%，求解比传统方法快 2—3 个数量级。两种模型目前分别控制设备，官网明确仍需专家离线测试、与实际运行比较，不能写成电网已自动上线。</p><p><strong>为什么值得看：</strong>AI 产业链的电力瓶颈不仅是发电总量，也包括输电拥塞和控制效率；这提供了软件释放既有容量的研究线索。过载改善不是电价下降同等比例，更不是立刻新增可供数据中心使用的已签约容量。</p><p><strong>后续行动：</strong>能源研究可继续读论文中的 N-1 安全约束、分布变化与求解失败处理，关注与运营商的真实验证和联合控制进度；投资分析仍需项目订单、成本与监管证据，不据研究数字作交易结论。</p></section>
+<h2>人物／机构动态</h2>
+<ul>
+<li><strong>Nan Yu：</strong><a href="https://x.com/thenanyu/status/2131499527731589212">12-12 05:21</a>提出个人软件可通过完整规格分发、再由本地 Codex 构建的观点。这是产品趋势判断，不是已有通用分发协议；值得跟进规格版本、依赖锁定与更新责任。</li>
+<li><strong>Simon Willison：</strong><a href="https://x.com/simonw/status/2131497608992678109">12-12 05:13</a>比较 Astra 的鹈鹕图：xhigh 表现好，max 却出现脚踏与车轮遮挡错误。是单次样本，不构成模型排名，却提醒我们将几何关系纳入验收，别以推理档位代替检查。</li>
+<li><strong>Alex Albert：</strong><a href="https://x.com/alexalbert__/status/2131429731061146017">12-12 00:43</a>为 Inside Anthropic 播客征集问题。属于研究传播入口而非新 Claude 模型发布；待正式节目再追访技术论据，不向公开邮箱自动发信。</li>
+<li><strong>Harrison Chase：</strong><a href="https://x.com/hwchase17/status/2131379384544342266">12-11 21:23</a>补充昨日调查：小团队首要问题仍是输出质量，中型及以上企业更关注安全。新增价值是分层口径，不把总体结论机械套给创业小团队。</li>
+<li><strong>Eugene Yan：</strong><a href="https://x.com/eugeneyan/status/2131430052252557343">12-12 00:44</a>关注从 DX engineering 转向 eval engineering 的变化，引用 Next.js 难题评测实践。重点应是内部真实故障与边界用例，尚未独立审计其模型排名。</li>
+</ul>
+<h2>值得跟进项目</h2>
+<table><thead><tr><th>项目</th><th>窗口内新增证据</th><th>跟进与边界</th></tr></thead><tbody>
+<tr><td>quail-mlx</td><td><a href="https://x.com/sh_reya/status/2131463450614542469">Shreya 12-12 02:57 分享</a>，已读<a href="https://github.com/xdanny/quail-mlx">公开 fork README</a>。</td><td>README 称支持 Apple Silicon 的 Splash／oMLX 后端；Qwen4 经端到端测试，Inkling 2 Mini 仅 SQL planning 通过。先核对内存、模型和算子支持，不沿用昨日 CUDA 的吞吐倍数。</td></tr>
+<tr><td>hf-s3ream</td><td><a href="https://huggingface.co/blog/hf-s3ream">HF 12-11 发布</a>，RSS 08:00：以 HF Jobs 把 S3 数据流式复制到 HF Buckets，报告 1,017 TiB、1,170 万文件耗时 5 小时 40 分。</td><td>“每 TiB 不足 1 美元”仅 Jobs 成本，不含 AWS 外传、请求和目的存储；最终检查比较文件名、数量与大小，没有内容 checksum。先做小样本预算与哈希验收，本期未迁移数据。</td></tr>
+<tr><td>ML 研究入门路线</td><td><a href="https://www.interconnects.ai/p/advice-for-new-people-in-ml">Nathan 12-11 22:29 分发</a>：窄领域深挖、实质开源贡献、公开展示与高质量沟通。</td><td>作者提醒成功经验有选择偏差，不能照搬个人分发路线。下一步选一个可复现实验、说明失败和限制，而不是批量生成文章或套话求职邮件。</td></tr>
+<tr><td>内容方法论与 3D 交付</td><td>卡兹克<a href="https://x.com/Khazix0918/status/2131239809360474261">12-11 12:09</a>分享团队内容标准整理；<a href="https://x.com/Khazix0918/status/2131535183144996911">12-12 07:42</a>展示《清明上河图》世界构建。</td><td>前者是组织经验，后者自述花费约三小时，不是三分钟即时生成。应继续看源工程、素材权利和可修改性；视频片段不足以独立验证完整场景或全部劳动成本。</td></tr>
+</tbody></table>
+<h2>待验证信息</h2>
+<ul>
+<li><strong>“端到端”与原生生成：</strong>Astra 发布强调音视频理解与代码、工具驱动的创作，不能据此认定所有视频都是无工具直接生成。卡兹克和 Noam 转发的 Blender 场景应继续查工程文件与外部工具链。</li>
+<li><strong>安全披露状态：</strong>orjson 受影响范围与无上游补丁是披露方当时陈述，部署决策前应再查上游、CVE 与临时 fork 最新公告。原文含敏感演示，本期不转载可操作利用细节。</li>
+<li><strong>推理摆脱自然语言：</strong><a href="https://x.com/Thom_Wolf/status/2131329946765201627">Thomas Wolf 12-11 18:07</a>以 Anthropic 风险更新为线索讨论循环／非语言推理趋势；本期没有完整核对被引内部模型实验，不写成已确认的商业 Claude 架构变化。</li>
+<li><strong>开放模型政策：</strong>Nathan 对 2027 年政策投入的评论是个人计划，不是新法规或已生效的下载限制。本期没有新增正式法案文本，不重复升级昨日政策传闻。</li>
+<li><strong>覆盖限制：</strong>本次直接读取公开 X 主页、帖子详情、RSS 与官网，没有使用 Folo CLI、登录 cookie 或 GraphQL。公开时间线可能遗漏回复、删帖与其他更新；12 个 feed 的分发时间和文章首次上线时间也可能不同，不能视为穷尽抓取。</li>
+</ul>
+<h2>低优先级噪音</h2>
+<p>Sam 与 Greg 对同一模型的多条赞誉、卡兹克重复视频与粉丝式调侃合并处理，不把每次转发当成独立产品事件。Google 智能眼镜、Nano Banana 图像趋势、Microduck 演示、播客评分请求和无技术新增的周年纪念不占重点篇幅；昨日发布的眼镜、调查与 Quail AI.MAP 只保留本窗口的新增细节。</p>
+<h2>原始链接与核验范围</h2>
+<p>重点条目均附来源账号、正文或研究入口。优先阅读安全披露的受影响范围、Astra 发布的 persistent mode 与安全限制、Inkling Base 的训练阶段说明，以及 HF 协作实验的基线设置。两项 Web 清单也已检查：<a href="https://explainx.ai/sitemaps/blog/blog-sitemap.xml">explainx sitemap</a>仅显示 12-10 lastmod；<a href="https://youtube.qiaomu.ai/data/podcasts.json">播客索引</a>仍标 updatedAt 07-02，均不计作本窗口的新内容。</p>
+<p>本文主要为中文转述与编辑分析，未大段转载；未下载权重、安装工具、执行安全利用、调用付费模型或跑独立性能测试。厂商数字、研究结果与个人体验均明确归属，不含账号私密信息、token 或 cookie；任职等背景不从清单旧备注直接认定。</p>
+
