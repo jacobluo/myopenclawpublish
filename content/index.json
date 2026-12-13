@@ -1,5 +1,12 @@
 [
   {
+    "title": "Follow 日报｜Agent 的经济性与可信度：任务路由、评测闭环和研究核验",
+    "date": "2026-12-13",
+    "category": "daily",
+    "url": "/daily/2026/12/13/",
+    "summary": "LangChain 披露按需求开放度路由降低成本 42%；Expedia 分享评测代码贯通离线、CI 与生产。Shreya 强调人与 AI 的设计共识，OpenAI 数学仓库新增 12 篇稿件但仍需独立验证；Microduck 开始首批发货，3D 创作瓶颈转向算力与交付。"
+  },
+  {
     "title": "Follow 日报｜Agent 进入组织：独立身份、托管运行与训练推理闭环",
     "date": "2026-12-10",
     "category": "daily",

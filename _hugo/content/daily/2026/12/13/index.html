@@ -1,0 +1,77 @@
+---
+title: "Follow 日报｜Agent 的经济性与可信度：任务路由、评测闭环和研究核验"
+date: "2026-12-13"
+category: "daily"
+url: "/daily/2026/12/13/"
+summary: "LangChain 披露按需求开放度路由降低成本 42%；Expedia 分享评测代码贯通离线、CI 与生产。Shreya 强调人与 AI 的设计共识，OpenAI 数学仓库新增 12 篇稿件但仍需独立验证；Microduck 开始首批发货，3D 创作瓶颈转向算力与交付。"
+---
+
+<div class="meta"><strong>2026 年 12 月 13 日 · 周日</strong><br>观察窗口：12 月 12 日 08:00—12 月 13 日 08:00（北京时间）。下文均为北京时间；X 时间按帖子 ID 解析，重点核对公开详情，RSS 时间只表示分发时间。</div>
+<h2>总览</h2>
+<p><strong>今日主线：Agent 的竞争正在从“能做多少”转向“用多少成本、多少人工纠偏，交出多可信的结果”。</strong>LangChain 用真实线程构建路由器，Expedia 把评测写进开发和发布流程，Shreya 则指出更早的一道瓶颈：模型能写 RFC 和 PR，不代表团队理解它的设计或认可其假设。三者共同指向可观测、可校准、可反驳的工作流。</p>
+<p>研究与实物交付也有新增证据：OpenAI 数学仓库更新，Microduck 首批发货；但研究草稿不等于数学共同体确认，制造速度和出货目标也不等于已兑现销量。行动顺序建议：先补任务完成率与人工摩擦指标，再做路由小试；科研读者优先核对证明对象和依赖，创作团队先测渲染瓶颈再采购硬件。</p>
+<p>覆盖 Follow List 的 31 个 active X 账号，其中 high 22 个，先检查 high，兼顾 daily 的卡兹克；31 个主页均 HTTP 200，识别 32 条窗口内唯一帖子链接。另检查 12 个 RSS／Atom、2 个 Web 清单入口，共 6 个窗口内 feed 条目；其中存在旧文重新分发，不能按抓取时间冒充首发。重点 URL／ID 与历史发布记录去重，公开时间线仅部分可见，未见更新不等于没有更新。</p>
+<h2>核心主题</h2>
+<h3>1. 路由依据不只是任务类别，而是问题有多明确</h3>
+<p>“修 bug”既可能是改一个已定位条件，也可能是从零追查跨系统故障。Harrison 的案例发现，开放式请求更需要强模型；明确请求可以交给较便宜的模型。<strong>编辑判断：</strong>应把需求明确度、人工纠偏和最终交付一起测量，不要只按“编码／研究”标签分流，更不能把别人的 42% 节省当成自己的预算承诺。</p>
+<h3>2. 评测的共同语言，必须延伸到人的设计意图</h3>
+<p>Expedia 用相同评测函数和反馈键连接开发、CI 与线上；Shreya 在 Quail 的经历则表明，即使掌握数据库原理，人也未必能快速看清模型提出的方案是否符合当前项目哲学。前者解决分数可比，后者提醒我们分数之前还有需求与假设对齐。创业机会在于把设计约束、行为轨迹、人工修正与回归用例串起来，而非单独卖一个“AI 裁判”。</p>
+<h3>3. 生成之后，验证与物理资源成为瓶颈</h3>
+<p>数学稿件需要证明核验，3D 场景需要真实渲染预算，机器人需要生产与软件生态。Greg 的“品味成为护城河”是有启发的观点，但持久产品仍受维护、权限、数据与交付责任约束；不能把“软件可随手生成”理解成生产系统已经没有成本。</p>
+<h2>重要更新</h2>
+<section class="card"><h3>1. LangChain：按请求开放度路由，平均线程成本下降 42%</h3>
+<p class="source"><strong>Harrison Chase @hwchase17／Sydney Runkle、Daniel Shea</strong> · 原文日期 12-12，RSS 12-13 02:37；Harrison 02:45<br><a href="https://www.langchain.com/blog/second-frontier-of-intelligence">案例全文</a> · <a href="https://x.com/hwchase17/status/2131822875237912928">Harrison 解读</a></p>
+<p><strong>摘要：</strong>团队用内部 Slack Agent Robin 的真实线程评估任务完成和用户摩擦，对比 GPT-6.1 Sol medium 与 Claude Opus 5.5 high。658 条人类发起线程的回顾显示，开放式请求中 Opus 的无摩擦分数平均高 0.17，而明确请求没有相同优势、成本却高 3.9 倍。随后按首条消息路由，约 70% 交给 Sol、30% 给 Opus，平均成本由 1.94 美元降至 1.13 美元，相对“全部给 Opus”节省 42%，包括路由调用成本。作者称完成率、摩擦与合并 PR 没有有意义下降，同时承认评测尚未覆盖 PR 代码质量等全部维度。</p>
+<p><strong>为什么值得看：</strong>只看完成率会漏掉强模型减少人类纠偏的价值；把更便宜模型用于需求清晰的任务，可能比盲目提高所有请求的推理档位有效。这是厂商内部案例，不是通用模型排名或独立复现实验。</p>
+<p><strong>后续行动：</strong>先从自有任务抽样，标注开放度、完成、纠偏次数和全链路成本；设置代码质量与安全回归门槛，再比较全强模型基线与路由方案。不要只复刻模型名和 70/30 比例。</p></section>
+<section class="card"><h3>2. Expedia：评测写一次，在本地、CI 与生产运行</h3>
+<p class="source"><strong>Expedia Group／Mani Najmabadi 等，LangChain 博客</strong> · 正文日期 12-11；RSS 12-13 06:31 新分发，非今日首发<br><a href="https://www.langchain.com/blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group">工程案例</a></p>
+<p><strong>摘要：</strong>Expedia 将集中式评测流水线改为团队在各自仓库维护数据、评测器和发布门槛，中心团队负责契约、模板与校准标准。评测器是与运行环境无关的函数，相同逻辑可用于开发、CI 的留出测试集以及线上抽样；需要参考答案的评测不直接搬到生产。LLM 裁判输出结构化标签与解释，汇总、比例与阈值由代码计算，低分轨迹经人工确认后回流开发集。文章强调先用确定性检查，必要时才上模型裁判，并用人工标签校准。</p>
+<p><strong>为什么值得看：</strong>可复用的是评价契约和反馈闭环，不只是选某个观测平台。案例没有给出可直接归因的公司收入增益，也没有证明使用更大、不同家族裁判就天然可靠。</p>
+<p><strong>后续行动：</strong>选择一个真实失败模式，建立小而专的 dev/test 集、一个纯函数检查器和一张说明局限的 evaluator card；把线上失败确认后再补样本，避免直接污染留出测试集。</p></section>
+<section class="card"><h3>3. Shreya：AI 写工单与 PR，最难的是建立设计共识</h3>
+<p class="source"><strong>Shreya Shankar @sh_reya／Quail</strong> · 12-13 07:34<br><a href="https://x.com/sh_reya/status/2131895439134003626">完整讨论</a></p>
+<p><strong>摘要：</strong>她以 Quail 的 AI 算子位置为例：把所有 AI 算子放在 join 前，可能浪费推理；但直接上成本优化又需要当前缺少的选择率估计。团队选择保留大体位置，通过 join key 传递谓词，提前过滤输入，借鉴 dynamic filters 与 predicate transfer。问题不是让 AI 写实现，而是理解它的提案、确认含义是否与团队一致、纠正隐含假设。她认为系统教育需要培养对设计哲学和取舍的自觉，且明确表示自己还在摸索方法。</p>
+<p><strong>为什么值得看：</strong>这比“提示词越长越好”更接近复杂工程的真实问题：当需求尚未在文献和既有代码中定型，模型可能提出技术上看似合理、项目上却不合适的方向。此帖是实践反思，不是 Quail 新版本公告或已验证性能提升。</p>
+<p><strong>后续行动：</strong>让提案明确当前约束、不做什么、替代路线、反例及验收数据；先检查一个会导致方案改变的边界案例，再批准大规模实现。不要用多模型互相赞同替代人对设计意图的确认。</p></section>
+<section class="card"><h3>4. OpenAI 数学仓库新增 12 篇稿件：先看验证状态，再看标题</h3>
+<p class="source"><strong>Sam Altman @sama／Greg Brockman @gdb／openai/math</strong> · 仓库更新日期 12-12；Sam 12-13 02:17、Greg 03:29<br><a href="https://github.com/openai/math/blob/main/history.md#december-12-2026">本次更新</a> · <a href="https://github.com/openai/math">仓库与验证说明</a> · <a href="https://x.com/sama/status/2131815797458923800">Sam 转发</a></p>
+<p><strong>摘要：</strong>更新日志列出三个族、十二篇新稿，涉及算术张量几何与超越性、丢番图问题以及 Dedekind zeta 函数的扩展黎曼假设等重大命题。关键限定是 README：材料由未公开内部模型生成，属于不同验证阶段的原始研究数据，并非所有稿件都有 Lean 形式化，未形式化结果可能有问题。仓库整体称约 42% 顶层结果已形式化，这不是本批十二篇的逐项通过率。历史还保留撤稿与修订记录，因此不能写成这些猜想已获公认解决，也不能把成果直接归属于商业 Astra 6.3。</p>
+<p><strong>为什么值得看：</strong>公开手稿、版本与证明材料提供了可核查入口，比社交媒体赞誉更有价值；但本期没有运行 Lean、检查公理或由专家逐行审稿。</p>
+<p><strong>后续行动：</strong>选择一个自己熟悉的命题，对照原问题、依赖、形式化文件与 Comparator 配置，确认形式化覆盖的究竟是哪一个声明；等待独立数学家审查，不复述“AI 一夜解决所有猜想”。</p></section>
+<section class="card"><h3>5. Microduck 开始首批发货：开放机器人进入交付考验</h3>
+<p class="source"><strong>Clem Delangue @ClementDelangue／Thomas Wolf @Thom_Wolf</strong> · Clem 12-12 22:58；Thomas 20:24<br><a href="https://x.com/ClementDelangue/status/2131765690029723777">首批发货与生产说明</a> · <a href="https://x.com/Thom_Wolf/status/2131726837772333457">自主抓取分享</a></p>
+<p><strong>摘要：</strong>Clem 表示本周末开始寄出第一批 Microduck，团队从 8 月 27 日宣布产品到约 15 周后达到每周制造 1,000 台，并因压力测试改用更耐用的金属齿轮箱而延迟。其目标是 12 月寄出 5,000 台、到 6 月 50,000 台，同时提醒第一版仍有 bug、粗糙处和较少应用。Thomas 分享了自主抓取演示并提及首批发货，属于同一团队的补充信号，不算独立出货审计。</p>
+<p><strong>为什么值得看：</strong>新增证据是实际开始发货，而不只是演示更炫；硬件可靠性、交期和应用供给开始成为核心指标。制造能力、目标出货与已确认交付是三个不同数字。</p>
+<p><strong>后续行动：</strong>跟进买家收货、故障与退换、开发者文档和真实应用；待交付与留存数据出现后，再评价生态或投资价值，不用目标销量推导收入。</p></section>
+<section class="card"><h3>6. 卡兹克的 Blender 实践：模型之后是渲染与预算</h3>
+<p class="source"><strong>数字生命卡兹克 @Khazix0918</strong> · 12-12 20:48 优化建议、21:31 云算力建议<br><a href="https://x.com/Khazix0918/status/2131732895127794016">建模／渲染优化</a> · <a href="https://x.com/Khazix0918/status/2131743773319475518">Colab 线索</a> · <a href="https://colab.google/">Colab 官方入口</a></p>
+<p><strong>摘要：</strong>卡兹克描述本地双机协作建模渲染，建议让模型基于实际代码和运行数据质疑现有架构，并分享部分 Google 会员可能带有 Colab 额度的线索。帖子里的“速度提升 100 倍、质量提升 100 倍、成本下降 100 倍”是提问目标，不是实验结果。官方入口确认有付费计算单元、更强加速器和较长后台运行等产品能力；本期未核实其具体会员、GPU 型号、赠送额度和可用小时数，均不作购买保证。</p>
+<p><strong>为什么值得看：</strong>AI 降低搭建场景的门槛，可能把成本转移到显存、渲染和搬运素材，而不是消灭成本。硬件需求是值得研究的产业线索，但单一创作者遭遇瓶颈不能代表市场新增订单。</p>
+<p><strong>后续行动：</strong>先固定画质、帧数、分辨率与场景，记录峰值显存、每帧时长及总费用，确认账户实际权益后再做小批渲染；没有必要立即升级硬件或订阅。</p></section>
+<h2>人物／机构动态</h2>
+<ul>
+<li><strong>Harrison：</strong><a href="https://x.com/hwchase17/status/2131868348388688226">12-13 05:46</a>认可 Claude tag 的身份、权限和记忆模型用于 Slack 公司 harness。这是产品使用判断，不是本窗口的新 Claude 发布；后续应查跨频道权限和记忆隔离。</li>
+<li><strong>Greg：</strong><a href="https://x.com/gdb/status/2131686169880809662">12-12 17:42</a>提出软件趋于一次性、品味成为护城河。可作为创业定位讨论，但维护、安全和组织集成并未因此消失。</li>
+<li><strong>Nathan：</strong><a href="https://x.com/natolambert/status/2131822602456834290">12-13 02:44</a>强调近期开放模型是长期安全研究的必要条件，是政策立场而非新法案。其有关安全研究机构招人的<a href="https://x.com/natolambert/status/2131789491958673770">12-13 00:33 评论</a>不等于白宫已正式设立机构。</li>
+<li><strong>Simon：</strong><a href="https://x.com/simonw/status/2131886021113713028">12-13 06:56</a>追问 6.2 到 6.3 仅约三周半为何体感提升明显。没有公开训练内幕就不推断架构或训练周期，个人使用体验与普遍基准表现分开看。</li>
+</ul>
+<h2>值得跟进项目</h2>
+<table><thead><tr><th>项目</th><th>新增证据与用途</th><th>下一步与限制</th></tr></thead><tbody>
+<tr><td>rich-input</td><td><a href="https://x.com/swyx/status/2131660072971342019">swyx 12-12 15:59 推荐</a>；已读<a href="https://rich-input.netlify.app/">组件说明</a>，用 Web Component 提供 keyword:value 搜索、补全和输入内高亮。</td><td>原生文本输入增强，不是完整搜索后端；先测中文输入法、键盘、无障碍和目标浏览器，尤其 OpaqueRange 与高亮支持，不能凭演示宣称全平台可用。</td></tr>
+<tr><td>AI Game Dev Assistant</td><td>在卡兹克优化帖的评论中发现，已读<a href="https://github.com/DragonKingIO/ai-game-dev-assistant">公开 README</a>；提供游戏构建、Blender 和 Colab 工具入口。</td><td>属于评论区候选项目，不是卡兹克官方发布。README 区分特定项目已运行、部分验证和实验能力，云端示例非通用成功率；本期未安装、运行、授权账户或启动付费算力。</td></tr>
+<tr><td>评测与路由小试</td><td>Robin 的完成／摩擦双指标与 Expedia 的纯函数评测可组合使用。</td><td>先选一个已有成功标准的任务族，把失败轨迹转成可重放用例；不需要先采购新平台，也不要把两个团队的数字拼成一项已验证收益。</td></tr>
+</tbody></table>
+<h2>待验证信息</h2>
+<ul>
+<li><strong>数学突破：</strong>本批每篇稿件的独立核验、形式化覆盖和社区认可仍待查；仓库明示内部模型未公开，不能据社交转发绑定商业模型。</li>
+<li><strong>医疗演示：</strong><a href="https://x.com/gdb/status/2131807422507581786">Greg 12-13 01:44 转发</a>的“20 个影像案例全对、超过 230 名医生”属于外部个案主张；样本选择、盲测、数据泄漏和诊断指标未独立核验，不等于临床验证或医疗准入。另一条免疫细胞模拟的研究级定位也仍是创作者自述。</li>
+<li><strong>开放权重政策：</strong>Latent Space 本窗口分发 TRACE Act 综述，正文对应 12-10；未核对正式法案与阶段，保留为待核线索，不宣称规则已生效，不重复升级此前报道。</li>
+<li><strong>成本和出货：</strong>42% 是 Robin 相对全 Opus 基线，未覆盖全部代码质量；Microduck 是团队自报制造能力与目标，不是审计销量。Colab 会员权益和硬件可用性以账户与官方条款为准。</li>
+<li><strong>时间与覆盖：</strong>Expedia 原文日期早于本窗口，新增的是 RSS 分发入口；LangChain 11 月 newsletter 也被重新分发，不据此制造新融资。公开 X 部分时间线可能遗漏回复、删除和其他更新。</li>
+</ul>
+<h2>低优先级噪音</h2>
+<p>Sam 的模型赞誉、GPT-5.2 周年、Simon 的年末模型竞猜与刻意生成“AI 味”视频、Josh 的香蕉彩蛋点击量，均不当作新模型或新产品指标。Greg 与 Sam 转发同一数学消息合并成一条；卡兹克多处重复引用同一优化帖也合并。Latent Space 对 Astra 发布的晚到汇总主要延续昨日内容，不再整篇重报，尤其不混淆 token 单价与每任务成本。</p>
+<h2>原始链接与核验范围</h2>
+<p>各重点条目附公开原帖、正文或仓库；核验到页面内容，不等于独立复现结论。额外读取 31 个 X 主页、32 个窗口帖子详情及 6 个 feed 条目对应正文；没有使用 Folo CLI、私密 cookie、token 或反爬规避，没有自动发送邮件或运行被推荐的代码。</p>
+<p>两项 Web 清单入口：<a href="https://explainx.ai/sitemaps/blog/blog-sitemap.xml">explainx sitemap</a>仅显示 12-11 的 lastmod，未提供窗口内新文章；<a href="https://youtube.qiaomu.ai/data/podcasts.json">向阳乔木播客索引</a>仍标 updatedAt 07-02，不计入新增。其余已检查账号未出现可见窗口新帖的，不写成“今日无动态”。本期不发布个人清单的内部备注，不提供未经核实的买卖建议。</p>
