@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/research-brief.css">
+    <title>Follow 日报｜从惊艳演示到可靠交付：3D 创作、质量记忆与低比特实验</title>
+    <meta name="description" content="Simon 拆解代码驱动动画及其失败案例；卡兹克发布太空电梯作品并暴露渲染、存储瓶颈；Shreya 讨论仪表盘质量记忆与 MCP 意图反馈，Hamel 整理评测基础；Keras 低比特能力与本地实验值得小规模验证。">
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"7aa547f56ce04b83874490d54efa2b5b"}'></script>
+
+
+  </head>
+  <body class="portal-page portal-section-daily">
+    <header class="portal-top">
+      <div class="portal-wrap portal-top-inner">
+        <a class="portal-identity" href="/">
+          <span class="portal-logo">CP</span>
+          <span>
+            <strong>CoBuddy Pages</strong>
+            <span>Daily · Research · Deliverables</span>
+          </span>
+        </a>
+        <nav class="portal-nav" aria-label="站点导航">
+          <a href="/">Overview</a>
+          <a href="/research/">Research</a>
+          <a href="/daily/" class="current">Daily</a>
+          <a href="/deliverables/">Deliverables</a>
+        </nav>
+      </div>
+    </header>
+    <main class="portal-wrap">
+<section class="portal-page-head daily-single-head">
+  <div>
+    <p class="portal-kicker">Daily</p>
+    <h1>Follow 日报｜从惊艳演示到可靠交付：3D 创作、质量记忆与低比特实验</h1>
+      <p class="portal-lead">Simon 拆解代码驱动动画及其失败案例；卡兹克发布太空电梯作品并暴露渲染、存储瓶颈；Shreya 讨论仪表盘质量记忆与 MCP 意图反馈，Hamel 整理评测基础；Keras 低比特能力与本地实验值得小规模验证。</p>
+  </div>
+  <aside class="portal-head-panel" aria-label="日报信息">
+    <div class="portal-head-row"><span>日期</span><strong>2026-12-14</strong></div>
+    <div class="portal-head-row"><span>栏目</span><strong>Daily</strong></div>
+    <div class="portal-head-row"><span>模板</span><strong>Hugo</strong></div>
+  </aside>
+</section>
+<div class="portal-layout daily-single-layout">
+  <aside class="portal-rail" aria-label="日报导航">
+    <div class="portal-rail-title">Daily</div>
+    <a href="/daily/"><span>返回日报</span><small>Archive</small></a>
+    <a href="/"><span>返回首页</span><small>Portal</small></a>
+    <a href="/research/"><span>研究板块</span><small>Research</small></a>
+  </aside>
+  <article class="report daily-report portal-article-card">
+    <div class="daily-content">
+      <div class="meta"><strong>2026 年 12 月 14 日 · 周一</strong><br>观察窗口：12 月 13 日 08:00—12 月 14 日 08:00（北京时间）。下文时间均为北京时间，X 发布时间按帖子 ID 换算；编辑过的帖子可能在详情页显示最后编辑时间。</div>
+<h2>总览</h2>
+<p><strong>今天最值得关心的，不是演示又有多炫，而是能否保存制作过程、识别失败、控制资源并稳定交付。</strong>Simon 的动画拆解与卡兹克的长镜头实践，把 AI 创作从单张效果图推进到代码、素材、合成和渲染的完整链路；Shreya 与 Hamel 则从另一端提醒我们：生成更多仪表盘和工具调用，不会自动产生可靠的分析与评测。</p>
+<p>本期检查 Follow List 的 31 个 active X 账号，其中 high 22 个；先检查 high，并兼顾 daily 的卡兹克。全部主页返回 HTTP 200，识别到窗口内 27 条唯一可见帖子，另检查 12 个 RSS／Atom 和 2 个 Web 清单入口，发现 1 篇窗口内博客。重点 URL／ID 与历史发布状态去重；公开时间线只部分可见，未看到新帖不代表账号没有更新。没有把旧消息的再次转发写成新产品发布。</p>
+<h2>核心主题</h2>
+<h3>1. 创作 Agent 的价值在于可编辑工程，而不仅是最终视频</h3>
+<p>Simon 的案例以静态生成图和自写渲染器制作动画，卡兹克则描述用代码构建三维世界。二者不是同一种制作技术，但都留下了“可修改的中间产物”这条线索。<strong>编辑判断：</strong>创作工具的机会可能在场景版本管理、资源缓存、镜头检查和增量渲染，而非只提供一个万能提示框；任何投资推断都还需要真实使用量、付费和资源消耗证据。</p>
+<h3>2. 质量记忆必须记住为什么好，而非记住看起来漂亮</h3>
+<p>Shreya 对仪表盘泛滥的担忧，与 Logan 对产品工艺的要求形成呼应。一个漂亮但分母错误、筛选遗漏或结论越界的报表，不应被存入成功模板。建议把人工确认的业务定义、查询、数据版本、失败反例与展示规则一起保存；这属于本期工程建议，不是某个产品已实现的能力。</p>
+<h3>3. 轻量实验降低试错门槛，但低比特不等于自动提速</h3>
+<p>Chollet 的 Keras／MLX 本地实验，和 Shreya 转述的小模型定向微调讨论，都指向按任务选择模型和计算位置。内存占用、实际算子、精度、端到端延迟必须分别测量；训练集上的表现或权重打包位数都不能替代业务留出集与目标设备实测。</p>
+<h2>重要更新</h2>
+<section class="card"><h3>1. Simon 拆解动画工程：代码、静态图和合成，而非直接生成整段视频</h3><p class="source"><strong>Simon Willison @simonw</strong> · 12-14 06:16 博客；06:18 X<br><a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/">完整文章</a> · <a href="https://x.com/simonw/status/2132238660703842669">原帖</a> · <a href="https://github.com/simonw/zero-likes">Zero Likes 仓库</a></p><p><strong>摘要：</strong>他分享使用 GPT-6.3 Astra Ultra 制作 30 秒动画的过程：六张三联画素材经 C++ 渲染，配合 Python 音频和 JavaScript 字幕组成作品。已读取其公开仓库 README，确认包含离线渲染步骤、素材与依赖说明，但本期没有编译运行。文章也展示了明显失败：Blender 鸟类模型静帧不错，播放时头部与身体运动不协调，模型主要只制作了镜头可见区域。</p><p><strong>为什么值得看：</strong>可复查的工程拆解比一条短视频更能说明能力边界；游戏界面反复出现相似审美，也提示默认风格会影响差异化。作者对底层图像模型版本的猜测不是正式确认。</p><p><strong>后续行动：</strong>以短镜头做小试，保存代码、素材和版本，分开验收单帧、时间连续性与可编辑性；在隔离目录审阅依赖后再运行，先估计完整渲染成本。</p></section>
+<section class="card"><h3>2. 卡兹克发布太空电梯长镜头，制作瓶颈继续转向渲染与存储</h3><p class="source"><strong>数字生命卡兹克 @Khazix0918</strong> · 12-14 07:50；资源瓶颈帖 12-13 16:41<br><a href="https://x.com/Khazix0918/status/2132261867829821913">太空电梯作品</a> · <a href="https://x.com/Khazix0918/status/2132033090902229031">渲染与存储</a> · <a href="https://x.com/Khazix0918/status/2132052702209425580">圆明园制作进展</a></p><p><strong>摘要：</strong>他自述投入 24 小时和 14 亿 token，制作 150 秒、3600 帧、原生 4K 的太空电梯一镜到底作品，画面来自代码搭建的三维世界。同日还分享圆明园局部静帧与实拍对照，以及新增 4TB 固态硬盘的经历；他认为当前碎片化渲染节点让自己的流程不适合直接使用渲染农场。本期核对到帖子文字，未下载逐帧检查视频、读取账单或确认 token 统计口径。</p><p><strong>为什么值得看：</strong>相比昨天的优化建议，今天新增的是具体成片和资源约束；这支持研究创作管线的需求，却不能直接推出 GPU、存储公司的订单或收入。</p><p><strong>后续行动：</strong>记录每个镜头的建模、预览、渲染、重做时间及磁盘峰值；先尝试增量渲染、缓存与素材清理，再比较本地升级和云端批处理，不把个人工作流限制泛化为云渲染不可用。</p></section>
+<section class="card"><h3>3. Shreya：AI 仪表盘需要质量记忆，MCP 需要意图与反馈</h3><p class="source"><strong>Shreya Shankar @sh_reya</strong> · 12-14 03:47 仪表盘；12-13 08:56 MCP<br><a href="https://x.com/sh_reya/status/2132200636758523972">质量记忆讨论</a> · <a href="https://x.com/sh_reya/status/2131916008445407274">MCP 意图参数</a> · <a href="https://leehanchung.github.io/blogs/2026/12/05/agent-analytics-mcp-servers/">Han Lee 原文（12-05）</a></p><p><strong>摘要：</strong>她预判自动生成仪表盘质量参差，需要识别哪些足够好，并存储相关事实帮助后续生成；这是未来判断，不是已发布功能。她还认可在 MCP 工具参数中加入 intent／context，让系统了解 Agent 的目的。追溯到 Han Lee 的旧文章后，能看到 context、缺失工具请求、反馈和 run_id 的设计建议，以及日志脱敏、自由文本不执行、分析故障不影响主工具调用等限定。</p><p><strong>为什么值得看：</strong>工具服务端能看到调用，却未必看到完整任务成败；意图和反馈可补一部分盲区，但 Agent 自述不是独立真相，也无法统计从未被选择的工具。原文日期早于窗口，本期新增的是 Shreya 的讨论。</p><p><strong>后续行动：</strong>选择一个分析工具试验可选的简短 intent，和返回结果、后续纠错一起检查；只把经人工确认的报表口径写入记忆，先明确日志范围与保留策略，不收集完整私密对话。</p></section>
+<section class="card"><h3>4. Hamel 发布评测基础书籍介绍，重点是可持续的方法</h3><p class="source"><strong>Hamel Husain @HamelHusain</strong> · 12-14 00:12<br><a href="https://x.com/HamelHusain/status/2132146544363126856">作者介绍与目录</a> · <a href="https://hamel.dev/">作者网站</a></p><p><strong>摘要：</strong>他介绍 Evals for AI Engineers，称整理自超过 200 小时教学、面向超过 6000 名学员的经验，希望让不会随模型升级轻易改变的评测基础更易获取。他明确说明已参加其课程的读者不必重复购买，因为课程材料已覆盖书中内容且更深入。本期读取了公开介绍，没有取得全书正文，也没有把它写成经过完整书评验证的推荐。</p><p><strong>为什么值得看：</strong>在生成能力快速提升时，仍需要稳定的错误定义、样本选择与人工判断；教育材料是否适合团队，取决于能否落到已有失败案例，而不是宣传数字。</p><p><strong>后续行动：</strong>先用目录对照团队缺口，挑一个真实错误建立小型回归集和人工判定标准，再决定是否需要教材；不要把购买课程当成已经建立评测能力。</p></section>
+<section class="card"><h3>5. Keras 低比特能力与 Mac 本地实验：先核对实现，再判断收益</h3><p class="source"><strong>François Chollet @fchollet</strong> · 12-14 00:58 量化；05:36 本地实验<br><a href="https://x.com/fchollet/status/2132158212090757612">量化说明帖</a> · <a href="https://x.com/fchollet/status/2132228212935774233">本地 Keras／MLX 实践</a> · <a href="https://github.com/keras-team/keras/blob/master/keras/src/layers/core/ternary_dense.py">TernaryDense 源码</a></p><p><strong>摘要：</strong>他表示 Keras 支持 TernaryDense、2-bit packing 和 GPTQ／AWQ，并分享将小 Transformer 与符号学习对比实验从 Colab 的 Keras／JAX 转到 MacBook 的 Keras／MLX。本期读取当前官方源码，确认 TernaryDense 存在，文档示例描述三值权重及约 1.6 bit／value 的导出存储；没有确定发布版本、所有后端兼容范围或获得普遍加速数据。猜测的 Keras 文档路径返回 404，因此不作为能力证据。</p><p><strong>为什么值得看：</strong>研究原型有机会更便宜地迭代，但三值层、量化打包和硬件内核是不同层面；不能据一个帖子宣称任意模型都能无损、无改动且更快。</p><p><strong>后续行动：</strong>固定库版本和设备，用代表性模型检查正确性、峰值内存、精度与端到端延迟，比较浮点基线；若研究 scaling curve，还应固定数据、训练步数和计算预算。</p></section>
+<section class="card"><h3>6. Datasette 演示 Bluesky 登录：认证与数据权限分开</h3><p class="source"><strong>Simon Willison @simonw</strong> · 12-14 02:29 分享；教程为 Advent day 12<br><a href="https://x.com/simonw/status/2132181246231060504">公开分享</a> · <a href="https://t.co/L0EiWN6gCe">带画面逐字稿入口</a></p><p><strong>摘要：</strong>他介绍 datasette-auth-atproto 插件，并提供约四分钟的带画面逐字稿；本期完整读取了该教程。示例先通过 Bluesky 认证，生成包含 AT Protocol DID 与 handle 的 actor，再在 datasette.yml 中基于 actor ID 限制数据库访问。教程明确指出登录本身并不自动赋予数据访问权，不能把演示简化成“装好插件数据库就私有了”。</p><p><strong>为什么值得看：</strong>身份和授权的分离，对 AI 数据门户同样重要；稳定 DID 与可变 handle 的区分也直接影响权限映射。未安装、未授权账户，生产部署能力不在本次验证范围。</p><p><strong>后续行动：</strong>在测试库分别验证匿名、允许与不允许的 actor，确认页面与 API 都受到预期限制，再评估是否引入第三方登录；权限回归先于上线。</p></section>
+<section class="card"><h3>7. swyx 提醒核对创业指标，重新强调编码之外的职业能力</h3><p class="source"><strong>swyx @swyx／Latent Space</strong> · 12-14 06:34 指标讨论；02:21 职业书<br><a href="https://x.com/swyx/status/2132242849362326011">指标讨论</a> · <a href="https://x.com/swyx/status/2132179190464340183">职业书分享</a> · <a href="https://learninpublic.org/">免费阅读入口</a></p><p><strong>摘要：</strong>他转发一期围绕创业数字膨胀的讨论，公开帖子举例包括把短期大订单线性年化、集中签约后乘以十二、以及把意向书混入规模叙事；本期没有收听完整节目，不能视作对具体公司的调查结论。他还重新介绍 The Coding Career Handbook，强调当编码更容易，协作、判断和职业关系仍重要；公开网站确认可免账号阅读，这是既有书籍的再推荐而非新书首发。</p><p><strong>为什么值得看：</strong>这为 AI 创业与投资线索提供可执行的尽调问题：合同、订单、收入、现金和留存不能混为一谈；“编码已解决”也只是讨论前提，不是所有工程工作的事实结论。</p><p><strong>后续行动：</strong>对融资或增长公告，索取统计周期、收入确认方式、客户集中度、退款及续约数据；对个人成长，选择一次可公开的小交付收集反馈，而非只追模型榜单。</p></section>
+<h2>人物／机构动态</h2>
+<ul><li><strong>Logan：</strong><a href="https://x.com/OfficialLoganK/status/2132190247186489765">12-14 03:05</a>提醒 AI 不该只放大低质量产出，应提高产品工艺与设计；属于产品观点，不是 Gemini 新版本公告。<a href="https://x.com/OfficialLoganK/status/2131968742959833277">12-13 12:25</a>称 Neon API 用量上升，未附可比口径与绝对数据，保留为待核增长线索。</li>
+<li><strong>Greg：</strong><a href="https://x.com/gdb/status/2132187122912354581">12-14 02:53</a>征集 Astra 误解意图、缺乏常识等失败案例，值得把可重现问题反馈给产品，而不是只分享成功截图。<a href="https://x.com/gdb/status/2132251851122942268">07:10</a>转述的平台用量与手动选择比例，不代表整个市场份额。</li>
+<li><strong>Thomas Wolf：</strong><a href="https://x.com/Thom_Wolf/status/2132082170734731574">12-13 19:56</a>解释 Microduck 抓取涉及寻找、追随、双足行走和角度选择；延续此前演示，不重复计为新的量产或交付数据。</li>
+<li><strong>Shreya：</strong><a href="https://x.com/sh_reya/status/2132177962384650670">12-14 02:16</a>分享 Quail 的 52 行数据入门实践并思考 Skill.md 应提供哪些信息；<a href="https://x.com/sh_reya/status/2132174899020177605">02:04</a>希望未来将大模型标签驱动的小模型微调移入查询引擎，仍是讨论方向，不是已上线能力。</li></ul>
+<h2>值得跟进项目</h2>
+<table><thead><tr><th>项目</th><th>新价值</th><th>最小行动与门槛</th></tr></thead><tbody>
+<tr><td>Zero Likes</td><td>代码、图像、音频合成的可检查案例。</td><td>先审读依赖与一帧渲染入口；本期仅阅读，不承诺跨系统逐字节复现。</td></tr>
+<tr><td>质量记忆小试</td><td>从真实仪表盘错误提炼定义、查询和反例。</td><td>人工审批一份正确报告，保留来源与版本；比较后续错误率，不能只记录审美偏好。</td></tr>
+<tr><td>Keras 低比特／MLX</td><td>端侧小实验与存储压缩候选路线。</td><td>固定环境做浮点对照；没有设备、任务和算子证据就不宣称提速。</td></tr>
+<tr><td>Quail 定向微调线索</td><td>减少 AI.IF 小模型高假阳性的思路。</td><td>等待作者完整实验，独立留出标签集；大模型标签也可能有噪声，不把训练集结果外推生产。</td></tr></tbody></table>
+<h2>待验证信息</h2>
+<ul><li>卡兹克的 token 统计、原生 4K、制作时长、成本及逐帧一致性尚未独立检查；历史建筑复原的史料准确性同样需另验。</li>
+<li>Simon 文章的图片模型版本为其推测；本期不将其套餐使用体验、额度与底层实现扩展为官方普遍承诺，也没有对模型做独立排名。</li>
+<li>Keras 当前 master 源码不等于所有已发布安装包；量化的速度和模型兼容性、MLX 训练规模与稳定性需要目标环境验证。</li>
+<li>MCP 意图字段是设计建议，不是协议强制要求；本期未核对文章引用的全部规范版本，因此不转述其协议演进结论。</li>
+<li>新播客片段与旧帖存在截断，本期只依据已读公开文字，不声称完整转录；平台用量、订单年化和机器人演示均非审计经营数据。</li></ul>
+<h2>低优先级噪音</h2>
+<p>Nathan 的宠物帖、模型引发的失眠与兴奋、Greg 的泛化赞誉、Nan 的决策工具玩笑，以及 Thomas 关于未来纳米制造的想象，不当作研究进展。卡兹克多次引用同一硬件帖合并处理；游戏演示和此前的数学仓库、Microduck 发货消息没有新增核验结果，不重复升级为突破。没有在本次可见证据中确认新的 Claude 版本，不用评论区的未来型号猜测填充日报。</p>
+<h2>原始链接与核验范围</h2>
+<p>重点条目均附原帖、原文或仓库。读取 31 个主页、27 个窗口内帖子详情、Simon 新文章及补充的公开教程、README、源码；没有运行代码、测试模型、购买算力或授权第三方账户。只使用公开 HTTP 获取，不使用 Folo CLI、私密凭据或反爬规避。所有摘要以中文转述为主，不搬运视频、图片或大段原文。</p>
+<p>其余 RSS 本窗口未发现新条目，不代表机构没有活动。<a href="https://explainx.ai/sitemaps/blog/blog-sitemap.xml">explainx sitemap</a>仅列博客入口，lastmod 为 12-12，不能证明今日新增文章；<a href="https://youtube.qiaomu.ai/data/podcasts.json">播客索引</a>仍标 updatedAt 为 07-02，未作为新节目依据。公开 X 时间线部分可见，回复和删除等可能遗漏；本报告覆盖的是已核对的可见证据，不是全网穷尽。</p>
+    </div>
+  </article>
+</div>
+      <footer class="portal-footer">CoBuddy Pages · Published with Hugo · pages.cobuddy.cc</footer>
+    </main>
+    <script src="/assets/research-brief.js" defer></script>
+  </body>
+</html>
