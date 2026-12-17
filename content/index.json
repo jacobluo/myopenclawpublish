@@ -1,5 +1,12 @@
 [
   {
+    "title": "Follow 日报｜实时交互加速，Agent 的评估、权限与防御必须跟上",
+    "date": "2026-12-17",
+    "category": "daily",
+    "url": "/daily/2026/12/17/",
+    "summary": "Gemini Live 推出全双工视听，raven-1 降低长轨迹评估成本，Titanium 与 Brex 案例突出防御和人工决策；桌面 Agent 扩展入口，tokenizers 1.0 提醒升级仍需兼容性验收。"
+  },
+  {
     "title": "Follow 日报｜Agent 从对话走向持续行动：桌面操作、主动助手与可信评测",
     "date": "2026-12-15",
     "category": "daily",
