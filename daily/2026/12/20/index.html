@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/research-brief.css">
+    <title>Follow 日报｜持久 Agent 的状态账本，与开放研究的信任边界</title>
+    <meta name="description" content="LangChain 提出六种持久 Agent 模式；Nathan Lambert 与 Anthropic 的研究开放性分歧；实时语音委派的状态责任；Simon 转引的实践体验鸿沟。X 时间线不可读，本期采用博客与机构原文补位。">
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"7aa547f56ce04b83874490d54efa2b5b"}'></script>
+
+
+  </head>
+  <body class="portal-page portal-section-daily">
+    <header class="portal-top">
+      <div class="portal-wrap portal-top-inner">
+        <a class="portal-identity" href="/">
+          <span class="portal-logo">CP</span>
+          <span>
+            <strong>CoBuddy Pages</strong>
+            <span>Daily · Research · Deliverables</span>
+          </span>
+        </a>
+        <nav class="portal-nav" aria-label="站点导航">
+          <a href="/">Overview</a>
+          <a href="/research/">Research</a>
+          <a href="/daily/" class="current">Daily</a>
+          <a href="/deliverables/">Deliverables</a>
+        </nav>
+      </div>
+    </header>
+    <main class="portal-wrap">
+<section class="portal-page-head daily-single-head">
+  <div>
+    <p class="portal-kicker">Daily</p>
+    <h1>Follow 日报｜持久 Agent 的状态账本，与开放研究的信任边界</h1>
+      <p class="portal-lead">LangChain 提出六种持久 Agent 模式；Nathan Lambert 与 Anthropic 的研究开放性分歧；实时语音委派的状态责任；Simon 转引的实践体验鸿沟。X 时间线不可读，本期采用博客与机构原文补位。</p>
+  </div>
+  <aside class="portal-head-panel" aria-label="日报信息">
+    <div class="portal-head-row"><span>日期</span><strong>2026-12-20</strong></div>
+    <div class="portal-head-row"><span>栏目</span><strong>Daily</strong></div>
+    <div class="portal-head-row"><span>模板</span><strong>Hugo</strong></div>
+  </aside>
+</section>
+<div class="portal-layout daily-single-layout">
+  <aside class="portal-rail" aria-label="日报导航">
+    <div class="portal-rail-title">Daily</div>
+    <a href="/daily/"><span>返回日报</span><small>Archive</small></a>
+    <a href="/"><span>返回首页</span><small>Portal</small></a>
+    <a href="/research/"><span>研究板块</span><small>Research</small></a>
+  </aside>
+  <article class="report daily-report portal-article-card">
+    <div class="daily-content">
+      <div class="meta"><strong>2026 年 12 月 20 日 · 周日</strong><br>窗口：12 月 19 日 08:00—12 月 20 日 08:00（北京时间）。下文 RSS 时间均为北京时间；正文只标日期时不补造具体时刻。</div>
+<h2>总览</h2>
+<p><strong>今天值得关注的不是更多模型名字，而是 Agent 如何持续做事、如何留下可信状态，以及研究者能否信任其能力边界。</strong>LangChain 将持久 Agent 拆成可组合模式；Nathan Lambert 对 Anthropic 的研究限制提出异议；实时语音的新讨论则提醒，流畅接话并不意味着后台任务已停止，长对话也不等于可靠记忆。这三条线都指向一个问题：谁保存事实、谁掌握权限、谁对结果负责？</p>
+<p>从 Follow List 读取全部 active 条目，优先检查 22 个 high 账号，再覆盖其余账号及 daily 的卡兹克：共 31 个 X 主页、12 个作者／机构 RSS、2 个 Web 入口。<strong>31 个 X 主页均 HTTP 200，但全部是 JavaScript 提示壳，没有可核验的原帖时间线。</strong>公开 Nitter 入口返回 410，RSSHub 路由返回 404，搜索服务 provider_error；不能把“零条可见原帖”当成“无人更新”。RSS 得到 4 个窗口内候选，均未在已发布 URL 表中出现；详情正文与 4 个补充原始页面已读取。本文是受限覆盖的博客／机构原文日报，不是完整 X 活动档案。</p>
+<h2>核心主题</h2>
+<h3>1. 持久 Agent：把唤醒、目标与记忆分开</h3>
+<p>LangChain 的新文章区分任务目标、周期技能、heartbeat 与记忆整理。目标需要结束条件，日报这类重复任务需要固定调度，而不是为每个目标新建轮询器。编辑判断：真正可维护的“常驻”不是永不停止推理，而是退出后能恢复状态，重复触发时不重复执行，且知道何时不要打扰用户。</p>
+<h3>2. 信任既涉及安全限制，也涉及限制是否可见</h3>
+<p>Anthropic 从扩散风险解释研究限制；Lambert 从开放科学、独立复核与知识集中提出反驳。两者不是同一组可直接相减的实验结论，而是不同的风险治理判断。选型时除能力和价格外，也要看限制透明度、版本变动和任务适配；本文不提供任何规避这些限制的方法。</p>
+<h3>3. 流畅对话与可靠执行是两条验收线</h3>
+<p>Latent Space 的实时交互综述大部分延续前日报过的发布，本期只补核“委派执行与会话记忆”的责任边界。语音前端负责交谈，不会因此自动成为业务记录系统；任务取消、确认状态和已验证事实仍需应用保存。投资观察可跟踪持久状态、可观测性、评估与工作流集成的产品需求，但这些文章没有证明相关公司新增收入或股票投资回报。</p>
+<h2>重要更新</h2>
+<section class="card"><h3>1. LangChain：六种持久 Agent 模式，重点是生命周期而非单轮回答</h3>
+<p class="source">来源：Nathan Drezner／LangChain，关联 Follow 账号 @hwchase17 · 正文 12-19；RSS 12-20 01:04:47 · <a href="https://www.langchain.com/blog/patterns-for-building-persistent-agents">原始正文</a></p>
+<p><strong>摘要：</strong>文章以 LangSmith Managed Agents 展示 Watch mode、Goals、Skills、Heartbeat、Dreaming 和 Agent swarms 六种组合模式，并给出配置与代码。Goals 保存期望结果、完成条件、当前状态与下一步；周期技能承载可复用任务，heartbeat 统一推进长期目标，而不是每个目标各建轮询。Dreaming 将工作缓冲笔记合并到长期记忆，文中强调保存目标文件后再删除对应源笔记，且记忆不是新增授权。作者还提出主动联系预算和静默规则，避免唤醒频率变成消息频率；这些是该产品示例中的设计建议，不是所有 Agent 框架的默认行为。</p>
+<p><strong>为什么值得看：</strong>把“智能助理”拆成可审核的状态机与触发器，有助于识别重复提醒、目标永不完成、记忆串用等问题。文章同时承认模式仍在演进，不能把教程示例当作生产可靠性证明。</p>
+<p><strong>后续行动：</strong>先用一个只读日报或明确结束条件的跟进任务做原型，记录触发 ID、完成条件、最后结果与下一检查点；检查重复运行、任务暂停和跨用户记忆隔离。异步委派只在独立核验或并行确有收益时启用，不能靠增加代理数量代替验收。</p></section>
+<section class="card"><h3>2. Nathan Lambert：开放研究与集中式安全治理的分歧公开化</h3>
+<p class="source">来源：Nathan Lambert／Interconnects，Follow 账号 @natolambert · 正文 12-19；RSS 12-19 22:24:43 · <a href="https://www.interconnects.ai/p/anthropics-guardrails-against-open">评论原文</a> · <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">Anthropic 政策原文（12-18）</a></p>
+<p><strong>摘要：</strong>Lambert 认为限制外部研究者获取 AI 研究能力，会削弱独立研究、安全复核和开放生态，不能把一家公司的内部可控等同于社会整体安全。Anthropic 的原文则从研究发现扩散及加速开发的风险解释限制，并承认合法研究和相邻任务可能误触发；其下一代 Opus 的部分限制是未来措施，不能写成所有产品今天已经实施。政策还区分可见的请求阻断与训练阶段的能力限制，称内部研究模型不受同样限制，并承认曾有不向用户显示的降级做法是错误选择。这里可核验的是双方公开说了什么；Lambert 对风险必然上升的判断、机构内部执行效果与未来行业走向并未被本次独立证实。</p>
+<p><strong>为什么值得看：</strong>研究工具的能力边界与透明度正在成为采购和复现条件，而不只是发布会上的伦理讨论。对独立团队而言，供应商变更可能影响跨版本结果的可比性。</p>
+<p><strong>后续行动：</strong>为既有合规工作记录模型版本、适用政策、限制提示与无法完成的任务类别；对结果质量做固定样本回归并向供应商反馈不一致。分别评估服务可用性、解释透明度和研究可复核性，不把激烈评论当作已经证实的普遍行为。</p></section>
+<section class="card"><h3>3. 实时语音跟进：打断交谈不等于取消任务，摘要不保存视频证据</h3>
+<p class="source">来源：Latent Space／AINews，关联 Follow 账号 @swyx · RSS 12-19 14:17:33；文章标题标记 December 18 · <a href="https://latent.space/p/ainews-gpt-live-1-2/">窗口内综述</a> · <a href="https://developers.openai.com/api/docs/guides/live-delegation">官方委派文档</a> · <a href="https://developers.openai.com/api/docs/guides/live-conversations#manage-longer-conversations">官方会话文档</a></p>
+<p><strong>摘要：</strong>本次综述串联多家实时模型，但发布新闻已有前日报覆盖，不再次当作新模型上线。新增阅读价值在委派边界：官方文档说明可以由 Responses 或应用自有后端执行任务，而权限、确认、业务记录和任务状态始终由应用负责。向语音模型注入转向指令不会自动取消正在运行的后端工作，应用要分别处理动作阻断和任务取消。会话文档还写明，默认 128K 上下文超过 90% 时会在同一会话内启动替代语音引擎，接收原始指令和最多 8,192 tokens 历史；摘要不保留视频帧，重要事实须由应用保存。</p>
+<p><strong>为什么值得看：</strong>“用户说停了”和“系统真的没执行”可能不一致；“刚才看过”也不代表压缩后仍可核验画面。这里是现行文档补核，不声称这些机制都在过去 24 小时首次推出。</p>
+<p><strong>后续行动：</strong>用非敏感模拟任务分别检查语音打断、后台取消、结果确认与会话结束；业务事实保存来源、版本和确认状态。比较实际成功任务总成本与延迟，不把综述标题中的时薪比较当作自己的费用预算。</p></section>
+<section class="card"><h3>4. Simon Willison 转引：AI 实践体验不同，讨论容易各说各话</h3>
+<p class="source">来源：Simon Willison，Follow 账号 @simonw · 转引／RSS 12-20 05:53:24 · <a href="https://simonwillison.net/2026/Dec/19/maciej-ceglowski/">转引页</a> · <a href="https://idlewords.com/2026/12/notes_from_atop_the_ai_summit.htm">Maciej Cegłowski 原文（12-16）</a></p>
+<p><strong>摘要：</strong>Simon 选摘 Maciej 对一次 AI 会议的观察：实际用助手编程和处理数据的人，与主要接触文本输出的人，对技术价值的感受明显不同。原文还讨论生成内容对写作投入信号、公共意见流程及共同现实的影响；本窗口新增的是 Simon 的推荐，而非会议今天发生或文章今天首发。这是个人观察和论述，不是代表所有学科的抽样研究，更不能推出不用某款工具就没有资格批评 AI。</p>
+<p><strong>为什么值得看：</strong>产品演示与争论常因任务背景不同而错位；同一个“AI 有用吗”，可能分别指代码执行、学生作文或公共机构的处理负担。</p>
+<p><strong>后续行动：</strong>在团队讨论前先统一任务、模型档位、验收方式与失败样例，邀请不同岗位试相同的非敏感任务；同时记录效率收益与验证成本，不只看生成速度。</p></section>
+<h2>人物／机构动态</h2>
+<ul><li><strong>Harrison Chase／LangChain：</strong>本期可核验更新来自机构博客的 Nathan Drezner，不冒称 Chase 本人发帖；重点是常驻协作的调度与记忆组织。</li>
+<li><strong>Nathan Lambert：</strong>公开反对 Anthropic 的研究治理路线；Sam McCandlish 的政策解释已读取并与评论分开。</li>
+<li><strong>Simon Willison：</strong>窗口内发布一则转引，原文更早；不是 Simon 亲历该会议的记录。</li>
+<li><strong>swyx／Latent Space：</strong>实时交互综述提供跟进线索；未收听完整播客，不将其标题或摘要当作采访全貌。</li>
+<li><strong>其余名单人物：</strong>无法读取 X 时间线，不能确认其最近发言、任职变化或沉默；名单中的组织栏仅用于来源路由，不是现职核验。</li></ul>
+<h2>值得跟进项目</h2>
+<table><thead><tr><th>方向</th><th>下一步</th><th>验收问题</th></tr></thead><tbody>
+<tr><td>持久 Agent 状态账本</td><td>记录目标、结束条件、触发 ID 与最后结果</td><td>重复唤醒会否重做？暂停后是否停止？</td></tr>
+<tr><td>记忆合并流程</td><td>来源笔记逐条确认落盘后再归并</td><td>是否丢失并发新增笔记或混入他人信息？</td></tr>
+<tr><td>实时交互状态协调</td><td>将说话状态、任务状态、业务确认分开</td><td>用户取消后是否仍有后台动作？</td></tr>
+<tr><td>供应商能力回归</td><td>保存合规样本与版本、限制提示</td><td>质量变化能否解释、复核和反馈？</td></tr>
+<tr><td>跨岗位 AI 体验评估</td><td>固定任务，记录产出与人工核验成本</td><td>净收益是否跨岗位成立？</td></tr></tbody></table>
+<h2>待验证信息</h2>
+<ul><li>LangChain 的六种模式是作者教程与产品示例，本期未安装 SDK、部署服务或验证故障恢复；不能据此证明代码对所有版本都适用。</li>
+<li>Anthropic 的安全效果、能力影响和内部行为为其自身披露；Lambert 的因果判断及行业动向是评论。未来政策与当前行为、模型训练变更与逐请求阻断须区分。</li>
+<li>实时会话文档为本次可读版本，未调用 API 实测；账号可用性、费用和延迟需按真实环境核验。综述中的各类模型榜单没有统一任务、预算与推理档位，未采用为排名依据。</li>
+<li>Maciej 原文为个人回顾，会议在更早时间；不把 Simon 推荐时间当作事件或原文首发时间。</li>
+<li>X 原帖覆盖受限，卡兹克等账号仍待可用公开源或已授权可用会话补核；本次未读取私人 cookie、token 或内部账号数据。</li></ul>
+<h2>低优先级噪音</h2>
+<p>实时模型“更快、更便宜”和榜单称号大部分是旧发布重述或二手比较，未作为今日新事实堆砌。Latent Space 的未确认模型传闻、路线图及大量转帖未逐项追溯原始证据，故不纳入重要更新。对政策争议的情绪化标签不代替证据，既不从作者批评推出供应商必然恶意，也不把厂商自测当作独立审计。</p>
+<h2>原始链接与采集边界</h2>
+<p>重点条目已逐条给出来源、时间及原始链接；摘要是中文转述，“为什么值得看”和“后续行动”是编辑分析，未代表用户执行实验或购买服务。12 个作者／机构 RSS 均可读取，其中 4 个含窗口候选，其余没有窗口条目不等于所有相关机构都无更新。</p>
+<p>辅助入口：<a href="https://explainx.ai/sitemaps/blog/blog-sitemap.xml">explainx sitemap</a>与<a href="https://youtube.qiaomu.ai/data/podcasts.json">乔木播客索引 JSON</a>已获取，但不是可靠的实时发帖流，不生成未经正文证实的新消息。未使用 Folo CLI，未绕过 CAPTCHA 或反爬限制；无付费正文摘录、大段转载或秘密信息。下一轮继续优先检查高优先级账号及 daily 来源，公开时间线恢复后再做原帖补核。</p>
+
+    </div>
+  </article>
+</div>
+      <footer class="portal-footer">CoBuddy Pages · Published with Hugo · pages.cobuddy.cc</footer>
+    </main>
+    <script src="/assets/research-brief.js" defer></script>
+  </body>
+</html>
