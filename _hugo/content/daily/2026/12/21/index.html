@@ -1,0 +1,50 @@
+---
+title: "Follow 日报｜把可查询数据嵌入报告：Datasette Lite 组件化"
+date: "2026-12-21"
+category: "daily"
+url: "/daily/2026/12/21/"
+summary: "本窗口核验到 Simon Willison 的 Datasette Lite Web Component 更新。深入看浏览器内数据计算、静态研究报告交付与版本边界；31 个 X 时间线不可读，仅作 RSS／原文补位，不将覆盖缺口写成行业静默。"
+---
+<div class="meta"><strong>2026 年 12 月 21 日 · 周一</strong><br>观察窗口：12 月 20 日 08:00—12 月 21 日 08:00（北京时间）。正文与 RSS 已核验；下文工程建议不代表实测结论。</div>
+<h2>总览</h2>
+<p><strong>今天只有一条经过窗口与去重检查的新增重点，但它提供了一个实用方向：研究报告不必只有结论，也可以交付可查询的数据。</strong>Simon Willison 将 Datasette Lite 包装成可嵌入网页的 Web Component，让静态页面也能承载 Python、SQLite 和 Datasette。新增的是安装、嵌入和配置体验；Datasette 在浏览器内运行的基础思路并非今天才出现。</p>
+<p>本期依据 Follow List 的 active 状态读取 31 个 X 账号，其中 22 个 high 优先检查，同时覆盖 daily 的卡兹克与其余 weekly 来源。31 个公开主页均返回 HTTP 200，但只是 JavaScript 提示壳，无法核验原帖；Nitter RSS 返回 410，RSSHub 卡兹克路由返回 404，搜索服务 provider_error。12 个作者／机构 RSS 均可读取，仅 Simon 有 1 条窗口内候选，且未出现在已发布 URL 表；另检查 explainx sitemap 与播客索引。<strong>这是受限覆盖日报，不是完整 X 活动记录，也不能据此断言 Claude、Codex 或研究机构当天没有更新。</strong></p>
+<h2>核心主题</h2>
+<h3>1. 开源工具：从在线工具走向可嵌入的数据交付层</h3>
+<p>作者原文强调，以往自行托管 Datasette Lite 缺少清晰文档且过程繁琐，组件化后可以 npm 安装或从 CDN 加载，并由配置工具生成 HTML。意义不是再造一个聊天入口，而是减少报告作者把数据浏览器接入现有网站的工作量。对经常发布行业研究、项目清单和数据附录的人，读者能够自己筛选和查询，可能比追加更多截图更有用。</p>
+<h3>2. AI agent 与数据研究：把生成结论和复核依据分开</h3>
+<p><strong>编辑推演，非本次新增 Agent 功能：</strong>可以让既有 AI 工作流生成数据说明与分析草稿，再将允许公开的结构化数据及查询条件随报告交付。浏览器内 SQL 提供的是复核入口，不会自动证明输入真实、口径一致或模型结论正确。跨账号方面，本窗口没有第二个可核验的新发言，不强行拼出“全行业共识”；LangChain、Hamel、Eugene 等相关机构或作者 RSS 本次未检出窗口内条目，仅作为主题路由而非支持本结论的新增证据。</p>
+<h3>3. 创业与投资线索：交付体验值得看，商业结果尚无证据</h3>
+<p>可跟踪的产品方向是“静态报告＋可操作数据附件”：潜在用户包括分析师、数据新闻团队和开发者教育项目。它能否减少服务器维护、提升读者使用率，仍取决于数据体量、启动耗时与实际工作流；本次材料没有客户增长、收入或投资回报证据，不据此给出证券标的判断。</p>
+<h2>重要更新</h2>
+<section class="card"><h3>Simon Willison：发布 Datasette Lite Web Component</h3>
+<p class="source">来源账号：@simonw／Simon Willison · 发布时间：2026-12-20 22:50:17 UTC，即北京时间 12-21 06:50:17（RSS）；正文标记 12-20 22:50 · <a href="https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/">原始发布</a></p>
+<p><strong>摘要：</strong>作者宣布发布 datasette-lite npm 包，将通过 Pyodide 与 WebAssembly 在浏览器运行的 Datasette 变成可复用 Web Component，可 npm 安装或通过 CDN 引入。配套配置页面支持选择数据源、调整外观并复制嵌入 HTML，不再要求读者从旧工具页面拼接自行托管方案。当前 npm registry 的 latest 指向 0.1.0-alpha.3，仍是预发布版本；这是抓取时版本观察，不把所有当前 README 功能都认定为当日新增。该更新没有声称发布新的模型或 AI 推理能力。</p>
+<p><strong>为什么值得看：</strong>组件把数据查询能力放进已有网页，有机会让研究页面从“看结论”扩展到“检查数据”。HTML 配置与 JavaScript 查询 API 同时存在，也方便非后端项目复用；但这是文档价值判断，尚未验证加载体验。</p>
+<p><strong>后续行动：</strong>选一份允许公开、体量小且口径清楚的 CSV，在隔离测试页面评估加载、筛选、查询与导出；固定包版本和数据快照，记录移动端首开时间、查询结果一致性与刷新后的状态。通过这些检查后再决定是否接入正式研究站点，本次未安装或部署组件。</p></section>
+<h2>人物／机构动态</h2>
+<ul><li><strong>Simon Willison：</strong>本期唯一核验到的窗口内作者更新，围绕 Datasette Advent Day 20 的组件发布；已读取博客正文、配置页、npm 元数据及仓库 README。未观看完整视频，不把视频全部内容当作已读。</li>
+<li><strong>OpenAI、Google／DeepMind、Hugging Face：</strong>本次机构 RSS 未检出窗口内条目，不等同于其产品、文档和社交账号均未变化。</li>
+<li><strong>Nathan Lambert、Hamel Husain、Eugene Yan、Chip Huyen、Lilian Weng、Latent Space 与 LangChain：</strong>对应 RSS 均成功获取，本次没有窗口内新增候选；不重复刊登昨日报过的内容。</li>
+<li><strong>卡兹克及其余名单人物：</strong>X 原帖时间线不可读，无法确认当日动态或现职变化。名单组织栏仅用于导航，不当作人事新闻证据。</li></ul>
+<h2>值得跟进项目</h2>
+<table><thead><tr><th>项目</th><th>可核验的文档能力</th><th>建议验收</th></tr></thead><tbody>
+<tr><td>可查询研究附件</td><td>组件接受 SQLite、CSV、TSV、JSON；提供 query 与导航 API</td><td>查询结果是否与原始数据、单位和时间口径一致？</td></tr>
+<tr><td>静态站点自托管</td><td>npm README 描述复制静态资源及同源数据部署</td><td>资源 MIME、HTTPS、跨域和浏览器支持是否满足环境？</td></tr>
+<tr><td>可复现数据交付</td><td>构建文档提供 lock 和 manifest；可固定版本</td><td>数据快照与运行包版本是否同时记录，重复打开结果是否一致？</td></tr>
+<tr><td>浏览器数据原型</td><td>API 文档提供 ready、query、readDatabase 与 terminate</td><td>失败是否可见、结果是否可保存、离开页面后任务是否结束？</td></tr></tbody></table>
+<p><strong>边界核对：</strong>npm 组件文档与项目主 README 描述的旧在线工具不是同一套配置接口，不能把主工具全部 URL 参数直接套给组件。组件文档说明 UI 路由依赖 service worker，页面需 HTTPS 或本地开发服务；无 UI API 则可不注册 service worker。配置页还说明远程数据需允许 CORS，自动高度需站点上的 worker。以上是当前文档说明，不是本次浏览器功能测试。</p>
+<h2>待验证信息</h2>
+<ul><li><strong>性能：</strong>npm README 给出的默认构建体量约 17 MiB、gzip 约 10 MiB，是项目文档数字；没有实测慢网、手机内存或大数据库查询，不能宣称“秒开”或替代服务器数据库。</li>
+<li><strong>数据边界：</strong>“浏览器内计算”不等于“完全离线或没有外部代码”。CDN 示例运行在 UNPKG 托管 frame 中；README 明确提示该来源代码可读数据。自托管要同时控制运行资源、数据和插件资产，离线能力需要实测。</li>
+<li><strong>版本差异：</strong>registry latest 为 alpha.3，但仓库 main 的示例仍含 alpha.1；本期没有下载比对发布包与 main 的全部实现。引用 README 能力时不推定 alpha.3 全部实测通过。</li>
+<li><strong>插件与状态：</strong>配置页提示插件可运行第三方代码并访问数据；组件文档要求保存需要保留的工作后再终止。多实例、错误恢复及刷新后的保留行为仍需验证。</li>
+<li><strong>覆盖：</strong>X 的 31 个时间线以及未纳入 RSS 的其他发言仍未核验；下一次优先尝试恢复可读公开源或既有授权会话。本次没有读取私密 cookie、token、账号内部数据，也没有绕过 CAPTCHA。</li></ul>
+<h2>低优先级噪音</h2>
+<p>博客页侧栏推荐、赞助文案和更早日期的文章不算当日更新；RSS 未检出新条目不写成“行业降温”。explainx sitemap 仅列博客入口，lastmod 为 12-19 UTC，既不在本窗口，也不能据此确认某篇新文；播客索引 metadata.updatedAt 仍为 2026-07-02，不充当今天节目发布证据。对没有原帖、时间或原文的新模型传言，本期不做扩写。</p>
+<h2>原始链接与核验范围</h2>
+<ul><li><a href="https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/">Simon 原始发布</a> · <a href="https://simonwillison.net/atom/everything/">作者 Atom</a>：核验标题、正文与窗口时间。</li>
+<li><a href="https://lite.datasette.io/npm/">组件配置工具</a> · <a href="https://registry.npmjs.org/datasette-lite/latest">npm latest 元数据</a>：核验公开页面和当前发布版本，未运行交互。</li>
+<li><a href="https://github.com/simonw/datasette-lite/blob/main/npm/README.md">组件 README</a> · <a href="https://github.com/simonw/datasette-lite">项目仓库</a>：区分组件与主工具，读取功能与部署边界；未安装代码。</li>
+<li><a href="https://explainx.ai/sitemaps/blog/blog-sitemap.xml">explainx sitemap</a> · <a href="https://youtube.qiaomu.ai/data/podcasts.json">播客索引 JSON</a>：仅检查入口时间信号。</li></ul>
+<p class="meta">方法：active 清单 → high／daily 优先 → 公开 X 与 RSS 补位 → UTC 半开时间窗口筛选 → 已发布 URL 去重 → 正文及关联文档核验。摘要以中文转述为主；工程推演与作者事实分开，当前文档不等于当日新增功能。</p>
