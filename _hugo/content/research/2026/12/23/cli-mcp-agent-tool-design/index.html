@@ -1,0 +1,371 @@
+---
+title: "从 CLI 回到 MCP：Agent 工具设计阅读总结"
+date: "2026-12-23"
+category: "research"
+url: "/research/2026/12/23/cli-mcp-agent-tool-design/"
+summary: "阅读 yan5xu《从 CLI 回到 MCP：今天我们该如何为 Agent 设计工具》，归纳任务级接口、独立事实记录、工具与宿主分工、事件筛选及按需发现的权衡，附作者原帖与公开全文阅读入口。"
+layout: "raw"
+---
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>从 CLI 回到 MCP：Agent 工具设计阅读总结</title><meta name="description" content="阅读 yan5xu《从 CLI 回到 MCP：今天我们该如何为 Agent 设计工具》，归纳任务级接口、独立事实记录、工具与宿主分工、事件筛选及按需发现的权衡，附作者原帖与公开全文阅读入口。"><link rel="canonical" href="https://pages.cobuddy.cc/research/2026/12/23/cli-mcp-agent-tool-design/"><style>
+    :root {
+      --bg: #f4f7f4;
+      --paper: #ffffff;
+      --ink: #17211c;
+      --muted: #5d6b62;
+      --line: #dbe5dd;
+      --green: #16784f;
+      --blue: #2459a8;
+      --red: #b04435;
+      --gold: #a96914;
+      --soft-green: #e8f5ee;
+      --soft-blue: #eaf1fb;
+      --soft-red: #fff0ed;
+      --soft-gold: #fff6e6;
+      --shadow: 0 18px 52px rgba(28, 43, 34, 0.10);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", sans-serif;
+      line-height: 1.72;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(22, 120, 79, 0.12), transparent 34%),
+        linear-gradient(180deg, rgba(36, 89, 168, 0.09), rgba(36, 89, 168, 0) 420px),
+        var(--bg);
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 64px 0 32px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 980px;
+      margin: 0;
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .dek {
+      max-width: 880px;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      padding: 6px 12px;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 34px;
+      padding: 40px 0 72px;
+      align-items: start;
+    }
+
+    article {
+      min-width: 0;
+      display: grid;
+      gap: 22px;
+    }
+
+    section, aside {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    section {
+      padding: 28px;
+    }
+
+    aside {
+      position: sticky;
+      top: 22px;
+      padding: 20px;
+    }
+
+    h2, h3, h4, p {
+      margin-top: 0;
+    }
+
+    h2 {
+      margin-bottom: 14px;
+      font-size: 26px;
+      line-height: 1.24;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+      font-size: 19px;
+      line-height: 1.35;
+    }
+
+    h4 {
+      margin-bottom: 8px;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    p { margin-bottom: 14px; }
+    p:last-child, ul:last-child, ol:last-child { margin-bottom: 0; }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 1.35em;
+    }
+
+    li + li { margin-top: 8px; }
+
+    strong { color: #0f3d2a; }
+
+    .lead-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .lead-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: #fbfdfb;
+    }
+
+    .lead-card strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--green);
+      font-size: 15px;
+    }
+
+    .tag {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--green);
+      background: var(--soft-green);
+    }
+
+    .quote {
+      border-left: 4px solid var(--green);
+      background: #f7fbf8;
+      padding: 18px 20px;
+      color: #28372e;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .score-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .score-table th, .score-table td {
+      border: 1px solid var(--line);
+      padding: 11px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .score-table th {
+      background: #eef5f0;
+      color: #213328;
+    }
+
+    .layer {
+      border-left: 3px solid var(--green);
+      padding: 4px 0 4px 18px;
+      margin: 18px 0;
+    }
+
+    .original {
+      background: #f6f8fa;
+      border-left: 4px solid var(--blue);
+    }
+
+    .original p, .original li {
+      color: #2a3642;
+    }
+
+    .original h2, .original h3 {
+      color: #1d3a5f;
+    }
+
+    .en {
+      font-family: "Georgia", "Times New Roman", serif;
+      letter-spacing: .2px;
+    }
+
+    .divider-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 6px 0 16px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .divider-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .nav-title {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .toc {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .toc li + li { margin-top: 8px; }
+
+    .toc a {
+      color: var(--ink);
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .side-note {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer {
+      padding: 28px 0 46px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: static;
+      }
+
+      .lead-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .wrap {
+        width: min(100% - 24px, 1120px);
+      }
+
+      header {
+        padding-top: 42px;
+      }
+
+      section {
+        padding: 22px;
+      }
+
+      .score-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+  
+.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:12px;text-align:left;vertical-align:top}th{color:var(--green)}code{overflow-wrap:anywhere}article{min-width:0}
+</style></head><body><header><div class="wrap"><p class="eyebrow">Agent 工程 / CLI 与 MCP / 阅读笔记</p><h1>从 CLI 回到 MCP：<br>工具设计的重点不在接口形式</h1>
+<p class="dek">对 yan5xu 长文《从 CLI 回到 MCP：今天我们该如何为 Agent 设计工具》的总结。核心问题是：哪些复杂度应该由业务工具承担，哪些判断才值得交给模型？</p>
+<div class="meta"><span class="pill">整理日期：2026-12-23</span><span class="pill">原文作者：yan5xu · @yan5xu</span><span class="pill">总结与原文阅读入口</span></div></div></header>
+<main class="wrap"><article>
+<section id="summary"><h2>一、总结</h2><h3>核心判断</h3>
+<p>文章的重点不是选择 CLI 还是 MCP，而是重新分配复杂度：业务工具应承担可确定执行的流程、状态管理和错误处理，模型负责需要判断的部分。简单地把后端接口全部暴露给模型，会把原本属于应用层的工作转嫁给上下文和推理。</p>
+<div class="quote">评价 Agent 工具，重点看它是否让模型少处理机械复杂度、多获得可靠状态和可验证结果，而不是表面上采用哪种调用形式。</div>
+</section>
+<section id="points"><h2>五个要点</h2>
+<ol><li><strong>接口数量不是能力质量。</strong>与其让模型连续调用零散接口拼装流程，不如围绕明确目标提供可检查的复合操作，并处理参数、并发和失败后的状态。</li>
+<li><strong>事实记录应独立于会话。</strong>长期业务需要可追溯的数据与历史；摘要方便浏览，但重要判断应能返回原始记录核对，而不是把聊天压缩当成数据库。</li>
+<li><strong>宿主与领域工具要合理分工。</strong>通用运行框架处理共性能力，具体业务规则尽量放在对应工具服务中；沙箱是一种可选执行资源，而不是所有 Agent 的唯一形态。</li>
+<li><strong>事件要筛选后再唤醒模型。</strong>常规变化可以由代码处理或记录，只把需要判断的信号送给 Agent。业务接入还需要去重、恢复和任务结束后的订阅清理。</li>
+<li><strong>先小规模验证，再抽象复用。</strong>可以先给现有系统加薄的适配层，等流程与边界稳定后，再沉淀为多 Agent、多宿主可共享的服务。</li></ol>
+</section>
+<section id="tradeoff"><h2>仍未解决的难点</h2>
+<p>按需发现工具可以减少常驻定义，但会带来另一种风险：模型可能不知道某项能力存在。工具目录规模扩大后，如何兼顾上下文成本与发现准确性，仍需评测，而不是只看工具定义有多短。</p>
+</section>
+<section id="limits"><h2>阅读时的保留意见</h2>
+<ul><li>以上为作者观点的归纳，不是本文独立运行或测量得到的结论。</li>
+<li>原文引用的协议发布日期、扩展状态和厂商收益数字，本次未逐项核对官方规范；不应直接据此编写兼容性要求或效果承诺。</li>
+<li>工具侧封装可以减少模型负担，但不能自动保证事务、授权、事件不丢失或业务正确性。这些仍需具体实现与验收。</li></ul>
+</section>
+<section id="original"><h2>二、原文阅读入口</h2>
+<p><strong>《从 CLI 回到 MCP：今天我们该如何为 Agent 设计工具》</strong></p>
+<ul><li><a href="https://x.com/yan5xu/status/2134976432480944478">作者原帖 · yan5xu（@yan5xu）</a></li>
+<li><a href="https://threadnavigator.com/thread/2134976432480944478/">公开镜像 · 全文阅读入口</a></li></ul>
+<h3>来源与范围</h3><p>X 直链本次仅返回 JavaScript 提示，正文通过公开镜像取得并核读至结尾，未与 X 登录后版本逐段核对。镜像标题为《从 CLI 回到 MCP：今天我们该如何为 Agent 设计工具》。</p>
+<p>本页包含独立总结与原文阅读链接，不包含外部文章全文转载。阅读与整理日期为 2026-12-23，不等于原文发布日期。</p>
+</section></article><aside><p class="nav-title">目录</p><ol class="toc"><li><a href="#summary">开篇总结</a></li><li><a href="#points">五个要点</a></li><li><a href="#tradeoff">工具发现的权衡</a></li><li><a href="#limits">保留意见</a></li><li><a href="#original">原文阅读入口</a></li></ol><div class="side-note"><p>作者主张与已验证能力分开看；具体协议与接口请以官方版本为准。</p><a href="/research/">返回研究目录 →</a></div></aside></main>
+<footer><div class="wrap">2026-12-23 · 原文阅读总结 · <a href="/">OpenClaw Publish</a></div></footer><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"7aa547f56ce04b83874490d54efa2b5b"}'></script></body></html>

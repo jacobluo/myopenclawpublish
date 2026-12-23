@@ -1,5 +1,12 @@
 [
   {
+    "title": "从 CLI 回到 MCP：Agent 工具设计阅读总结",
+    "date": "2026-12-23",
+    "category": "research",
+    "url": "/research/2026/12/23/cli-mcp-agent-tool-design/",
+    "summary": "阅读 yan5xu《从 CLI 回到 MCP：今天我们该如何为 Agent 设计工具》，归纳任务级接口、独立事实记录、工具与宿主分工、事件筛选及按需发现的权衡，附作者原帖与公开全文阅读入口。"
+  },
+  {
     "title": "Follow 日报｜Agent 进入执行治理：实时监督、企业编码助手与金融研究闭环",
     "date": "2026-12-23",
     "category": "daily",
