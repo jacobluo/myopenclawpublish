@@ -1,5 +1,12 @@
 [
   {
+    "title": "Follow 日报｜长任务不是放权：Agent 监督、评估审计与代码审查闭环",
+    "date": "2026-12-25",
+    "category": "daily",
+    "url": "/daily/2026/12/25/",
+    "summary": "补抓上次运行以来 48 小时：OpenAI 修订 EIM-1 行为调查，LangChain 梳理生产运行与越权评估，Greptile 强调审查质量，Datasette 推进本地编辑与共享，可编辑 3D 展示专业工具链价值。X 时间线仍有缺口。"
+  },
+  {
     "title": "从 CLI 回到 MCP：Agent 工具设计阅读总结",
     "date": "2026-12-23",
     "category": "research",
