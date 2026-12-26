@@ -1,0 +1,65 @@
+---
+title: "Follow 日报｜安静日的工程信号：从 AI 写插件到可验证发布"
+date: "2026-12-26"
+category: "daily"
+url: "/daily/2026/12/26/"
+summary: "最近 24 小时 RSS 仅两条新内容：重点核验 Simon Willison 的 Datasette 插件教程、完整文字稿、固定代码快照与 PyPI 首发，拆解 Claude/Codex 辅助开发的验收边界；X 时间线不可读，不把旧帖和额度传闻当新发布。"
+---
+<div class="meta"><strong>2026 年 12 月 26 日 · 周六</strong><br>观察窗口：北京时间 12 月 25 日 08:00—12 月 26 日 08:00；UTC 半开区间 [2026-12-25 00:00, 2026-12-26 00:00)。发布时间以 RSS、包索引和提交记录分别标注，不用抓取时间代替发布时间。</div>
+<h2>总览</h2>
+<p><strong>今天的高价值增量不在模型榜单，而在“小功能如何成为可安装、可维护的软件”。</strong>Simon Willison 发布了从插件模板、人工调试、Claude Code 辅助实现，到 GitHub 持续集成和 PyPI 发布的完整案例。核对官方 10 分 24 秒教程文字稿、仓库固定快照和 PyPI 元数据后，可以确认它不只是一次代码截图；但仍不能把单一作者案例外推为模型能力排名或团队生产率数据。</p>
+<p>覆盖主清单 31 个 active X 账号与 2 个 active Web 来源，先检查 22 个 high 账号，并覆盖 daily 的 @Khazix0918，其余为 weekly。31 个 X 主页均返回 HTTP 200，但只有 JavaScript 提示，未得到可核验的窗口时间线；Nitter RSS 返回 410，RSSHub 返回 404。两轮公开搜索混入旧帖或非清单账号，不能视作完整替代。12 个作者／机构 RSS 均读取成功，窗口内共 2 条，历史 URL 去重后均为首次收录；只有 1 条构成本期工程重点，另一条为节日创作短记。<strong>这是覆盖受限、公开源较安静的一天，不等于所有人物都没有更新，也不表示没有任何行业新闻。</strong></p>
+<h2>核心主题</h2>
+<h3>1. Claude／Codex／AI agent：把验收规格放在生成之前</h3>
+<p>教程中，人先确定插件输入、显示结果与运行入口，再让 Claude Code 完成局部 SVG 实现，随后人工调整尺寸并检查测试。结尾提到先写详细 README、再交给 Claude Code 或 OpenAI Codex 实现，是作者的常用方法描述；本次主线演示使用 Claude Code，不是 Codex 对照实验。编辑判断：当生成变便宜，清晰规格、可复现输入与发布纪律的相对价值上升。</p>
+<h3>2. 开源工具：真正可复用的是交付流水线</h3>
+<p>模板把 Python 包结构、插件入口、测试与发布配置连接起来，微型图表只是便于看清整个链条的例子。相较于“模型几分钟写了多少行”，更有意义的问题是：陌生人能否安装、版本能否追溯、错误输入如何处理，以及后续修改是否受独立验收约束。本期未安装插件或执行其测试，不把静态阅读写成运行结果。</p>
+<h3>3. 创业／投资与研究方向：从代码产量转向可信交付成本</h3>
+<p>可跟进方向是垂直插件生态、数据工作台和自动发布中的质量反馈，但本期没有足够证据提出公司估值或股票交易结论。一个简短发布案例不能说明付费需求、维护负担、留存或模型供应商的经济优势；应观察被接受功能的总成本，而非生成代码量。</p>
+<h2>重要更新</h2>
+<section class="card"><h3>1. Simon Willison：展示 Datasette 插件从脚手架到发布的全流程</h3>
+<p class="source">来源账号：@simonw，作者博客与官方教程。RSS 发布时间：2026-12-25 11:31:54 UTC（北京时间 19:31:54）。<a href="https://simonwillison.net/2026/Dec/25/building-datasette-plugins/">博客原文</a> · <a href="https://datasette.io/videos/day-25-building-datasette-plugins">完整官方文字稿</a>。</p>
+<p><strong>摘要：</strong>作者使用 datasette-plugin 模板创建 datasette-sparklines，将表格中的数字 JSON 数组渲染成小型折线图。教程保留了真实调试过程：最初误检查原始 value 而非解析后的 data，人工定位后再引入 Claude Code 生成 SVG 绘图函数。随后完成尺寸调整、测试、公开仓库创建和包发布，并展示安装后在本地 Datasette 与浏览器版 Datasette Lite 使用。</p>
+<p><strong>为什么值得看：</strong>它把 AI 辅助开发放回已有软件工程体系，而不是停留在演示输出。错误定位由人参与、生成结果需要重新验证，也比“全自动零干预”叙事更可借鉴。</p>
+<p><strong>后续行动：</strong>选一个无私有数据的小需求，先定义输入、输出和拒绝处理的类型，再比较实现与验收成本。作者在结尾提到的 README 驱动 Codex／Claude 工作流应另作实验，不当成本次两种工具均已实测。</p></section>
+<section class="card"><h3>2. 同一案例的一手核验：PyPI 已出现 0.1，时间早于博客介绍</h3>
+<p class="source">来源：@simonw 对应包的公开 PyPI 元数据与仓库。包 0.1 首个文件上传：2026-12-25 08:58:31 UTC（北京时间 16:58:31）；RSS 介绍时间为当日 11:31:54 UTC。<a href="https://pypi.org/project/datasette-sparklines/0.1/">PyPI 0.1</a> · <a href="https://github.com/datasette/datasette-sparklines/tree/94c177e48578aa3fd5345f10b60182ef1421c215">核验快照</a>。</p>
+<p><strong>摘要：</strong>PyPI 返回当前版本 0.1、Python 要求 ≥3.11，运行依赖列表包含 datasette，上传记录可独立核对。固定提交 94c177e48578aa3fd5345f10b60182ef1421c215 的 pyproject 声明 Apache-2.0 许可，README 说明表格中的整数／浮点数组会转换为行内图表。教程中的安装与浏览器演示属于作者展示，本期仅核验公开文件和元数据，没有重新安装验证。</p>
+<p><strong>为什么值得看：</strong>“发布介绍”“源码提交”和“包上传”是不同事件，精确区分可避免把宣传时间误认为首次可用时间。包存在也不等于已经适合所有 Python 或 Datasette 环境。</p>
+<p><strong>后续行动：</strong>若要试用，先固定包版本和目标环境，在样例数据库中核查插件可见性、渲染结果与卸载后的回退；不直接接入业务数据库。本条是主案例的交叉核验，不另计为第二条独立行业新闻。</p></section>
+<section class="card"><h3>3. 工程深读：测试边界与发布门槛比模型名称更有信息量</h3>
+<p class="source">来源：@simonw 对应仓库固定快照，提交时间 2026-12-25 08:53:58 UTC；不是新的独立公告。<a href="https://github.com/datasette/datasette-sparklines/blob/94c177e48578aa3fd5345f10b60182ef1421c215/tests/test_sparklines.py">测试文件</a> · <a href="https://github.com/datasette/datasette-sparklines/blob/94c177e48578aa3fd5345f10b60182ef1421c215/.github/workflows/publish.yml">发布工作流</a> · <a href="https://docs.datasette.io/en/stable/plugin_hooks.html#render-cell-row-value-column-table-database-datasette">官方 render_cell 文档</a>。</p>
+<p><strong>摘要：</strong>静态检查显示，测试不仅验证插件安装和图表尺寸，也检查坐标、单点／常量输入、混合类型、布尔值、NaN、Infinity 与页面 SVG 未被转义等条件。实现对不适用输入返回 None，与 Datasette 官方钩子约定一致；发布工作流在 release 创建后先运行 Python 3.11—3.15 矩阵测试，再由依赖 test 的 deploy 作业发布。工作流使用 release 环境及 PyPI 发布 Action，和教程介绍的可信发布配置相呼应，但仓库文件不暴露后台环境审批或 PyPI 实际授权设置。</p>
+<p><strong>为什么值得看：</strong>独立测试目标比“绿勾”更重要：模型改了尺寸后同步更新断言，只能证明测试与新预期一致，不自动证明新预期正确。这里对错误数据与页面集成的检查值得借鉴，但并非性能、全部数值边界或安全审计的完整证明。</p>
+<p><strong>后续行动：</strong>在自行复用时保留独立人工样本，另测大量点、极端有限数、缺失值语义、无障碍描述及跨版本兼容；这些是编辑建议，不是对当前插件已知故障的断言。CI 的版本矩阵是配置事实，本期未调用其运行结果来宣称所有环境已复测通过。</p></section>
+<h2>人物／机构动态</h2>
+<ul><li><strong>Simon Willison：</strong>同日另一篇 <a href="https://simonwillison.net/2026/Dec/25/pelican-brass-band/">节日创作短记</a>发表于 15:45:33 UTC（北京时间 23:45:33），作者称使用 Claude 制作动画场景。它是个人展示，未提供本期可复现的模型比较或生产效率证据；下一步若研究创意工作流，应另核实现、成本和修改过程。本期只阅读文字，不嵌入、播放或转载影音素材。</li>
+<li><strong>OpenAI／DeepMind／Google／Hugging Face：</strong>本轮对应官方 RSS 没有窗口新条目；这是这些 feed 的观测，不是宣布这些机构全天无动态，更不代表清单关联人物的个人态度。</li>
+<li><strong>Hamel Husain／Eugene Yan／Chip Huyen／Lilian Weng／Nathan Lambert：</strong>对应作者 RSS 未见窗口新增；LangChain 与 Latent Space feed 也未见新增。不重复搬运昨日的长任务监督与评估内容。</li>
+<li><strong>@Khazix0918 及其他 X 账号：</strong>公开时间线仍不可读，搜索主要命中窗口外旧内容，不能写成“本日未发帖”。Follow List 的任职标签只用于内部筛选，本期未将其复制为未经核验的现职事实。</li></ul>
+<h2>值得跟进项目</h2>
+<ol><li><strong>研究数据表的微型趋势图：</strong>用公开产业链公司指标构建小型样本，每行保留原始数值、日期与单位，避免微图掩盖缺失值；单图按本行范围缩放，不宜仅凭视觉振幅横向比较两家公司。此为编辑建议，未对产业数据实施修改。</li>
+<li><strong>README 驱动的小型开发实验：</strong>用同一规格比较人工与 AI 辅助实现的被接受功能耗时、审查返工、缺陷与运行费用，不以生成行数排名。先只涉及本地样例，不触及真实发布凭据。</li>
+<li><strong>发布流水线与需求测试分离：</strong>分别验证“能构建上传”和“确实满足需求”，保留不随实现自动改写的关键验收样本；发布者身份、环境规则与最小权限另行检查。</li>
+<li><strong>研究问题：</strong>当写一个插件的成本下降，真正稀缺的是需求发现、数据语义、长期维护还是分发入口？跟踪采用和维护记录，比由一个开源小工具直接推导投资标的更扎实。</li></ol>
+<h2>待验证信息</h2>
+<ul><li>公开搜索出现非清单账号转述的节日期间用量重置／额度翻倍线索，未核对原始公告与套餐适用规则，故不作为产品更新或价格优势发布。下一步应核查官方支持页面、原帖时间和账户实际权益。</li>
+<li>主案例已读完整官方文字稿，并检查固定代码快照；没有播放视频，也没有运行下载代码、模型 API 或包测试。文字稿中的演示效果仍归于作者陈述，不冒充独立复现。</li>
+<li>仓库 README／包元数据部分链接仍使用 simonw 命名空间，而教程与本期代码入口使用 datasette 命名空间；不据此推断项目所有权何时迁移，引用以本期实际读取的固定快照为准。</li>
+<li>模板 README 部分说明仍提到 setup.py，而当前插件为 pyproject.toml；不将模板文档每一句视为本项目实现细节。包运行依赖未在 pyproject 中锁定到单一 datasette 版本，部署前应自行验证具体组合。</li>
+<li>explainx sitemap 只列博客总入口，lastmod 为 12 月 24 日，没有本窗口新文章证据；播客索引 updatedAt 仍为 2026-07-02，不能把抓取成功当作目录内容刚更新。</li>
+<li>X 的后续补核需等待可合法读取的公开页面或既有授权会话可用；只补有原始时间和正文证据的重点条目，不绕过 CAPTCHA 或访问限制。</li></ul>
+<h2>低优先级噪音</h2>
+<p>降权：搜索把旧帖当新消息、节日创意展示推导通用能力升级、第三方额度折算推导实际可兑现价值、以生成行数或单一绿勾宣称生产就绪，以及把同一个插件的介绍、代码和上传拆成三次行业发布。节日创作短记保留链接但不占据主线；本期不为凑数量重发昨日内容，也不改变清单账号的长期 Priority。</p>
+<h2>原始链接与核验范围</h2>
+<ol>
+<li><a href="https://simonwillison.net/2026/Dec/25/building-datasette-plugins/">Simon：How I build and release Datasette plugins</a> · RSS 2026-12-25T11:31:54+00:00。</li>
+<li><a href="https://datasette.io/videos/day-25-building-datasette-plugins">官方教程及完整文字稿</a> · 时长标注 10:24；教程文字稿不另算新消息。</li>
+<li><a href="https://github.com/datasette/datasette-sparklines/tree/94c177e48578aa3fd5345f10b60182ef1421c215">datasette-sparklines 固定快照</a> · 提交 94c177e48578aa3fd5345f10b60182ef1421c215，2026-12-25T08:53:58Z；已读 README、实现、测试、pyproject 与两份 workflow。</li>
+<li><a href="https://pypi.org/pypi/datasette-sparklines/json">PyPI 元数据</a> · 0.1 首文件上传 2026-12-25T08:58:31.411421Z。</li>
+<li><a href="https://github.com/simonw/datasette-plugin">插件模板</a> · 背景资料，无本期独立发布声明。</li>
+<li><a href="https://docs.datasette.io/en/stable/plugin_hooks.html#render-cell-row-value-column-table-database-datasette">Datasette 官方钩子文档</a> · 核验显示与回退语义。</li>
+<li><a href="https://simonwillison.net/2026/Dec/25/pelican-brass-band/">Simon：节日动画短记</a> · RSS 2026-12-25T15:45:33+00:00；仅文字元信息。</li>
+<li><a href="https://explainx.ai/sitemaps/blog/blog-sitemap.xml">explainx sitemap</a> · <a href="https://youtube.qiaomu.ai/data/podcasts.json">播客索引元数据</a> · 读取成功，无本期可确认内容新增。</li>
+</ol>
+<p>本页以中文转述、静态核验和编辑分析为主，不转载完整文字稿、代码、图像或影音；不包含私有会话、cookie、token 或账号内部信息。核心证据来自一个作者案例，跨主题归纳不等于跨账号交叉证实；访问缺口不能当作否定证据。</p>
