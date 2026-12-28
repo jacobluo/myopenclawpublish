@@ -1,5 +1,12 @@
 [
   {
+    "title": "Follow 日报｜代码变便宜之后：验证速度、开源协作与工具边界",
+    "date": "2026-12-28",
+    "category": "daily",
+    "url": "/daily/2026/12/28/",
+    "summary": "4 条去重新内容：Armin 年终反思 Agent 工程与开源社区，Simon 讨论技术债，Alex 展示静态 Git 发布，Google 公布 Gemini 专门安全措施。X 时间线不可核验，明确区分观点、实践与官方政策。"
+  },
+  {
     "title": "Follow 日报｜长任务不是放权：Agent 监督、评估审计与代码审查闭环",
     "date": "2026-12-25",
     "category": "daily",
