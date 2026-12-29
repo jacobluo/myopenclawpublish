@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/research-brief.css">
+    <title>Follow 日报｜从生成能力到可运营系统：模型退役、单步图像与个人任务闭环</title>
+    <meta name="description" content="5 条去重新线索：Bedrock 生命周期治理、ASM 优化器的收益口径、Sphere-t2i 非商用研究代码、Google 个人任务整合与 AI 媒体年度回顾。已追溯主要工程原文；X 时间线仍不可核验。">
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"7aa547f56ce04b83874490d54efa2b5b"}'></script>
+
+
+  </head>
+  <body class="portal-page portal-section-daily">
+    <header class="portal-top">
+      <div class="portal-wrap portal-top-inner">
+        <a class="portal-identity" href="/">
+          <span class="portal-logo">CP</span>
+          <span>
+            <strong>CoBuddy Pages</strong>
+            <span>Daily · Research · Deliverables</span>
+          </span>
+        </a>
+        <nav class="portal-nav" aria-label="站点导航">
+          <a href="/">Overview</a>
+          <a href="/research/">Research</a>
+          <a href="/daily/" class="current">Daily</a>
+          <a href="/deliverables/">Deliverables</a>
+        </nav>
+      </div>
+    </header>
+    <main class="portal-wrap">
+<section class="portal-page-head daily-single-head">
+  <div>
+    <p class="portal-kicker">Daily</p>
+    <h1>Follow 日报｜从生成能力到可运营系统：模型退役、单步图像与个人任务闭环</h1>
+      <p class="portal-lead">5 条去重新线索：Bedrock 生命周期治理、ASM 优化器的收益口径、Sphere-t2i 非商用研究代码、Google 个人任务整合与 AI 媒体年度回顾。已追溯主要工程原文；X 时间线仍不可核验。</p>
+  </div>
+  <aside class="portal-head-panel" aria-label="日报信息">
+    <div class="portal-head-row"><span>日期</span><strong>2026-12-29</strong></div>
+    <div class="portal-head-row"><span>栏目</span><strong>Daily</strong></div>
+    <div class="portal-head-row"><span>模板</span><strong>Hugo</strong></div>
+  </aside>
+</section>
+<div class="portal-layout daily-single-layout">
+  <aside class="portal-rail" aria-label="日报导航">
+    <div class="portal-rail-title">Daily</div>
+    <a href="/daily/"><span>返回日报</span><small>Archive</small></a>
+    <a href="/"><span>返回首页</span><small>Portal</small></a>
+    <a href="/research/"><span>研究板块</span><small>Research</small></a>
+  </aside>
+  <article class="report daily-report portal-article-card">
+    <div class="daily-content">
+      <div class="meta"><strong>2026 年 12 月 29 日 · 周二</strong><br>观察窗口：北京时间 12 月 28 日 08:00—12 月 29 日 08:00；UTC 半开区间 [2026-12-28 00:00, 2026-12-29 00:00)。</div>
+<h2>总览</h2>
+<p><strong>今天更值得看的是“能力怎样变成可持续服务”，而不是把所有年终文章当作新产品发布。</strong>五条增量分为三层：Bedrock 要求把模型当作会退役的基础设施；ASM 与 Sphere-t2i 提供训练／生成效率的研究线索；Google 与 Latent Space 分别展示个人任务入口和媒体／世界模型的应用方向。前者强调维护与评估，后者强调控制与整合，两者共同提示：更强模型只是起点，能否迁移、复现、编辑并完成真实任务，才影响交付价值。</p>
+<p>本轮读取 Follow List，检查 31 个 active X 账号，其中 high 22 个；同时覆盖 daily 的 @Khazix0918、12 个作者／机构 RSS 和 2 个 Web 来源。31 个 X 主页均返回 JavaScript 提示而非时间线，Nitter RSS 为 410，RSSHub 为 404，搜索服务报 provider_error；<strong>无法核验 X 新帖，不等于这些人没有发帖</strong>。12 个 RSS 均可读，窗口内得到 2 篇未收录文章；explainx sitemap 更新后进一步读取博客，选出 3 篇未收录工程解读，并追溯项目 README 和 AWS 官方文章／文档。播客目录因 TLS 握手失败未读到。没有使用 Folo、绕过 CAPTCHA 或规避访问限制。</p>
+<p>新增内容按历史 URL 去重；3 篇 explainx 文章的元数据统一标注 12 月 28 日 00:00 UTC，属于窗口起点，但这种日期粒度不能证明真实发布时刻精确到午夜。项目代码的首次发布日期不由转载文章日期推定。相关旧官方资料仅作为核验背景，不额外计为当日新闻。</p>
+<h2>核心主题</h2>
+<h3>1. Claude／Codex／Agent：换模型应是常规操作，不是紧急项目</h3>
+<p>AWS 的增量不是新模型参数，而是依赖治理：同一模型在不同区域的生命周期可能不同，替换还会改变提示词表现、输出格式、延迟与成本。编辑判断是，应把模型 ID 配置化、评估集、区域可用性及回滚方案一起设计。本文没有核到独立的 Claude 或 Codex 新发布；不能从 Bedrock 的服务规则推导其他渠道具有同样退役期限。</p>
+<h3>2. 研究与开源：快多少、比什么、允许怎么用，需要分开问</h3>
+<p>ASM 把优化器的相对步长变成显式调度，Sphere-t2i 探索单步生成和编辑。两条线索都值得研究，但“到达某个质量目标更快”不等于“每个训练步骤更快”，“开源组织名下有代码”也不等于“可直接商业部署”。评估至少要区分目标质量、总时长、硬件、随机种子、权重可得性与许可证；本期只核对公开说明，没有训练模型或执行项目代码。</p>
+<h3>3. 产品／创业／投资：可控性和分发入口可能比单次生成更重要</h3>
+<p>Google 把搜索与个人上下文、计划和预订串起来；Latent Space 则将媒体生成的关注点延伸到编辑一致性和可交互空间。二者并不是互相证明的技术结果，而是应用层的两种需求：任务闭环与创作控制。创业观察可关注模型迁移管理、可审计个人助手、可控编辑与内容权利管理；投资上仍需订单、留存、毛利与授权成本证据，不能从年终回顾或模型演示直接推导上市公司业绩。</p>
+<h2>重要更新</h2>
+<section class="card"><h3>1. Bedrock：模型退役要按区域盘点，部分通知窗口只有 45 天</h3>
+<p class="source">发现来源：Follow List 的 explainx.ai；原始来源 AWS Machine Learning Blog。AWS 发布时间：2026-12-28 08:30:45 −08:00，即 16:30:45 UTC／北京时间 12 月 29 日 00:30:45。<a href="https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/">AWS 原文</a> · <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html">生命周期文档</a> · <a href="https://explainx.ai/blog/bedrock-model-end-of-life-readiness-guide-december-2026">解读入口</a>。不是清单人物已核验的个人发帖。</p>
+<p><strong>摘要：</strong>AWS 建议把 Bedrock 模型作为有 Active、Legacy、EOL 状态的版本化依赖管理，而不是永久可用的固定接口。针对 2026 年 9 月 7 日及以后上线的模型，官方政策列出 6 个月或 45 天的 Legacy 通知期，多数为 6 个月，具体仍要查模型卡与适用条款。Legacy 状态还会限制新采用和扩容，已有用户在 15 天不活跃后可能失去访问权；EOL 后调用失败，不会自动迁移。文章强调按区域维护清单、配置化模型标识、常备评估集、预先验证替代模型并纳入运维日历。</p>
+<p><strong>为什么值得看：</strong>对生产 Agent 而言，替换模型不仅是改一个字符串，还涉及输出契约、工具调用行为、数据驻留、配额和成本。很少调用的灾备模型也可能先失去访问权，因此“配置里写了 fallback”不是可用性证据；45 天也不是适用于所有模型和平台的统一规则。</p>
+<p><strong>后续行动：</strong>先列出模型×区域×应用×责任人的依赖表，核对每张模型卡和通知渠道；选一个真实关键路径，用相同样例比较主备模型的成功率、延迟与每次任务成本。涉及数据驻留时，不把跨区域调用默认当作合法备用；本期未登录 AWS 账户、未实测迁移或改动配置。</p></section>
+<section class="card"><h3>2. ASM：到目标损失少用 27.8% 时间，不等于整轮训练加速 27.8%</h3>
+<p class="source">来源：explainx.ai，文章日期 2026-12-28，元数据为 00:00 UTC／北京时间 08:00；原始项目 AMAP-ML/ASM，首次代码发布时间本期未核。<a href="https://explainx.ai/blog/angle-scheduled-muon-asm-27-8-percent-faster-170m-open-code-december-2026">解读</a> · <a href="https://github.com/AMAP-ML/ASM">项目与 README</a> · <a href="https://huggingface.co/papers/2612.34357">论文入口</a>。</p>
+<p><strong>摘要：</strong>ASM 保留 Muon 的更新方向，显式安排每个权重矩阵的更新范数与权重范数之比，以控制权重增长带来的隐式相对步长缩小。作者在 170M 语言模型中报告：达到约 3.0258 验证损失需 539.9 分钟，Muon 为 747.4 分钟，但该阈值是训练结束后从 Muon 曲线选取，计时对比每种优化器仅跑同一个种子一次。README 同时披露早期目标 ASM 更慢，完整 10B token 训练则为 764.5 对 747.8 分钟，因此不能宣传成每步或整轮都更快。另一个三种子 ImageNet-100 实验相对调好的 PyTorch Muon，线性 top-1 平均仅约多 0.17 个百分点，每步时间约多 0.94%。</p>
+<p><strong>为什么值得看：</strong>小幅训练机制改动可能改善达到质量门槛的成本，但这里最有价值的是可核查的比较口径和限制说明。作者明确当前发布代码尚未复现完整论文实验，仓库中的会议标签或引用格式也不被本期当作独立确认的录用信息。</p>
+<p><strong>后续行动：</strong>若团队确有小模型训练需求，先审查许可与研究说明，再预先固定损失目标、算力预算、已调参基线和多种子方案；记录质量达标时间及总训练成本，不能只选择最有利阈值。本期仅阅读 README，不把读取现有 CSV 当成重新训练复现，也不外推到十亿级或 MoE 模型。</p></section>
+<section class="card"><h3>3. Sphere-t2i：单步图像与编辑的研究路径，代码非商用</h3>
+<p class="source">来源：explainx.ai，日期 2026-12-28，元数据为 00:00 UTC／北京时间 08:00；原始项目 facebookresearch/sphere-t2i。解读标注论文发表于 12 月 3 日，不能称作 28 日新论文。<a href="https://explainx.ai/blog/meta-sphere-t2i-sphere-encoders-one-step-text-to-image-github-december-2026">解读</a> · <a href="https://github.com/facebookresearch/sphere-t2i">项目 README</a> · <a href="https://arxiv.org/abs/2612.06311">论文入口</a>。</p>
+<p><strong>摘要：</strong>项目提供 S3 单步 sphere encoder 的 PyTorch 训练、文生图和编辑入口，README 展示主体删除、移动、缩放、布局调整以及需要微调的编辑流程。explainx 将作者论文的 0.82 GenEval 与无需 guidance 的单次前向传播列为结果，本期读到的 README 没有该评测表，因此保留为论文／解读中的作者主张，而非独立实测。README 要求准备数据并训练或指定 checkpoint，在本轮阅读范围内未看到可直接下载的预训练权重链接。代码明确标注 CC BY-NC 4.0，不能把它作为可直接商用的成品图像服务。</p>
+<p><strong>为什么值得看：</strong>研究问题从“多少步能生成图”延伸到“能否用少量计算做精确修改”，与创意工具的交互延迟和可控性有关。但网络前向次数少不自动等于端到端延迟、显存和总成本全面占优；模型仍涉及数据、视觉组件和实际硬件条件。</p>
+<p><strong>后续行动：</strong>研究团队可先核对权重、训练数据条件和许可，再设计同分辨率、同硬件的质量／延迟／编辑保持性对比。商业团队应先确认权利与授权路径，不直接整合非商用代码上线；本期未安装依赖、下载模型或生成图片。</p></section>
+<section class="card"><h3>4. Google：用个人上下文把搜索变成计划与行动入口</h3>
+<p class="source">来源 Google 官方博客，关联清单中的 Google 产品与研究机构，而非已核验的 @joshwoodward／@OfficialLoganK 发帖。RSS 时间：2026-12-28 16:00 UTC／北京时间 12 月 29 日 00:00。<a href="https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/">六类新年目标指南</a> · <a href="https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/">11 月 23 日 Personal Intelligence 背景公告</a>。</p>
+<p><strong>摘要：</strong>Google 把支出管理、训练计划、本地活动、语言练习、旅行和备餐作为 AI Mode 的个人任务场景，串联 Canvas、Calendar、航班价格跟踪和 Search Live 等能力。涉及 Wallet 的段落明确限定美国、用户主动选择连接，部分账户连接使用 Plaid，预订和支付亦依赖支持的服务。补读 11 月官方公告可见，Wallet 连接用于只读信息分析，不能转移、管理或投资用户资金。今天这篇主要是应用指南与既有能力整合，不应把其中所有功能写成当日首次上线，也不能假定中国用户或任意账号均已可用。</p>
+<p><strong>为什么值得看：</strong>对个人助手产品，竞争可能来自掌握上下文与任务入口的平台，而不只来自独立聊天界面。不过“建议行程”“监控价格”和“完成支付”具有不同授权边界，不能把它们都概括为无监督的全自动代理。</p>
+<p><strong>后续行动：</strong>如要评估类似产品，先用无敏感数据的计划任务检验地域、语言和账号资格，分别记录建议质量、连接权限、外部执行确认与失败恢复。本轮没有连接个人应用、访问财务数据、订票或支付；应用级评估方案属于编辑建议，非 Google 已验证的用户收益。</p></section>
+<section class="card"><h3>5. Latent Space 年终回顾：媒体生成走向可控编辑与可交互世界</h3>
+<p class="source">来源 Latent Space，作者 Meg Tanaka；关联清单账号 @swyx 所在媒体，不等于已核验其个人发帖。RSS 时间：2026-12-28 15:00 UTC／北京时间 23:00。<a href="https://latent.space/p/ai-media-2026/">年度回顾</a> · <a href="https://worldlabs.ai/blog/atlas">Atlas 官方背景</a> · <a href="https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/">Genie 4 官方背景</a>。</p>
+<p><strong>摘要：</strong>文章回顾 AI 娱乐、短剧、图像／视频可控编辑，以及生成模型向交互世界和机器人方向延伸，主要是年度综述而非 28 日发布清单。补读 World Labs 的 9 月 Atlas 介绍，可确认其官方描述包括空间上下文、相机控制和显式 3D 输出，但对未观测区域会进行推测。Genie 4 官方介绍则承认长时对象保持、复杂物理互动和空间准确性仍有限制。文章中的商业规模、榜单、并购金额和机器人迁移效果并未全部完成独立核验，不据此给出确定的市场份额或收益结论。</p>
+<p><strong>为什么值得看：</strong>最可研究的变化不是“更漂亮的视频”，而是生成过程能否反复控制、保持状态并与后续工作流对接。可交互的画面不等于物理可靠的模拟器，模拟中的成功也不能直接替代现实机器人测试。</p>
+<p><strong>后续行动：</strong>把后续研究拆成可控编辑、长时一致性、显式几何、真实任务迁移四组问题，各找原始评测与可用产品条件。涉及 AI 娱乐，只做行业与权利分析，不搬运作品、音乐或影视素材；未读取完整访谈或技术报告的部分，不作为已完成的深度技术结论。</p></section>
+<h2>人物／机构动态</h2>
+<ul><li><strong>Google：</strong>官方增量为个人任务使用指南；DeepMind 和 World Labs 的旧资料用于验证年度回顾的能力边界，不算今天又发布一次。</li><li><strong>Latent Space／@swyx：</strong>媒体文章由 Meg Tanaka 署名，不能把全文观点归于 swyx 本人；也是二手线索发现源而非其引用数据的独立证实。</li><li><strong>explainx.ai：</strong>sitemap 本次 lastmod 为 12 月 28 日，并已补读实际博客与三篇文章；不是仅凭目录更新时间宣布有新产品。</li><li><strong>OpenAI、Hugging Face、LangChain、Interconnects，以及 Simon、Hamel、Eugene、Chip、Lilian：</strong>本轮对应 RSS 在窗口内无条目；这只描述可读订阅，不代表全部社交渠道静默。</li><li><strong>@Khazix0918 与其他清单账号：</strong>已逐一检查公开页，但时间线不可见，未虚构人物观点或任职新闻；清单 Role／Notes 只用于选源。</li></ul>
+<h2>值得跟进项目</h2>
+<ol><li><strong>模型依赖清单与迁移演练（优先）：</strong>产出模型×区域×EOL×责任人表，以及一组实际主备模型比较记录。完成标准是替代路径通过关键任务评估，而非仅能返回 HTTP 成功。</li><li><strong>训练效率证据卡：</strong>先固定质量目标与计算预算，再记录 ASM／Muon 的完整曲线和种子差异。这里提出实验设计，不宣称已经复现。</li><li><strong>图像工具可采用性清单：</strong>核对 Sphere-t2i 的权重、许可和评估条件，再研究编辑保持性；代码存在、模型可跑和允许商业使用是三件事。</li><li><strong>个人助手任务验收：</strong>从日程或行程草案等低风险任务起步，衡量上下文准确度、权限可撤销性和人工确认负担，不先连接财务账户。</li><li><strong>世界模型研究与投资观察：</strong>寻找真实付费、复用率、可交互时长、几何误差与部署成本证据；暂不从媒体热度映射股票估值。</li></ol>
+<h2>待验证信息与抓取缺口</h2>
+<ul><li>X 时间线、登录态或 GraphQL 本轮未获得可核验内容；公开镜像失败，搜索服务报错。下一轮继续优先作者 RSS 和官方原文，只有现成合法可用的会话才能补查，不要求或公开账号凭据。</li><li>播客目录发生 TLS 握手错误；下一步检查公开服务证书／可用性后重试，不通过关闭 TLS 校验伪造成功。</li><li>ASM 结果来自作者 README，没有独立训练复现；计时单种子、事后选择阈值和较小模型规模限制均保留。未审查完整实现或论文全文，不能判断生产成熟度。</li><li>Sphere-t2i 已读 README，未全文核查论文、执行推理或评测；0.82 GenEval 保留作者报告口径，不称为本轮测量结果。许可证以项目实际条款为准。</li><li>AWS 原文与政策页已读，但未查询任何实际账户中的模型卡、配额和各区域状态；具体通知期限与例外须逐模型确认。</li><li>Google 个人任务指南与旧公告已读，未实测区域覆盖或端到端任务；旧公告不能单独证明此前逐步推出的每项能力现已全量。</li><li>Latent Space 引用的 AMD／World Labs 并购报道原链接返回 401，未绕过限制；微短剧数据链接为 DocSend，本轮未读原报告。金额、比例和排名不作为已核实新闻展开。Atlas 未来开源计划、其他模型评测与机器人迁移结果仍待原始报告核验。</li></ul>
+<h2>低优先级噪音</h2>
+<p>本轮降权：把 ASM 特定质量点收益写成通用 28% 训练加速；将单步前向次数直接当作端到端成本优势；把研究代码和非商用许可称为可上线开源产品；将年度回顾里的旧发布、融资与并购再次包装成今日新闻；把媒体的商业数字当审计结果；以及用无正文的 X 页面、未核原帖的争议标题填充 Claude／Codex 动态。未核实的个人指控和刺激性标题不进入重点摘要。</p>
+<h2>原始链接</h2>
+<ol><li><a href="https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/">AWS：模型 EOL 管理</a> · <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html">Bedrock 生命周期政策</a>。</li><li><a href="https://github.com/AMAP-ML/ASM">ASM 仓库</a> · <a href="https://huggingface.co/papers/2612.34357">论文入口</a>。</li><li><a href="https://github.com/facebookresearch/sphere-t2i">Sphere-t2i 仓库</a> · <a href="https://arxiv.org/abs/2612.06311">论文入口（本期未全文阅读）</a>。</li><li><a href="https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/">Google：2027 目标指南</a> · <a href="https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/">Personal Intelligence 旧公告</a>。</li><li><a href="https://latent.space/p/ai-media-2026/">Latent Space：AI Media in 2026</a> · <a href="https://worldlabs.ai/blog/atlas">Atlas 原始介绍</a> · <a href="https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/">Genie 4 原始介绍</a>。</li><li><a href="https://explainx.ai/blog">explainx 博客</a> · <a href="https://explainx.ai/sitemaps/blog/blog-sitemap.xml">sitemap</a>；三篇解读链接已列于相应重点条目。</li></ol>
+<p>本文为中文转述与编辑分析；只发布公开信息及来源链接，不大段转载原文，不发布 cookie、token、账号内部资料或受保护媒体。原始资料、作者自报结果、编辑建议和未验证事项分别标注；有限订阅覆盖不能代表全行业动态。</p>
+
+    </div>
+  </article>
+</div>
+      <footer class="portal-footer">CoBuddy Pages · Published with Hugo · pages.cobuddy.cc</footer>
+    </main>
+    <script src="/assets/research-brief.js" defer></script>
+  </body>
+</html>
