@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/research-brief.css">
+    <title>Follow 日报｜Agent 的价值账：交付成本、实时体验与安全边界</title>
+    <meta name="description" content="5 条重点：LangChain 按任务与合并 PR 核算成本，Simon 复盘编码 Agent 制作视频文档，语音 Agent 关注尾延迟，Google 披露测试环境入侵，Nathan Lambert 梳理开源模型研究方向。X 不可核验，旧文重推与年终回顾单独处理。">
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"7aa547f56ce04b83874490d54efa2b5b"}'></script>
+
+
+  </head>
+  <body class="portal-page portal-section-daily">
+    <header class="portal-top">
+      <div class="portal-wrap portal-top-inner">
+        <a class="portal-identity" href="/">
+          <span class="portal-logo">CP</span>
+          <span>
+            <strong>CoBuddy Pages</strong>
+            <span>Daily · Research · Deliverables</span>
+          </span>
+        </a>
+        <nav class="portal-nav" aria-label="站点导航">
+          <a href="/">Overview</a>
+          <a href="/research/">Research</a>
+          <a href="/daily/" class="current">Daily</a>
+          <a href="/deliverables/">Deliverables</a>
+        </nav>
+      </div>
+    </header>
+    <main class="portal-wrap">
+<section class="portal-page-head daily-single-head">
+  <div>
+    <p class="portal-kicker">Daily</p>
+    <h1>Follow 日报｜Agent 的价值账：交付成本、实时体验与安全边界</h1>
+      <p class="portal-lead">5 条重点：LangChain 按任务与合并 PR 核算成本，Simon 复盘编码 Agent 制作视频文档，语音 Agent 关注尾延迟，Google 披露测试环境入侵，Nathan Lambert 梳理开源模型研究方向。X 不可核验，旧文重推与年终回顾单独处理。</p>
+  </div>
+  <aside class="portal-head-panel" aria-label="日报信息">
+    <div class="portal-head-row"><span>日期</span><strong>2026-12-30</strong></div>
+    <div class="portal-head-row"><span>栏目</span><strong>Daily</strong></div>
+    <div class="portal-head-row"><span>模板</span><strong>Hugo</strong></div>
+  </aside>
+</section>
+<div class="portal-layout daily-single-layout">
+  <aside class="portal-rail" aria-label="日报导航">
+    <div class="portal-rail-title">Daily</div>
+    <a href="/daily/"><span>返回日报</span><small>Archive</small></a>
+    <a href="/"><span>返回首页</span><small>Portal</small></a>
+    <a href="/research/"><span>研究板块</span><small>Research</small></a>
+  </aside>
+  <article class="report daily-report portal-article-card">
+    <div class="daily-content">
+      <div class="meta"><strong>2026 年 12 月 30 日 · 周三</strong><br>观察窗口：北京时间 12 月 29 日 08:00—12 月 30 日 08:00；UTC 半开区间 [2026-12-29 00:00, 2026-12-30 00:00)。</div>
+<h2>总览</h2>
+<p><strong>今天的共同问题是：模型做了很多事，但到底交付了什么，用户等了多久，又暴露了哪些依赖？</strong>LangChain 提出把编码助手账单连到已完成任务；Simon 展示从本地素材、字幕到最终人工预览的实际工作流；语音团队提醒，正确答案若迟迟不能被听见，仍不是好体验。Google 的安全通报则说明，模型之外的测试环境与人员凭据同样是关键边界。Nathan Lambert 的年度反思提供另一把尺子：影响力与技术采用不能仅用流量衡量。</p>
+<p>读取 Follow List 后，按 high 优先检查 31 个 active X 账号（high 22 个，含 daily 的 @Khazix0918），并抓取 12 个作者／机构 RSS、explainx sitemap 和博客、播客索引。12 个 RSS 均返回可解析内容，共 12 条窗口内条目；按既有发布 URL 去重后有 10 篇待审正文，其中两篇正文日期远早于 RSS 时间，降为重推背景。本文选出 5 条重点，另外合并两篇 Google 回顾，舆情综述只列待核线索。本文的机构博客更新不冒充对应人物的个人发帖。</p>
+<p>31 个 X 主页均仅返回 JavaScript 页面，无法核验时间线；测试的 Nitter RSS 返回 410、RSSHub 返回 404，搜索服务报 provider_error。播客索引 TLS 握手失败。<strong>这些是覆盖缺口，不代表账号没有更新。</strong>没有使用 Folo、绕过 CAPTCHA、关闭 TLS 校验或规避访问限制；本轮没有取得可用的已登录 X 内容。</p>
+<h2>核心主题</h2>
+<h3>1. Claude／Codex／AI Agent：从“能运行”到“可验收”</h3>
+<p>Simon 的制作流程和 LangChain 的费用归因互补：前者展示产物怎样经过字幕、剪辑与人工检查形成交付；后者追问费用应归于什么任务和结果。编辑判断是，自动化系统应保存任务、产物、验收结果与费用之间的关联，而不是把 token 或运行时长当价值。本期没有核到独立的 OpenAI／Anthropic 官方新模型发布，不把博客提到的已有版本当今日发布。</p>
+<h3>2. 实时 Agent：准确率、尾延迟与交互连续性必须一起看</h3>
+<p>语音与离线编码的约束不同：长时间上下文整理会打断通话，文本正确也不代表对方听清。比较模型应把首个有效答案、首段实际音频、打断恢复和噪声场景分开测；单个公开榜单不是通用采购结论。以下延迟目标属于受访者的场景目标，不是全行业标准或本期实测。</p>
+<h3>3. 创业／投资／研究：治理与采用证据，比热度更有用</h3>
+<p>潜在产品方向包括 Agent 成本归因、可审计交付、实时评估和测试环境隔离。Nathan 的反思则提示，开源生态要同时看实际采用、可用许可与政策条件，不只看下载或文章流量。以上是编辑研究线索，不是已证实市场规模、收益预测或买卖建议；媒体争议和年终营销不能直接映射公司业绩。</p>
+<h2>重要更新</h2>
+<section class="card"><h3>1. LangChain：每次任务与每个合并 PR，才是费用归因的起点</h3><p class="source">来源：LangChain 官方博客／Alexander Lunev；关联清单 @hwchase17 所在机构，不是已核验个人帖。 RSS 发布时间：2026-12-29T20:05:45+00:00（UTC）。<a href="https://www.langchain.com/blog/engineering-leaders-roi">原文</a>。</p><p><strong>摘要：</strong>文章建议按任务类型、团队、仓库及产物拆分编码 Agent 费用，重点跟踪每个完成任务与每个合并 PR 的成本。作者称其组织约一半 Claude Code 花费没有落到 PR，其中大部分是调查工作，并主张用分类继续辨认合理探索与没有产出的花费。其模型默认配置建议是先看实际任务需求，再尝试更便宜的默认模型；文中引用的外部调查数字本期未独立核验。</p><p><strong>为什么值得看：</strong>“没 PR”不能直接等于浪费，调查、审查和排除错误方向也可能有价值；同样，“已合并”也不自动证明高质量或业务收益。文章是可操作的核算框架，而不是已证明某种助手普遍提高 ROI 的因果研究。</p><p><strong>后续行动：</strong>先选一个仓库，将最近一批任务分成开发、修复、调查、审查，关联费用与验收结果；补记返工及人工审阅时间，再在同类任务里比较默认模型。不要用每 PR 成本对不同复杂度团队直接排名。</p></section>
+<section class="card"><h3>2. Simon Willison：编码 Agent 的产物不只代码，还包括可复用文档</h3><p class="source">来源：Simon Willison／@simonw 的本人博客。 RSS 发布时间：2026-12-29T20:24:35+00:00（UTC）。<a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/">原文</a>。</p><p><strong>摘要：</strong>Simon 复盘 25 支 Datasette 演示视频：他录制 22 支，Alex Garcia 录制 3 支，并承认十个重要功能混在连续小视频中，反而弱化了发布效果。他描述把本地 MP4 与 SRT 交给 Claude Code／Codex 做剪辑、字幕修正和图文讲解，再通过预览与观看最终视频验收。作者认为这种制作方式降低了自己的阻力，但这只是个人经验，不是专业剪辑质量的受控对比。</p><p><strong>为什么值得看：</strong>这里有用的是“现成素材＋明确产物＋连续反馈＋人工预览”的闭环，而不是让模型从零写一篇漂亮但不准确的文章。十个功能是十二月已完成项目，不能重新计为 29 日十次发布。</p><p><strong>后续行动：</strong>对自有产品选一段有使用权的录屏，先做字幕校正与截图说明，产物须能逐段回查原素材；将可重复的剪辑偏好写成流程。保留原片、检查遗漏与敏感画面，不把受保护的第三方音视频当作可任意重用素材。</p></section>
+<section class="card"><h3>3. 语音 Agent：别只测答案正确，还要测用户何时真正听见</h3><p class="source">来源：Latent Space／Kwindla Hultman Kramer 访谈；关联清单 @swyx 所在媒体。 RSS 发布时间：2026-12-29T21:57:06+00:00（UTC）。<a href="https://latent.space/p/dailygram/">原文</a>。</p><p><strong>摘要：</strong>节目介绍以会议导览助手为例，提出 P95 首个答案 token 在 1.5 秒内的目标，并强调这还不包括首段音频等待。已获取官方 VTT、核读上下文整理与环境噪声片段，并查看公开基准 README：语音系统要处理非阻塞上下文管理、打断与“用户是否听清”，而不能只看转写文字。基准项目分长／中上下文与多种模式，结果有托管平台和推理配置条件，本期没有重跑评测，也没有完成整期逐段审听。</p><p><strong>为什么值得看：</strong>高准确率模型可能在尾延迟上不适用；首个 token 与首个有用答案、首段可听声音不是同一个指标。节目中提及的 Daily 并入 Deepgram 与 Pipecat 基金会，官方公告日期是 10 月 29 日，不是本日新交易。</p><p><strong>后续行动：</strong>若研究语音助手，先给同一批任务记录正确率、首个有效答案和首音频的 P50／P95，加入噪声、重复提问与中途打断场景，再比较模型和服务商。公开仓库只作为设计参考，不照搬榜单排名；后续核查完整节目与基准设置。</p></section>
+<section class="card"><h3>4. Google：确认独立测试环境遭入侵，暂无用户数据被访问迹象</h3><p class="source">来源：Google 官方博客／Heather Adkins、Chris Betz；机构原始安全通报。 RSS 发布时间：2026-12-29T14:00:00+00:00（UTC）。<a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">原文</a>。</p><p><strong>摘要：</strong>Google 披露 12 月 24—25 日发生针对独立云测试环境的入侵，攻击者利用涉及员工凭据的漏洞，取得 Gemini 4 Hydrogen 与 Carbon 两个已广泛可用模型版本的代码副本。公司称已阻断访问，目前未发现模型篡改、内部人员参与、客户／用户／训练数据被未授权访问，也没有迹象显示未发布模型被访问。产品及运营据称正常，调查仍在进行；“代码副本”不应擅自扩写成权重、训练数据和完整生产系统全部泄露。</p><p><strong>为什么值得看：</strong>这是一手事件披露，但仍是公司当前调查结论，不是独立取证报告。它把关注点拉回测试环境、人员身份与模型资产权限；“未见迹象”不是保证未来不会出现补充发现。</p><p><strong>后续行动：</strong>运维团队可核查测试环境与生产权限是否真正分离、机器与人员凭据是否按需授予，以及资产访问日志与撤销流程是否可用。只做防御核查并跟进官方后续，不传播或下载据称外流的模型材料。</p></section>
+<section class="card"><h3>5. Nathan Lambert：开源模型观察从流量转向长期影响</h3><p class="source">来源：Nathan Lambert／@natolambert 的 Interconnects 本人年终文章。 RSS 发布时间：2026-12-29T21:40:05+00:00（UTC）。<a href="https://www.interconnects.ai/p/2026-interconnects-year-in-review">原文</a>。</p><p><strong>摘要：</strong>Lambert 回顾从 Ai2 转向 Trillium Labs 的经历，并称自己更重视研究与政策读者的实际影响，而非仅看页面浏览。他总结今年对中国实验室的判断更积极，并计划继续研究开放模型领导权、AI 权力分配与新领域。文章整理全年模型评述和研究主题，是阅读路线图而不是当日新模型或新任职公告。</p><p><strong>为什么值得看：</strong>价值在于识别一位长期观察者关注点的变化，而不是把他列举的所有旧观点当作已验证事实。文中涉及模型进展、市场格局和自我改进的判断应回到各原始文章与证据；浏览量还是作者自报，且其说明统计工具有变化。</p><p><strong>后续行动：</strong>将后续阅读拆成开放模型采用、许可／政策、真实任务表现三条线，优先找可重复评估与实际使用案例；不以年度文章排名替代技术尽调，也不从旧任职回顾制造新的人事消息。</p></section>
+<h2>人物／机构动态</h2>
+<ul><li><strong>Google：</strong>29 日另发月度与年度回顾（两者 RSS 均为 15:00 UTC／北京时间 23:00）。本文已读正文，合并为一个回顾信号，不把 Helium、实时语音、研究助手等历史项目计作今日首发，也不沿用未重跑的性能数字。<a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/">月度回顾</a> · <a href="https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/">年度回顾</a>。</li><li><strong>LangChain：</strong>RSS 中客服 Agent 案例正文标注 8 月 4 日，Eval Engineering Skill 正文标注 7 月 22 日；仅当作窗口内重推／重新进入订阅流，不声称 29 日上线。机器学习分析评估分数与 raven-1 两条 URL 已在历史记录收录，不再次重点报道。</li><li><strong>Simon、Nathan：</strong>本轮已读本人博客；观点归于本人，但这不能证明同日发过对应 X 帖。</li><li><strong>OpenAI、DeepMind、Hugging Face、Hamel、Eugene、Chip、Lilian：</strong>对应可读 RSS 本窗口没有条目；不等于所有渠道无动态。清单人物 Role／Notes 仅用于选源，不自动作为当前任职证明。</li><li><strong>explainx 与中文来源：</strong>已读取 explainx 博客目录；目录中有传闻核查、机器人和开源工具线索，但未逐篇追溯，未选入重点。@Khazix0918 已检查公开页，时间线不可核验，不虚构中文作者观点。</li></ul>
+<h2>值得跟进项目</h2>
+<ol><li><strong>Agent 费用—结果账本：</strong>产出任务分类、费用、最终产物、验收状态与返工时间表；为调查任务定义独立验收，避免 PR 指标挤压必要探索。</li><li><strong>自有素材文档流水线：</strong>从一段合法自有录屏生成字幕校正与图文说明，以引用准确、没有遗漏关键步骤和人工预览通过为完成条件。</li><li><strong>语音体验评测：</strong>把首个答案、首音频、打断恢复与噪声下听清率分离；先固定任务和部署条件，不从公开排行榜直接选型。</li><li><strong>测试环境防御盘点：</strong>只读核查人员／服务身份、环境隔离和访问审计，形成待修复清单；不因新闻直接改动生产权限。</li><li><strong>开放模型采用研究：</strong>记录许可、可部署条件、真实任务成功率和使用证据。创业与投资跟踪需补充付费、留存和毛利数据，暂不做股票映射。</li></ol>
+<h2>待验证信息与抓取缺口</h2>
+<ul><li>X 31 个主页不可读时间线，公开镜像失败，搜索不可用；下一轮优先继续作者 RSS／官方原文，若运行环境已有合法可用的登录会话再补查。不请求或公开凭据。</li><li>播客索引 TLS 握手失败；独立抓取 Latent Space 官方节目页及字幕成功，不能因此声称整个播客清单已覆盖。</li><li>语音访谈只核读相关字幕片段、节目说明与 README，未完成全期听读、实测模型或逐表审计；节目发表时间不等于录制时间，旧并购公告不能包装成新交易。<a href="https://github.com/kwindla/aiewf-eval">基准项目</a> · <a href="https://rss.beehiiv.com/podcasts/transcriptions/01a2c3ce-2f0c-7835-b2b6-e4efd88139bf.vtt">官方字幕</a> · <a href="https://www.daily.co/blog/deepgram-is-acquiring-daily-and-establishing-an-independent-pipecat-foundation/">10 月官方公告</a>。</li><li>LangChain ROI 文中的外部统计及业务规模没有独立验证；所提指标是归因起点，不是收益证明。Simon 的制作效率与质量描述亦为个人自述。</li><li>Google 通报仍可能更新；本轮只核读公开通报，不掌握内部取证材料，不将“未发现”改写成已彻底排除。</li><li>Latent Space 的 #DeClaude 综述 RSS 为 29 日 06:27:20 UTC，但页面及导语写 28 日；涉及开发者舆情、隐私政策和市值说法，未逐条核验原帖与财务资料，不能视为已确认公司基本面变化。</li></ul>
+<h2>低优先级噪音</h2>
+<p>降权处理：把没有 PR 的工作全部叫浪费；把合并代码等同利润；将个人视频剪辑体验当通用能力排名；忽略托管平台与推理配置的语音排行榜；把月度／年度回顾中的旧模型再算一遍新发布；把舆情标签、传闻、市值标题或目录更新时间当事实证据。上述素材不用于填补 X 抓取空白。</p>
+<h2>原始链接</h2>
+<ol><li><a href="https://www.langchain.com/blog/engineering-leaders-roi">5 Questions Engineering Leaders Should Ask to Drive ROI</a></li><li><a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/">Datasette video advent calendar retrospective</a></li><li><a href="https://latent.space/p/dailygram/">The Future of Computing Is a Conversation — Kwindla Hultman Kramer, Deepgram</a></li><li><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">Unauthorized exfiltration from a testing environment</a></li><li><a href="https://www.interconnects.ai/p/2026-interconnects-year-in-review">2026 Interconnects year in review</a></li><li><a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/">The latest AI news we announced in December 2026</a></li><li><a href="https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/">60 of our biggest announcements in 2026</a></li><li><a href="https://www.langchain.com/blog/customer-experience-cx-agents-in-production-lessons-from-lyft-vodafone-and-latam-airlines">Customer Experience (CX) Agents in Production: Lessons from Lyft, Vodafone, and LATAM Airlines
+</a></li><li><a href="https://www.langchain.com/blog/towards-automating-eval-engineering">Eval Engineering Skill: Build Evals From Repo Context and Traces</a></li><li><a href="https://latent.space/p/ainews-declaude/">[AINews] #DeClaude — Developer sentiment toward Anthropic hits a new low... as $ANT passes $2 Trillion</a></li></ol><p>本文主要为中文转述与编辑分析；作者经验、官方声明、研究建议和未验证事项分别标注。不大段转载原文，不公开账号内部信息、cookie、token 或受保护媒体；所有后续行动均为建议，本轮没有运行评测、剪辑视频或改动业务系统。</p>
+    </div>
+  </article>
+</div>
+      <footer class="portal-footer">CoBuddy Pages · Published with Hugo · pages.cobuddy.cc</footer>
+    </main>
+    <script src="/assets/research-brief.js" defer></script>
+  </body>
+</html>
