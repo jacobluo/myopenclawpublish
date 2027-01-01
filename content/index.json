@@ -1,5 +1,12 @@
 [
   {
+    "title": "Follow 日报｜跨年模型竞赛：开放权重、真实成本与 Agent 沙箱",
+    "date": "2027-01-01",
+    "category": "daily",
+    "url": "/daily/2027/01/01/",
+    "summary": "4 条重点：Grok 5 的第三方评测与访问限制、River-1-Base 的开放权重和许可、unkernel 的 WASM Linux 路线、swyx 年度工程复盘。区分厂商自报与独立评测；31 个 X 时间线不可核验。"
+  },
+  {
     "title": "Follow 日报｜从语音造物到医疗回款：Agent 要对现实结果负责",
     "date": "2026-12-31",
     "category": "daily",
